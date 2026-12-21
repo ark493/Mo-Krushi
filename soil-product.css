@@ -515,14 +515,14 @@ body.soil-page {
     .soil-step,
     .soil-step:first-child,
     .soil-step:last-child {
-        min-height: clamp(210px, 42svh, 380px);
+        min-height: clamp(210px, 38svh, 340px);
         padding-block: clamp(20px, 4vw, 34px);
         max-width: 100%;
         opacity: 1;
         transform: none;
         border-bottom: 1px solid rgba(31, 54, 35, 0.08);
     }
-    .soil-step:first-child { min-height: clamp(240px, 55svh, 480px); }
+    .soil-step:first-child { min-height: clamp(240px, 50svh, 440px); }
     .soil-step:last-child { border-bottom: 0; padding-bottom: 0; }
     .soil-story h1 { font-size: clamp(1.52rem, 5.2vw, 2.7rem); }
     .soil-story h2 { font-size: clamp(1.24rem, 4.2vw, 1.95rem); }
@@ -546,7 +546,7 @@ body.soil-page {
     }
     .soil-metric-badge { width: 38px; height: 38px; font-size: .76rem; }
     .soil-readings { gap: 6px; }
-    .soil-reading { padding: 10px 4px; border-radius: 12px; }
+    .soil-reading { min-width: 0; padding: 10px 4px; border-radius: 12px; }
     .soil-reading span { font-size: .76rem; }
     .soil-reading strong { font-size: clamp(1.05rem, 3.6vw, 1.4rem); }
 }
@@ -587,7 +587,7 @@ body.soil-page {
         border-radius: 18px;
     }
     .soil-story .soil-grid {
-        grid-template-columns: minmax(0, min(36%, calc(100% - 158px))) minmax(0, 1fr);
+        grid-template-columns: minmax(0, min(36%, calc(100% - 168px))) minmax(0, 1fr);
     }
     .soil-step p:not(.soil-label), .soil-part-item p, .soil-metric p {
         font-size: .875rem !important;
@@ -599,6 +599,8 @@ body.soil-page {
     .soil-label, .soil-story:lang(or) .soil-label { font-size: .75rem; }
 }
 @media (max-width: 390px) {
+    .soil-story { --caption-space: 74px; }
+    .soil-pointer-callout { padding-inline: 2px; }
     .soil-metric { grid-template-columns: minmax(0, 1fr); }
     .soil-reading { justify-content: center; flex-direction: column; }
 }

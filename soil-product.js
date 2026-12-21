@@ -80,7 +80,7 @@
 
     let viewer = null;
     let raf = 0;
-    let visible = true;
+    let visible = !('IntersectionObserver' in window);
     let activeIdx = -1;
     let selectedPart = 0;
     let interactive = false;
@@ -165,7 +165,7 @@
         };
     }
 
-    function updatePointer(pointer) {
+    function updatePointer(pointer, canvasWidth, canvasHeight) {
         if (!pointerWrap || !viewer || !pointer) {
             if (pointerWrap) pointerWrap.hidden = true;
             return;
@@ -178,8 +178,8 @@
 
         // Mobile labels occupy a separate row below the actual drawing area.
         const small = compact.matches;
-        const width = small ? canvas.clientWidth : 100;
-        const height = small ? canvas.clientHeight : 100;
+        const width = small ? canvasWidth : 100;
+        const height = small ? canvasHeight : 100;
         pointerSvg.setAttribute('viewBox', `0 0 ${width} ${height}`);
         const x = px * width / 100, y = py * height / 100;
         pointerDot.setAttribute('cx', x);
@@ -191,7 +191,7 @@
             pointerLine.setAttribute('d', `M ${x} ${y} L ${width / 2} ${height}`);
             return;
         }
-        const narrow = canvas.clientWidth < 460;
+        const narrow = canvasWidth < 460;
         const offset = (pointer.side === 'left' ? -1 : 1) * (narrow ? 18 : 22);
         const tx = clamp(px + offset, narrow ? 28 : 18, narrow ? 72 : 82);
         const probe = pointer.point === 'Sensor_Probe_02';
@@ -201,14 +201,13 @@
         pointerCallout.style.top = (ty + (probe ? 5.5 : narrow ? -7 : -5.5)) + '%';
     }
 
-    function updateHotspots() {
+    function updateHotspots(width, height) {
         if (!hotspotsWrap || !viewer || !interactive) {
             if (hotspotsWrap) hotspotsWrap.hidden = true;
             return;
         }
         hotspotsWrap.hidden = false;
         const isEn = document.documentElement.lang === 'en';
-        const width = canvas.clientWidth, height = canvas.clientHeight;
         const placed = [];
         // Prioritize the selected point. Closely spaced alternatives remain
         // selectable via the existing component list alongside the viewer.
@@ -241,24 +240,33 @@
     // Interpolate around the boundaries, holding the corresponding pose
     // through long readings and component descriptions in either language.
     function compactIndex(boxes, height, scrollY) {
-        const focus = Math.min(height * .46, boxes[0].top + scrollY + boxes[0].height / 2);
+        const focus = Math.min(height * .46, boxes[0].top + boxes[0].height / 2);
         for (let i = 1; i < boxes.length; i++) {
             const span = Math.min(height * .2, boxes[i-1].height * .45, boxes[i].height * .45);
-            const delta = focus - boxes[i].top;
+            const delta = focus + scrollY - boxes[i].top;
             if (delta <= span) return i - 1 + clamp(.5 + delta / Math.max(1, 2 * span));
         }
         return boxes.length - 1;
     }
 
+    let boxes, centers, width, height, previous;
+    function invalidate() {
+        boxes = previous = null;
+        schedule();
+    }
+
     function computeScrollIndex() {
-        if (compact.matches) {
-            return compactIndex(steps.map(step => step.getBoundingClientRect()), window.innerHeight, window.scrollY);
+        const scrollY = window.scrollY;
+        if (!boxes) {
+            // Use document positions, excluding the animated entry transform on each step.
+            const origin = steps[0].offsetParent.getBoundingClientRect().top + scrollY;
+            boxes = steps.map(step => ({top: origin + step.offsetTop, height: step.offsetHeight}));
+            centers = boxes.map(box => box.top + box.height / 2);
+            width = canvas.clientWidth;
+            height = canvas.clientHeight;
         }
-        const focusY = window.innerHeight * 0.48;
-        const centers = steps.map(el => {
-            const r = el.getBoundingClientRect();
-            return r.top + r.height * 0.5;
-        });
+        if (compact.matches) return compactIndex(boxes, window.innerHeight, scrollY);
+        const focusY = scrollY + window.innerHeight * 0.48;
         if (focusY <= centers[0]) return 0;
         const last = centers.length - 1;
         if (focusY >= centers[last]) return last;
@@ -289,14 +297,16 @@
     }
 
     let loadingTimer = 0;
-    function updateFrame() {
+    let lateFrames = 0;
+    let pixelCap = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4 ? 1.25 : 2;
+    function updateFrame(now) {
         raf = 0;
-        if (!visible || document.hidden || !canvas.clientWidth || !canvas.clientHeight) return;
+        if (!visible || document.hidden || (!boxes && !steps[0].offsetParent)) return;
         const pos = computeScrollIndex();
         const nearestIdx = Math.round(pos);
         setActiveStep(nearestIdx);
 
-        if (!viewer) return;
+        if (!viewer || !width || !height) return;
         const pose = reduced.matches ? { ...KEYFRAMES[nearestIdx] } : interpolatePose(pos);
 
         if (interactive) {
@@ -334,9 +344,26 @@
             clearTimeout(loadingTimer);
             loadingTimer = 0;
         }
-        viewer.setState(pose);
-        updatePointer(pose.pointer);
-        updateHotspots();
+        // Compact steps hold the same pose during long passages of text.
+        const geometryChanged = !previous || previous.pos !== pos ||
+            previous.yaw !== pose.yaw || previous.pitch !== pose.pitch ||
+            previous.part !== selectedPart || previous.language !== pose.language;
+        if (!geometryChanged && (!loading || previous.dot === pose.loadingDot)) return;
+        viewer.setState(pose, width, height, pixelCap);
+        if (geometryChanged) {
+            updatePointer(pose.pointer, width, height);
+            updateHotspots(width, height);
+            lateFrames = performance.now() - now > 18 ? lateFrames + 1 : 0;
+            if (lateFrames >= 8) pixelCap = 1.25;
+        }
+        previous = {pos, yaw: pose.yaw, pitch: pose.pitch, part: selectedPart,
+            language: pose.language, dot: pose.loadingDot};
+    }
+
+    function stopFrame() {
+        cancelAnimationFrame(raf);
+        clearTimeout(loadingTimer);
+        raf = loadingTimer = lateFrames = 0;
     }
 
     function schedule() {
@@ -353,7 +380,7 @@
     canvas.addEventListener('pointermove', (e) => {
         const prev = pointers.get(e.pointerId);
         if (!prev || !interactive) return;
-        const k = Math.PI / Math.max(240, canvas.clientWidth);
+        const k = Math.PI / Math.max(240, width || 0);
         targetYaw += (e.clientX - prev.x) * k * 1.4;
         targetPitch = clamp(targetPitch + (e.clientY - prev.y) * k * 0.9, -0.7, 0.9);
         userYaw = targetYaw;
@@ -371,13 +398,13 @@
         if (!img) return;
         const isEn = document.documentElement.lang === 'en';
         img.alt = isEn ? 'Mo Krushi IoT Based Soil Testing Device' : 'ମୋ କୃଷି IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର';
-        schedule();
+        invalidate();
     }
 
     async function init() {
         setActiveStep(0);
         syncAlt();
-        document.fonts?.ready.then(schedule);
+        document.fonts?.ready.then(invalidate);
         new MutationObserver(syncAlt).observe(document.documentElement, { attributeFilter: ['lang'] });
 
         if (window.createSoilViewer) {
@@ -399,20 +426,24 @@
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(([entry]) => {
                 visible = entry.isIntersecting;
-                if (visible) schedule();
+                if (visible) invalidate();
+                else stopFrame();
             }).observe(canvas);
         }
         if ('ResizeObserver' in window) {
-            const resize = new ResizeObserver(schedule);
+            const resize = new ResizeObserver(invalidate);
+            resize.observe(story);
+            const bar = document.querySelector('.top-bar');
+            if (bar) resize.observe(bar);
             resize.observe(canvas);
             steps.forEach(step => resize.observe(step));
         }
-        document.addEventListener('visibilitychange', schedule);
-        window.addEventListener('pageshow', schedule);
+        document.addEventListener('visibilitychange', () => document.hidden ? stopFrame() : invalidate());
+        window.addEventListener('pageshow', invalidate);
         window.addEventListener('scroll', schedule, { passive: true });
-        window.addEventListener('resize', schedule);
-        window.addEventListener('orientationchange', schedule);
-        reduced.addEventListener('change', schedule);
+        window.addEventListener('resize', invalidate);
+        window.addEventListener('orientationchange', invalidate);
+        reduced.addEventListener('change', invalidate);
         schedule();
     }
 

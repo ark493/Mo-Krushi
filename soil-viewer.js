@@ -202,6 +202,7 @@
             uniform float uHasTex;
             uniform float uIsDisplay;
             uniform float uDisplayOn;
+            uniform float uLoadingDot;
             uniform float uIsProbe;
             uniform float uIsLed;
             uniform float uLedOn;
@@ -221,6 +222,12 @@
                         return;
                     }
                     vec3 texColor = texture2D(uTex, vUv).rgb;
+                    // Highlight one of the three printed dots without re-uploading the panel.
+                    if (uLoadingDot >= 0.0) {
+                        vec2 center = vec2(210.0 + 46.0 * uLoadingDot, 427.0);
+                        float d = distance(vUv * 512.0, center);
+                        texColor = mix(texColor, vec3(.447, .953, .925), 1.0 - smoothstep(10.0, 14.0, d));
+                    }
                     gl_FragColor = vec4(uDisplayOn * clamp(texColor + vec3(gSpec * 0.5 + edge * 0.4), 0.0, 1.0), uAlpha);
                     return;
                 }
@@ -398,6 +405,7 @@
                 uHasTex: gl.getUniformLocation(prog, 'uHasTex'),
                 uIsDisplay: gl.getUniformLocation(prog, 'uIsDisplay'),
                 uDisplayOn: gl.getUniformLocation(prog, 'uDisplayOn'),
+                uLoadingDot: gl.getUniformLocation(prog, 'uLoadingDot'),
                 uIsProbe: gl.getUniformLocation(prog, 'uIsProbe'),
                 uIsLed: gl.getUniformLocation(prog, 'uIsLed'),
                 uLedOn: gl.getUniformLocation(prog, 'uLedOn'),
@@ -424,7 +432,7 @@
                 if (mode === 'off') return null;
                 if (mode === 'readings') return displayTexReadings;
                 if (!ink) return null;
-                const key = [mode, language, mode === 'ready' ? 0 : loadingDot, document.fonts.status].join(':');
+                const key = [mode, language, loadingDot < 0, document.fonts.status].join(':');
                 if (key === panelKey) return panelTexture;
                 const en = language === 'en';
                 ink.fillStyle = '#000';
@@ -453,7 +461,7 @@
                 }
                 if (mode !== 'ready') {
                     for (let i = 0; i < 3; i++) {
-                        ink.fillStyle = i === loadingDot || loadingDot < 0 ? '#72f3ec' : '#326769';
+                        ink.fillStyle = loadingDot < 0 ? '#72f3ec' : '#326769';
                         ink.beginPath();
                         ink.arc(210 + 46 * i, 427, 12, 0, Math.PI * 2);
                         ink.fill();
@@ -547,11 +555,13 @@
                 return [(clipX * 0.5 + 0.5) * 100, (0.5 - clipY * 0.5) * 100];
             }
 
-            function draw() {
-                if (destroyed || !canvas.clientWidth || !canvas.clientHeight) return;
-                const dpr = Math.min(window.devicePixelRatio || 1, compact.matches ? 1.75 : 2);
-                const w = Math.min(1600, Math.round(canvas.clientWidth * dpr));
-                const h = Math.min(1200, Math.round(canvas.clientHeight * dpr));
+            function draw(width, height, pixelCap) {
+                if (destroyed || !width || !height) return;
+                // Cap the backing buffer uniformly so wide/tall screens retain the same framing.
+                const dpr = Math.min(window.devicePixelRatio || 1, pixelCap, compact.matches ? 1.75 : 2,
+                    1600 / width, 1200 / height);
+                const w = Math.round(width * dpr);
+                const h = Math.round(height * dpr);
                 if (canvas.width !== w || canvas.height !== h) {
                     canvas.width = w;
                     canvas.height = h;
@@ -607,6 +617,8 @@
                 gl.uniform1f(loc.uAlpha, 1.0);
                 const hlSet = state.highlight ? new Set(Array.isArray(state.highlight) ? state.highlight : [state.highlight]) : null;
                 const activeDisplayTex = displayTexture();
+                const loading = state.displayMode === 'welcome' || state.displayMode === 'analysis';
+                gl.uniform1f(loc.uLoadingDot, loading ? state.loadingDot : -1);
 
                 for (const m of gpuMeshes) {
                     const pbr = m.material.pbrMetallicRoughness || {};
@@ -662,9 +674,9 @@
             onReady?.();
 
             return {
-                setState(next) {
+                setState(next, width, height, pixelCap) {
                     Object.assign(state, next);
-                    draw();
+                    draw(width, height, pixelCap);
                 },
                 projectPoint,
                 getMeshes() {

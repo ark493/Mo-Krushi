@@ -69,6 +69,8 @@
     text-shadow: 0 2px 12px #11241755;
 }
 .product-copy p {
+    text-shadow: 0 1px 4px rgba(0, 18, 8, .9);
+    text-wrap: pretty;
     margin: 8px 0 0;
     font-size: clamp(1rem, 1.35vw, 1.2rem);
     line-height: 1.55;
@@ -184,7 +186,7 @@ html[lang="or"] .product-copy h1 { letter-spacing: 0; line-height: 1.4; }
     }
     .product-copy { inset: 24px var(--edge) auto; }
     .product-copy h1 { font-size: clamp(1.4rem, 6vw, 1.95rem); }
-    .product-copy p { margin-top: 4px; font-size: .94rem; line-height: 1.45; text-wrap: balance; }
+    .product-copy p { margin-top: 8px; font-size: clamp(.875rem, 4vw, .94rem); line-height: 1.45; }
     .product-object {
         right: 2%;
         width: 96%;

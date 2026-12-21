@@ -526,7 +526,7 @@
 }
 @media (max-width: 600px) {
     .flight .flight-rail { padding-inline-end: max(62px, calc(env(safe-area-inset-right) + 46px)); }
-    .flight-scene { padding-block: 30px; }
+    .flight-scene { padding-block: clamp(22px, 6vw, 30px); }
     .flight-intro { grid-template-columns: minmax(0, 1fr) max(146px, 56%); }
     .flight-field { grid-template-columns: max(146px, 56%) minmax(0, 1fr); }
     .flight-stage { padding-bottom: 0; }
@@ -535,6 +535,8 @@
     /* Give the landed diagram and its touch targets the full usable rail. */
     .flight-stage { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .flight .landing { margin-block: calc(11% + 3rem); }
+    .flight .part-callout { padding-inline: 5px; }
+    .flight .model-controls { overflow-wrap: anywhere; }
     .flight .flight-uses { gap: 14px; margin-top: 18px; }
 }
 @media (max-width: 374px) {

@@ -93,7 +93,7 @@
         if (pending === index) return;
         cancelPending();
         if (index === active) {
-            if (running() && media[active].video.ended) sync();
+            if (running() && (media[active].video.paused || media[active].video.ended)) sync();
             return;
         }
 
@@ -105,6 +105,9 @@
         if (token !== request || !onScreen()) return;
 
         // The active layer retains its final frame until playback actually starts.
+        // Freeze a manually interrupted slide on its current frame before
+        // starting the next decoder. Automatic changes already reached ended.
+        outgoing.video.pause();
         if (incoming.video.currentTime !== 0) incoming.video.currentTime = 0;
         if (running()) {
             try {
@@ -117,7 +120,6 @@
             }
         }
         if (token !== request || !onScreen()) return;
-        outgoing.video.pause();
         pending = null;
         switching = true;
         active = index;
@@ -136,7 +138,6 @@
         hero.classList.remove('switching');
         switching = false;
         outgoing.video.classList.remove('playing');
-        if (outgoing.video.readyState >= 1) outgoing.video.currentTime = 0;
         const next = queued;
         queued = null;
         if (next !== null && onScreen()) select(next);
@@ -166,6 +167,7 @@
             return;
         }
         current.prepare();
+        if (!current.video.paused) return;
         play(active).catch(() => {
             if (current === media[active] && running() && current.video.paused) {
                 current.video.classList.remove('playing');

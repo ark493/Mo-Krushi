@@ -193,7 +193,13 @@
         const centred = top - Math.max(0, (height - rect.height) / 2);
         const maxScroll = document.documentElement.scrollHeight - height;
         const end = Math.min(maxScroll, Math.max(centred, c.y - height * .5));
-        geometry = { anchors, crossings, start, field, end, narrow };
+        // The grass and hover slot share the same column. Cache its unskewed
+        // document bounds here, leaving only the live sway to sample while spraying.
+        const crops = {
+            left: b.x - b.width / 2, width: b.width, height: grass.offsetHeight,
+            top: b.y - b.width / 4 + grass.offsetTop - slots[1].offsetTop
+        };
+        geometry = { anchors, crossings, start, field, end, narrow, crops };
         dirty = false;
     }
 
@@ -263,7 +269,9 @@
         }
         return { edge, depth: Math.max(...edge) };
     }
+    const limited = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
     let lastSpray = 0;
+    let costlySprays = 0;
 
     function positionMist(g, p) {
         const field = g.anchors[1];
@@ -283,8 +291,8 @@
             x, y: p.cy, width: g.anchors[2].width * p.scale,
             cos: Math.cos(angle), sin: Math.sin(angle)
         };
-        const width = Math.min(1024, Math.ceil(field.width * Math.min(devicePixelRatio, 1.5)));
-        const count = Math.min(116, Math.max(24, Math.round(field.width / 5)));
+        const width = Math.min(1024, Math.ceil(field.width * Math.min(devicePixelRatio, limited ? 1.25 : 1.5)));
+        const count = Math.min(limited ? 88 : 116, Math.max(24, Math.round(field.width / (limited ? 6 : 5))));
         if (mist.width === Math.ceil(width * 1.1) && droplets.length === count * nozzles.length) return;
         mist.width = Math.ceil(width * 1.1);
         mist.height = Math.ceil(width * .92);
@@ -299,26 +307,30 @@
             size: (.65 + Math.random() * .55) * Math.min(.014, Math.max(.002, 1.05 / field.width)),
             shade: i % 3 === 0 ? '#ffffff' : '#67797d'
         })));
-        lastSpray = 0;
+        lastSpray = costlySprays = 0;
     }
 
-    function paintMist(now) {
-        if (now - lastSpray < 1000 / 30) return;
+    function paintMist(now, sway) {
         lastSpray = now;
         spray.clearRect(-.05, 0, 1.1, .92);
         // Project the tilted spray strip into the moving crop image. The
         // grass sways with skewX and translateX about its bottom edge.
-        const rect = grass.getBoundingClientRect();
-        if (!rect.height) return;
-        const transform = getComputedStyle(grass).transform;
-        const skew = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).c;
-        const imageWidth = rect.width - Math.abs(skew) * rect.height;
-        if (imageWidth <= 0) return;
-        const topLeft = rect.left - Math.min(0, skew * rect.height);
+        const rect = geometry.crops;
+        if (!rect.height || !rect.width) return;
+        const skew = sway?.c || 0;
+        const topLeft = rect.left + (sway?.e || 0) - skew * rect.height;
         const plane = nozzlePlane;
-        const top = rect.top + window.scrollY - plane.y;
+        const top = rect.top - plane.y;
+        const columns = canopy.edge.length / rect.width;
+        const depth = canopy.depth * rect.height;
+        const vertical = plane.width * plane.cos;
         const breeze = .009 * Math.sin(now / 830);
-        for (const d of droplets) {
+        // Thin evenly across all four fans if repeated paints exceed their budget.
+        const thin = costlySprays >= 6 && droplets.length >= 144;
+        const started = performance.now();
+        for (let i = 0; i < droplets.length; i++) {
+            if (thin && i % 4 === 3) continue;
+            const d = droplets[i];
             const age = now / d.duration + d.phase;
             const cycle = Math.floor(age);
             if (d.hit === cycle) continue;
@@ -327,15 +339,14 @@
             const x = d.x + t * (d.spread + breeze * t);
             // y=0 in the strip is .08 aircraft widths below the centre.
             const dx = (x - .5) * plane.width;
-            const start = dx * plane.sin + (d.y + .08) * plane.width * plane.cos - top;
-            const travel = (canopy.depth * rect.height - start) * fall;
-            const y = d.y + travel / (plane.width * plane.cos);
+            const start = dx * plane.sin + (d.y + .08) * vertical - top;
+            const travel = (depth - start) * fall;
+            const y = d.y + travel / vertical;
             const imageY = start + travel;
             const imageX = plane.x + dx * plane.cos - (y + .08) * plane.width * plane.sin
                 - topLeft - skew * imageY;
             const radius = d.size * (.8 + .2 * t);
             const extent = radius * plane.width * 1.65;
-            const columns = canopy.edge.length / imageWidth;
             const left = Math.floor((imageX - extent) * columns);
             const right = Math.floor((imageX + extent) * columns);
             let surface = canopy.edge[left];
@@ -353,6 +364,7 @@
             spray.ellipse(x, y, radius, radius * (1.65 - .55 * t), -d.spread * 2, 0, Math.PI * 2);
             spray.fill();
         }
+        if (!thin) costlySprays = performance.now() - started > 6 ? costlySprays + 1 : 0;
     }
 
     function paintFlight(g, y) {
@@ -379,6 +391,10 @@
             lastFlightY = undefined;
         }
         const g = geometry;
+        const paint = now - lastSpray >= 1000 / 30 - 1;
+        // Read animated CSS before changing the aircraft transform or canvas.
+        const transform = paint && !mist.hidden ? getComputedStyle(grass).transform : 'none';
+        const sway = transform === 'none' ? null : new DOMMatrixReadOnly(transform);
         setLanded(y >= g.end - .5);
         const flightY = landed ? g.end : Math.max(g.start, y);
         if (flightY !== lastFlightY) {
@@ -386,7 +402,7 @@
             lastFlightY = flightY;
         }
         if (!mist.hidden) {
-            paintMist(now);
+            if (paint) paintMist(now, sway);
             schedule();
         }
     }
@@ -424,8 +440,11 @@
     function visibility() {
         story.classList.toggle('is-visible', !document.hidden);
         queueTour();
-        if (document.hidden) mist.hidden = true;
-        else invalidate();
+        if (document.hidden) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+            mist.hidden = true;
+        } else invalidate();
     }
 
     // Keep the scene free of broken image placeholders until its artwork is supplied.

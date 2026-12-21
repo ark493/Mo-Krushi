@@ -59,7 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initTopBarFit();
     initStickyHeader();
     initMobileMenu();
-    initNavSearch();
     initHeroSlider();
     initNewsFilters();
     initFarmersCounter();
@@ -447,58 +446,6 @@ function initMobileMenu() {
             setOpen(false);
             btn.focus();
         }
-    });
-}
-
-/**
- * Routes header/mobile search queries to the matching homepage section via smooth scroll.
- * Called: DOMContentLoaded | Triggers: submit on #heroSearchForm, #mobileSearchForm
- * Targets: #heroSearchForm, #heroSearchInput, #mobileSearchForm, #mobileSearchInput
- */
-function initNavSearch() {
-    const forms = [
-        { form: document.getElementById('heroSearchForm'), input: document.getElementById('heroSearchInput') },
-        { form: document.getElementById('mobileSearchForm'), input: document.getElementById('mobileSearchInput') }
-    ];
-
-    const routeMap = [
-        { keys: ['home', 'top', 'hero', 'ହୋମ୍'], target: '#hero' },
-        { keys: ['news', 'sambad', 'scheme', 'mandi', 'ଖବର', 'ସମ୍ବାଦ', 'ମଣ୍ଡି'], target: 'news.html' },
-        { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#about' },
-        { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#features' },
-        { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#features' },
-        { keys: ['odisha', 'focus', 'jayapur', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-map' },
-        { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: 'farming-data.html' },
-        { keys: ['contact', 'help', 'phone', 'email', 'ଯୋଗାଯୋଗ'], target: '#footer' }
-    ];
-
-    const drawer = document.getElementById('mobileDrawer');
-    const menuBtn = document.getElementById('mobileMenuBtn');
-
-    forms.forEach(({ form, input }) => {
-        if (!form || !input) return;
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const query = input.value.trim().toLowerCase();
-            if (!query) return;
-
-            const match = routeMap.find(item => item.keys.some(k => query.includes(k)));
-            const target = match ? match.target : '#features';
-            const targetEl = target.startsWith('#') && document.querySelector(target);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                const pages = { '#hero': 'home.html', '#about': 'about.html', '#features': 'features.html', '#odisha-map': 'home.html#odisha-map' };
-                window.location.assign(pages[target] || target);
-            }
-
-            if (drawer && drawer.classList.contains('open')) {
-                drawer.classList.remove('open');
-                drawer.setAttribute('aria-hidden', 'true');
-                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
     });
 }
 
