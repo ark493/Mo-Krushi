@@ -77,6 +77,16 @@
     color: rgba(26, 36, 24, 0.82);
 }
 
+.contact-location {
+    gap: 2px;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.contact-location:hover, .contact-location:focus-visible {
+    text-decoration: underline;
+}
+
 .contact-card-lines a {
     color: rgba(26, 36, 24, 0.86);
     font-weight: 600;
@@ -393,6 +403,7 @@ textarea.contact-input {
 
 /* Equalized 3-Card Alignment & Static Farmer Doodle */
 .contact-cards-grid {
+    grid-auto-rows: 1fr;
     align-items: stretch;
 }
 
@@ -407,6 +418,26 @@ textarea.contact-input {
 .contact-card-lines {
     position: relative;
     z-index: 1;
+}
+
+.contact-info-card.contact-location-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(23%, 80px);
+    column-gap: 8px;
+    align-content: center;
+}
+
+.contact-location-card .contact-card-head {
+    grid-column: 1 / -1;
+}
+
+.contact-location-card .card-farmer-doodle {
+    position: static;
+    align-self: end;
+    width: 100%;
+    height: auto;
+    max-height: 96px;
+    object-position: bottom right;
 }
 
 .card-farmer-doodle {

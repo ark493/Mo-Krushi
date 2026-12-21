@@ -1,0 +1,494 @@
+(() => {
+    'use strict';
+
+    const story = document.querySelector('.flight');
+    if (!story || story.classList.contains('has-parts')) return;
+
+    const find = selector => story.querySelector(selector);
+    const all = selector => [...story.querySelectorAll(selector)];
+    const stage = find('.flight-stage');
+    const tour = find('.flight-tour');
+    const craft = find('.aircraft');
+    const slots = all('.flight-slot');
+    const copy = all('.flight-copy');
+    const reveals = all('[data-reveal]');
+    const parts = all('.flight-parts li');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = matchMedia('(max-width: 1024px)');
+    const grass = find('.flight-crops');
+    const clamp = value => Math.min(1, Math.max(0, value));
+    const mix = (a, b, t) => a + (b - a) * t;
+    // Both scroll distances and fractional animation intervals must reach 100%.
+    const progress = (y, start, end) => end > start ? clamp((y - start) / (end - start)) : Number(y >= end);
+    const smooth = t => t * t * (3 - 2 * t);
+    const ramp = (t, a, b) => smooth(progress(t, a, b));
+
+    const layer = find('.flight-points');
+    const photo = craft.querySelector('img');
+    const canvas = find('.drone-model');
+    const controls = find('.model-controls');
+    const shadows = all('.skid-shadow line');
+    const leaders = find('.part-leaders');
+    const callout = find('.part-callout');
+    const descriptions = find('.flight-parts ol');
+    const photoPoints = parts.map(part => [Number(part.dataset.x), Number(part.dataset.y)]);
+    const paths = parts.map(() => {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('pathLength', '1');
+        leaders.append(path);
+        return path;
+    });
+    const points = parts.map((part, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-controls', part.id);
+        button.addEventListener('click', () => choose(index));
+        layer.append(button);
+        return button;
+    });
+
+    let current = -1;
+    let modelPoints = null;
+    let landed = false;
+    let inView = !('IntersectionObserver' in window);
+    let dragging = false;
+    let timer;
+    let geometry;
+    let frame = 0;
+    let dirty = true;
+    let lastFlightY;
+
+    // Keep the active touch target clear of nearby markers on small diagrams.
+    function annotate() {
+        const positions = modelPoints || photoPoints;
+        const width = layer.clientWidth;
+        const targetWidth = 100 * 44 / Math.max(width, 1);
+        const placed = [];
+        const order = [current, ...points.map((_, i) => i).filter(i => i !== current)];
+        for (const i of order) {
+            const point = positions[i];
+            const active = current === i;
+            const button = points[i];
+            const blocked = !point || placed.some(([x, y]) =>
+                Math.abs(point[0] - x) < targetWidth && Math.abs(point[1] - y) < 2 * targetWidth);
+            button.hidden = blocked;
+            button.setAttribute('aria-pressed', String(active));
+            paths[i].classList.toggle('is-current', active && !blocked);
+            if (blocked) continue;
+            placed.push(point);
+            const [x, y] = point;
+            button.style.left = x + '%';
+            button.style.top = y + '%';
+            if (!active) continue;
+            const tip = y > 50 ? 122 : -22;
+            const direction = Math.sign(tip);
+            paths[i].setAttribute('d', 'M' + x + ' ' + y + 'V' + (tip - direction * 17)
+                + 'L50 ' + (tip - direction * 7) + 'V' + tip);
+            callout.classList.toggle('below', y > 50);
+        }
+        callout.hidden = !positions[current];
+    }
+
+    function showViewer() {
+        const visible = Boolean(landed && modelPoints);
+        controls.hidden = !modelPoints;
+        canvas.tabIndex = visible ? 0 : -1;
+        canvas.setAttribute('aria-hidden', String(!visible));
+        photo.setAttribute('aria-hidden', String(visible));
+    }
+
+    function setModel(result) {
+        story.classList.remove('awaiting-model');
+        const ready = Boolean(modelPoints);
+        modelPoints = result?.points || null;
+        if (result) {
+            result.feet.forEach((ends, i) => ends.forEach(([x, y], j) => {
+                shadows[i].setAttribute('x' + (j + 1), x);
+                shadows[i].setAttribute('y' + (j + 1), y);
+            }));
+        }
+        if (ready !== Boolean(modelPoints)) {
+            story.classList.toggle('has-model', Boolean(modelPoints));
+            showViewer();
+            invalidate();
+        }
+        annotate();
+    }
+
+    function loadViewer() {
+        if (!window.loadDroneModel) return;
+        window.loadDroneModel(canvas, setModel, interact, () => setModel(null))
+            .catch(() => setModel(null));
+    }
+
+    function queueTour(delay = 5000) {
+        clearTimeout(timer);
+        if (!landed || !inView || reduced.matches || dragging || document.hidden) return;
+        timer = setTimeout(() => {
+            descriptions.setAttribute('aria-live', 'off');
+            select((current + 1) % parts.length);
+            queueTour();
+        }, delay);
+    }
+
+    function interact(held) {
+        dragging = held;
+        queueTour(10000);
+    }
+
+    function setLanded(value) {
+        if (landed === value) return;
+        landed = value;
+        story.classList.toggle('is-landed', value);
+        showViewer();
+        queueTour();
+    }
+
+    function select(index) {
+        if (index === current) return;
+        current = index;
+        parts.forEach((part, i) => {
+            part.classList.toggle('is-current', i === index);
+            part.setAttribute('aria-hidden', String(i !== index));
+        });
+        callout.textContent = parts[index].querySelector('h3').textContent;
+        annotate();
+    }
+
+    function choose(index) {
+        queueTour(10000);
+        descriptions.setAttribute('aria-live', 'polite');
+        select((index + parts.length) % parts.length);
+    }
+
+    // All three flight targets remain in normal document flow.
+    function measure(y) {
+        const height = window.innerHeight;
+        const narrow = compact.matches;
+        const anchors = slots.map(slot => {
+            const r = slot.getBoundingClientRect();
+            return {
+                x: r.left + r.width / 2,
+                y: r.top + y + r.height / 2,
+                width: r.width
+            };
+        });
+        const [a, b, c] = anchors;
+        const rect = stage.getBoundingClientRect();
+        const top = rect.top + y;
+        const text = copy.map(el => {
+            const box = el.getBoundingClientRect();
+            return { top: box.top + y, bottom: box.bottom + y };
+        });
+        // Fly across the gaps between the text columns instead of dimming them.
+        const crossings = text.slice(1).map((next, i) => {
+            const upper = text[i].bottom;
+            const lower = Math.min(next.top, anchors[i + 1].y - anchors[i + 1].width / 4);
+            return { middle: (upper + lower) / 2, gap: lower - upper };
+        });
+        const start = Math.max(0, a.y - height * .54);
+        const field = b.y - height * .46;
+        // Land when the diagram reaches the reading position, even if the
+        // remaining document is shorter than a full viewport.
+        const centred = top - Math.max(0, (height - rect.height) / 2);
+        const maxScroll = document.documentElement.scrollHeight - height;
+        const end = Math.min(maxScroll, Math.max(centred, c.y - height * .5));
+        geometry = { anchors, crossings, start, field, end, narrow };
+        dirty = false;
+    }
+
+    // A reversible path in document coordinates. Both legs meet at the same
+    // field anchor with zero bank, and the last leg eases into the ground.
+    function pose(g, y) {
+        const first = progress(y, g.start, g.field);
+        const last = progress(y, g.field, g.end);
+        const returning = y >= g.field;
+        const [a, b, c] = g.anchors;
+        const from = returning ? b : a;
+        const to = returning ? c : b;
+        const t = returning ? last : first;
+        const { middle, gap } = g.crossings[returning ? 1 : 0];
+        // On compact screens, clear the outgoing copy before crossing the gap.
+        const u = g.narrow ? ramp(t, .32, .68) : ramp(t, .24, .76);
+        const bank = Math.sin(2 * Math.PI * t) * (returning ? -1 : 1);
+        const x = mix(from.x, to.x, u);
+        const rise = ramp(t, 0, g.narrow ? .33 : .42);
+        const descent = ramp(t, g.narrow ? .67 : .58, 1);
+        const drift = gap * (g.narrow ? .08 : .12);
+        const cy = mix(mix(from.y, middle - drift / 2, rise), to.y - drift, descent) + drift * smooth(t);
+        const crossingWidth = Math.min(from.width * (g.narrow ? .84 : .72), gap * 1.45);
+        const scale = mix(mix(from.width, crossingWidth, rise), to.width, descent) / c.width;
+        return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * (g.narrow ? 2 : 4.5) };
+    }
+
+    // Nozzle tips in the original 1600 x 800 PNG. Keep the mist in the
+    // aircraft transform so the origins follow its scale and bank.
+    const mist = document.createElement('canvas');
+    mist.className = 'flight-mist';
+    mist.setAttribute('aria-hidden', 'true');
+    mist.hidden = true;
+    craft.prepend(mist);
+    const spray = mist.getContext('2d');
+    const nozzles = [[222, 620], [374, 574], [1210, 610], [1413, 570]];
+    let droplets = [];
+    let nozzlePlane;
+    // First leaf heights in 16 bands of drone-field-grass.png, as fractions
+    // of the displayed image height. Also usable when canvas reads are blocked.
+    const cropBands = [.36, .42, .32, .34, .42, .41, .36, .35, .40, .36, .39, .42, .36, .37, .42, .43];
+    const fallbackCanopy = { edge: cropBands, depth: Math.max(...cropBands) };
+    let canopy = fallbackCanopy;
+
+    // Sample the first visible leaves once, excluding the PNG's transparent sky.
+    function cropOutline() {
+        const sample = document.createElement('canvas');
+        sample.width = 160;
+        sample.height = Math.round(sample.width * grass.naturalHeight / grass.naturalWidth);
+        const ctx = sample.getContext('2d');
+        if (!ctx) return null;
+        let pixels;
+        try {
+            ctx.drawImage(grass, 0, 0, sample.width, sample.height);
+            pixels = ctx.getImageData(0, 0, sample.width, sample.height).data;
+        } catch {
+            // Local file restrictions can prevent reading the image's alpha channel.
+            return null;
+        }
+        const edge = new Float32Array(sample.width);
+        for (let x = 0; x < sample.width; x++) {
+            let y = 0;
+            while (y < sample.height && pixels[4 * (y * sample.width + x) + 3] < 24) y++;
+            // Some privacy settings return blank or opaque pixels without throwing.
+            const height = y / sample.height;
+            edge[x] = height > .2 && height < .7 ? height : cropBands[Math.floor(x * cropBands.length / sample.width)];
+        }
+        return { edge, depth: Math.max(...edge) };
+    }
+    let lastSpray = 0;
+
+    function positionMist(g, p) {
+        const field = g.anchors[1];
+        // The aircraft stays over the field while its centre eases vertically.
+        // Keep full contrast through that hover, then fade before the crossing.
+        const x = g.anchors[2].x + p.x;
+        const distance = Math.abs(p.cy - field.y) / field.width;
+        const strength = (1 - ramp(distance, .16, .25)) *
+            (1 - ramp(Math.abs(x - field.x) / field.width, .02, .09)) *
+            ramp(p.first, .75, .84) * (1 - ramp(p.last, .16, .25));
+        mist.hidden = !spray || grass.hidden || !photo.naturalWidth || landed || !(strength > 0);
+        if (mist.hidden) return;
+        mist.style.opacity = strength;
+
+        const angle = p.angle * Math.PI / 180;
+        nozzlePlane = {
+            x, y: p.cy, width: g.anchors[2].width * p.scale,
+            cos: Math.cos(angle), sin: Math.sin(angle)
+        };
+        const width = Math.min(1024, Math.ceil(field.width * Math.min(devicePixelRatio, 1.5)));
+        const count = Math.min(116, Math.max(24, Math.round(field.width / 5)));
+        if (mist.width === Math.ceil(width * 1.1) && droplets.length === count * nozzles.length) return;
+        mist.width = Math.ceil(width * 1.1);
+        mist.height = Math.ceil(width * .92);
+        // Work in aircraft widths, compensating for the canvas side gutters.
+        spray.setTransform(mist.width / 1.1, 0, 0, mist.height / .92, mist.width * .05 / 1.1, 0);
+        droplets = nozzles.flatMap(([x, y]) => Array.from({length: count}, (_, i) => ({
+            x: x / 1600, y: (y - 528) / 1600,
+            phase: (i + Math.random()) / count, hit: -1,
+            duration: 720 + Math.random() * 380,
+            // Leave room for wind and banking at the two outside nozzles.
+            spread: (Math.random() * 2 - 1) * Math.min(.116, .55 * Math.min(x, 1600 - x) / 1600),
+            size: (.65 + Math.random() * .55) * Math.min(.014, Math.max(.002, 1.05 / field.width)),
+            shade: i % 3 === 0 ? '#ffffff' : '#67797d'
+        })));
+        lastSpray = 0;
+    }
+
+    function paintMist(now) {
+        if (now - lastSpray < 1000 / 30) return;
+        lastSpray = now;
+        spray.clearRect(-.05, 0, 1.1, .92);
+        // Project the tilted spray strip into the moving crop image. The
+        // grass sways with skewX and translateX about its bottom edge.
+        const rect = grass.getBoundingClientRect();
+        if (!rect.height) return;
+        const transform = getComputedStyle(grass).transform;
+        const skew = transform === 'none' ? 0 : new DOMMatrixReadOnly(transform).c;
+        const imageWidth = rect.width - Math.abs(skew) * rect.height;
+        if (imageWidth <= 0) return;
+        const topLeft = rect.left - Math.min(0, skew * rect.height);
+        const plane = nozzlePlane;
+        const top = rect.top + window.scrollY - plane.y;
+        const breeze = .009 * Math.sin(now / 830);
+        for (const d of droplets) {
+            const age = now / d.duration + d.phase;
+            const cycle = Math.floor(age);
+            if (d.hit === cycle) continue;
+            const t = age - cycle;
+            const fall = t * (.8 + .2 * t);
+            const x = d.x + t * (d.spread + breeze * t);
+            // y=0 in the strip is .08 aircraft widths below the centre.
+            const dx = (x - .5) * plane.width;
+            const start = dx * plane.sin + (d.y + .08) * plane.width * plane.cos - top;
+            const travel = (canopy.depth * rect.height - start) * fall;
+            const y = d.y + travel / (plane.width * plane.cos);
+            const imageY = start + travel;
+            const imageX = plane.x + dx * plane.cos - (y + .08) * plane.width * plane.sin
+                - topLeft - skew * imageY;
+            const radius = d.size * (.8 + .2 * t);
+            const extent = radius * plane.width * 1.65;
+            const columns = canopy.edge.length / imageWidth;
+            const left = Math.floor((imageX - extent) * columns);
+            const right = Math.floor((imageX + extent) * columns);
+            let surface = canopy.edge[left];
+            for (let col = left + 1; col <= right; col++) surface = Math.min(surface, canopy.edge[col]);
+            const remaining = surface * rect.height - imageY - extent;
+            // A drop cannot reappear in a gap behind a leaf during this pass.
+            if (!(remaining > 0)) {
+                d.hit = cycle;
+                continue;
+            }
+            const fade = ramp(remaining, 0, .12 * rect.height);
+            spray.globalAlpha = (d.shade === '#ffffff' ? .92 : .66) * fade;
+            spray.fillStyle = d.shade;
+            spray.beginPath();
+            spray.ellipse(x, y, radius, radius * (1.65 - .55 * t), -d.spread * 2, 0, Math.PI * 2);
+            spray.fill();
+        }
+    }
+
+    function paintFlight(g, y) {
+        const p = pose(g, y);
+        positionMist(g, p);
+        const landing = ramp(p.last, .62, 1);
+        const flying = Math.sin(Math.PI * (p.first + p.last)) ** 2;
+        craft.style.transform = p.last === 1 ? 'none' : 'translate3d(' + p.x + 'px,' + p.y + 'px,0) rotate(' + p.angle + 'deg) scale(' + p.scale + ')';
+        craft.style.setProperty('--altitude', (42 + flying * 28 - landing * 107) + '%');
+        craft.style.setProperty('--shade', .56 - flying * .35 + landing * .38);
+        craft.style.setProperty('--spread', .88 + flying * .18 - landing * .04);
+        craft.style.setProperty('--depth', 1 + flying * .28 - landing * .56);
+        craft.style.setProperty('--float', (1 - ramp(p.first, 0, .18)) * -2.4 + '%');
+        story.classList.toggle('is-launching', p.first < .18);
+        stage.style.setProperty('--land', landing);
+    }
+
+    function draw(now) {
+        frame = 0;
+        if (reduced.matches || document.hidden) return;
+        const y = window.scrollY;
+        if (dirty) {
+            measure(y);
+            lastFlightY = undefined;
+        }
+        const g = geometry;
+        setLanded(y >= g.end - .5);
+        const flightY = landed ? g.end : Math.max(g.start, y);
+        if (flightY !== lastFlightY) {
+            paintFlight(g, flightY);
+            lastFlightY = flightY;
+        }
+        if (!mist.hidden) {
+            paintMist(now);
+            schedule();
+        }
+    }
+
+    function schedule() {
+        if (!frame && !reduced.matches && !document.hidden) frame = requestAnimationFrame(draw);
+    }
+    function invalidate() {
+        dirty = true;
+        schedule();
+    }
+    function translate() {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'or';
+        photo.alt = photo.getAttribute('data-alt-' + lang);
+        points.forEach((button, index) => {
+            const label = parts[index].querySelector('h3').getAttribute('data-' + lang);
+            button.setAttribute('aria-label', label);
+        });
+        callout.textContent = points[current].getAttribute('aria-label');
+        invalidate();
+    }
+    function motion() {
+        story.classList.toggle('in-flight', !reduced.matches);
+        if (reduced.matches) {
+            mist.hidden = true;
+            clearTimeout(timer);
+            for (const el of [stage, craft]) el.removeAttribute('style');
+            setLanded(true);
+            story.classList.remove('is-launching');
+        } else {
+            queueTour();
+            invalidate();
+        }
+    }
+    function visibility() {
+        story.classList.toggle('is-visible', !document.hidden);
+        queueTour();
+        if (document.hidden) mist.hidden = true;
+        else invalidate();
+    }
+
+    // Keep the scene free of broken image placeholders until its artwork is supplied.
+    function showGrass() {
+        if (grass.naturalWidth) {
+            grass.hidden = false;
+            if (spray) canopy = cropOutline() || fallbackCanopy;
+            invalidate();
+        }
+    }
+    if (!photo.complete) photo.addEventListener('load', invalidate, { once: true });
+    if (grass.complete) showGrass();
+    else grass.addEventListener('load', showGrass, { once: true });
+    story.classList.add('has-parts');
+    story.classList.toggle('awaiting-model', Boolean(window.loadDroneModel));
+    select(0);
+    translate();
+    motion();
+    visibility();
+    new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    if ('ResizeObserver' in window) {
+        const resize = new ResizeObserver(entries => {
+            if (entries.some(entry => entry.target === slots[2])) annotate();
+            invalidate();
+        });
+        [...all('.flight-scene'), ...slots, document.querySelector('.top-bar')].forEach(el => resize.observe(el));
+    }
+    if ('IntersectionObserver' in window) {
+        const preload = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            preload.disconnect();
+            loadViewer();
+        }, { rootMargin: '700px 0px' });
+        preload.observe(tour);
+        const observer = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                entry.target.classList.toggle('in-view', entry.isIntersecting);
+                if (entry.target === stage) {
+                    inView = entry.isIntersecting;
+                    queueTour();
+                }
+            }
+        });
+        all('.flight-scene').forEach(el => observer.observe(el));
+
+        // One-shot reveals finish even when the reader stops scrolling.
+        const entrance = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('entered');
+                entrance.unobserve(entry.target);
+            }
+        });
+        [...reveals, copy[2]].forEach(el => entrance.observe(el));
+    } else {
+        loadViewer();
+    }
+    if (!('ResizeObserver' in window)) window.addEventListener('resize', annotate);
+    reduced.addEventListener('change', motion);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', invalidate);
+    window.addEventListener('orientationchange', invalidate);
+    window.addEventListener('pageshow', invalidate);
+    document.addEventListener('visibilitychange', visibility);
+    document.fonts.ready.then(invalidate);
+})();

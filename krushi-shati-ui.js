@@ -14,7 +14,7 @@
             minLabel: 'Minimize',
             expandLabel: 'Expand',
             closeLabel: 'Close',
-            welcome: 'Namaskar! I am Krushi-Shati, the Mo Krushi knowledge-based digital assistant. Ask me about Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes, or contacting our team.',
+            welcome: 'Namaskar! I am Krushi-Shati, the Mo Krushi knowledge-based digital assistant. Ask me about our products, Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes, or contacting our team.',
             suggestions: [
                 'What Is Mo Krushi?',
                 'How Do I Use Smart Picks?',
@@ -32,7 +32,7 @@
             minLabel: 'ଛୋଟ କରନ୍ତୁ',
             expandLabel: 'ବଡ଼ କରନ୍ତୁ',
             closeLabel: 'ବନ୍ଦ କରନ୍ତୁ',
-            welcome: 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଜ୍ଞାନ-ଆଧାରିତ ଡିଜିଟାଲ୍ ସହାୟକ। ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ, ସରକାରୀ ଯୋଜନା କିମ୍ବା ଯୋଗାଯୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ।',
+            welcome: 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଜ୍ଞାନ-ଆଧାରିତ ଡିଜିଟାଲ୍ ସହାୟକ। ଆମ ଉତ୍ପାଦ, ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ, ସରକାରୀ ଯୋଜନା କିମ୍ବା ଯୋଗାଯୋଗ ବିଷୟରେ ପଚାରନ୍ତୁ।',
             suggestions: [
                 'ମୋ କୃଷି କଣ?',
                 'ସ୍ମାର୍ଟ ପିକ୍ସ କିପରି ବ୍ୟବହାର କରିବି?',
@@ -50,6 +50,10 @@
             weather: 'Would You Like Help With Anything Else Related To Farming?',
             soil: 'Would You Like To Know More About Soil Health Or Soil Testing?',
             schemes: 'Would You Like To Explore Other Farmer Assistance Schemes?',
+            products: 'Which Product Detail Would You Like To Explore?',
+            droneBack: 'Welcome Back! Would You Like To Explore The Drone’s Parts Or Field Applications?',
+            deviceBack: 'Welcome Back! Would You Like Help With The Device Or Its Example Readings?',
+            productsBack: 'Welcome Back! Which Product Would You Like To Explore?',
             back: 'Welcome Back! How Else Can I Assist You?',
             ask: 'Ask Another Question',
             end: 'End Chat',
@@ -69,6 +73,10 @@
             weather: 'ଚାଷ ସମ୍ପର୍କରେ ଆଉ କିଛି ସାହାଯ୍ୟ ଚାହାନ୍ତି କି?',
             soil: 'ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ବା ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଆଉ କିଛି ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
             schemes: 'ଚାଷୀଙ୍କ ପାଇଁ ଅନ୍ୟ ସହାୟତା ଯୋଜନା ବିଷୟରେ ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
+            products: 'ଉତ୍ପାଦ ବିଷୟରେ ଆଉ କଣ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?',
+            droneBack: 'ପୁଣି ସ୍ୱାଗତ! ଡ୍ରୋନ୍‌ର ଅଂଶ ବା କ୍ଷେତରେ ଏହାର ବ୍ୟବହାର ବିଷୟରେ ଜାଣିବେ କି?',
+            deviceBack: 'ପୁଣି ସ୍ୱାଗତ! ଯନ୍ତ୍ର ବା ନମୁନା ମାପ ବିଷୟରେ ଜାଣିବେ କି?',
+            productsBack: 'ପୁଣି ସ୍ୱାଗତ! କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବେ?',
             back: 'ପୁଣି ସ୍ୱାଗତ! ମୁଁ ଆପଣଙ୍କୁ ଆଉ କିପରି ସାହାଯ୍ୟ କରିପାରିବି?',
             ask: 'ଆଉ ଏକ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ',
             end: 'କଥାବାର୍ତ୍ତା ଶେଷ କରନ୍ତୁ',
@@ -87,6 +95,8 @@
     function followUpFor(response) {
         const last = response.replies?.at(-1) || response;
         if (['clarify','prompt'].includes(last.type)) return null;
+        if (last.matchedId==='ks-products') return null;
+        if (last.context?.topic==='products') return 'products';
         const page = last.link?.split('#')[0];
         return ({
             'crop-advisory.html':'crop', 'weather-updates.html':'weather',
@@ -243,6 +253,12 @@
                 return;
             }
             suggestionsEl.hidden = false;
+            const main = document.createElement('button');
+            main.type = 'button';
+            main.className = 'ks-chip';
+            main.textContent = selected==='or'?'ମୁଖ୍ୟ ମେନୁ':'Main Menu';
+            main.addEventListener('click',()=>showMenu('main'));
+            suggestionsEl.append(main);
             for (const q of list) {
                 const chip = document.createElement('button');
                 chip.type = 'button';
@@ -327,7 +343,8 @@
                         if (link.hash === location.hash) {
                             event.preventDefault();
                             const target = {'#soil-test':'sh-book-btn','#analysis':'ca-analysis','#smart-picks':'ca-picks'}[link.hash];
-                            document.getElementById(target)?.click();
+                            if (target) document.getElementById(target)?.click();
+                                else document.getElementById(link.hash.slice(1))?.scrollIntoView();
                         }
                     });
                 }
@@ -347,19 +364,27 @@
         let loading;
         const ended = () => history.at(-1)?.ended === true;
 
+        function askAnother() {
+            if (history.at(-1)?.context?.topic!=='products') return showMenu('main');
+            // Keep the selected part and the current suggestions in view.
+            inputEl.focus({preventScroll:true});
+            messagesEl.scrollTop=messagesEl.scrollHeight;
+        }
+
         function showMenu(id) {
             if (!selected || ended() || sendBtn.disabled) return;
             const menu = api.menu(id,selected);
             if (!menu) return;
             const last = history.at(-1);
             if (last?.menu===id && messagesEl.querySelector('.ks-follow-up')) return;
-            const context = {...last?.context,topic:id==='main'?null:id,waiting:null};
+            const context = {...last?.context,topic:id==='main'?null:id,waiting:null,
+                product:null,component:null,productTopic:null,enquiry:false};
             engine?.restoreDesk(context);
             if (last?.menu) {
                 history.pop();
                 messagesEl.querySelector('.ks-menu-title')?.remove();
             }
-            const item = {role:'bot',lang:selected,text:menu.text,menu:id,choices:menu.choices,context};
+            const item = {role:'bot',lang:selected,text:menu.text,menu:id,choices:menu.choices,actions:menu.actions,context};
             history.push(item);
             saveHistory(history,selected);
             renderSuggestions([]);
@@ -420,8 +445,9 @@
                     }
                     group.append(list);
                 }
-                if (last.menu && last.menu!=='main') button(t.backMenu,()=>showMenu('main'));
-                if (last.menu!=='main') button(t.ask,()=>showMenu('main'));
+                const productTopic=last.context?.topic==='products';
+                if ((last.menu && last.menu!=='main') || productTopic) button(t.backMenu,()=>showMenu('main'));
+                if (last.menu!=='main') button(t.ask,askAnother);
                 button(t.end,()=>{
                     api.finishChat(history,selected,t.farewell.join(' '));
                     saveHistory(history,selected);
@@ -436,7 +462,19 @@
         function resumeNavigation() {
             if (!pending) return;
             if (selected && !ended() && api.safeRoute(pending) && history.at(-1)?.role==='bot') {
-                history.at(-1).followUp = 'back';
+                const last=history.at(-1);
+                const route=pending.split('#')[0];
+                const product={'drone-product.html':'drone','soil-product.html':'device','product.html':'products'}[route];
+                last.followUp=product ? product+'Back' : 'back';
+                if (product && (last.context?.topic!=='products' || last.context?.product!==product)) {
+                    last.context={...last.context,topic:'products',product:product==='products'?null:product,
+                        component:null,productTopic:product,enquiry:false,waiting:null};
+                    // Comparison links carry the target's translated choices even before
+                    // the local engine is loaded on the destination page.
+                    const action=last.actions?.find(item=>item.link===pending);
+                    last.choices=action?.choices || api.menu('products',selected).choices;
+                    engine?.restoreDesk(last.context);
+                }
             }
             pending = null;
             saveHistory(history,selected);
@@ -554,7 +592,12 @@
         async function handleSubmit(rawText,choice) {
             const text = (rawText || '').trim();
             if (!text || !selected || ended() || sendBtn.disabled) return;
-            if (!choice && /^(main menu|menu|ask another question|topics|ସୂଚୀ|ମେନୁ|ମୁଖ୍ୟ ମେନୁ|menu dekhao)$/i.test(text)) {
+            if (!choice && /^(ask another question|ଆଉ ଏକ ପ୍ରଶ୍ନ ପଚାରନ୍ତୁ)$/i.test(text)) {
+                inputEl.value='';
+                askAnother();
+                return;
+            }
+            if (!choice && /^(main menu|menu|topics|ସୂଚୀ|ମେନୁ|ମୁଖ୍ୟ ମେନୁ|menu dekhao)$/i.test(text)) {
                 inputEl.value='';
                 showMenu('main');
                 return;

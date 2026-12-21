@@ -146,7 +146,7 @@ test('Month And Year Follow The District Comparison',()=>{
 for (const lang of ['en','or']) {
     test('V3 Menu Coverage '+lang,()=>{
         const main=api.menu('main',lang);
-        assert.equal(main.choices.length,8);
+        assert.equal(main.choices.length,11);
         assert.equal(api.menu('unknown',lang),null);
         for (const [topic] of main.choices) {
             const menu=api.menu(topic,lang);
@@ -224,7 +224,7 @@ test('V3 End Once And Restart',()=>{
     assert.equal(e.help('Expected Yield','estimate').choices.length,7);
 });
 
-test('V3 Session Storage Round Trip And Single Navigation Resume',()=>{
+function sessionHarness() {
     // Isolate the actual storage functions without a browser or a DOM.
     const source=require('node:fs').readFileSync(require.resolve('./krushi-shati-ui.js'),'utf8');
     const vm=require('node:vm');
@@ -235,6 +235,11 @@ test('V3 Session Storage Round Trip And Single Navigation Resume',()=>{
     vm.runInContext(source.slice(source.indexOf('const STORAGE_KEY'),source.indexOf('async function fetchJsonSafe'))+
         source.slice(source.indexOf('const ended ='),source.indexOf('function showMenu'))+
         source.slice(source.indexOf('function resumeNavigation'),source.indexOf('function renderAllMessages')),env);
+    return env;
+}
+
+test('V3 Session Storage Round Trip And Single Navigation Resume',()=>{
+    const env=sessionHarness();
     for(const lang of ['en','or']){
         env.selected=lang;
         const menu=api.menu('soil',lang);
@@ -268,4 +273,159 @@ test('V3 No Substitution For Unavailable Season Or Year',()=>{
     e.help('Koraput');
     assert.match(e.help('Rabi').text,/No Verified/);
     assert.match(e.help('Koraput paddy productivity 2019').text,/No Verified/);
+});
+
+test('V4 Product menu, showcase and current homepage navigation',()=>{
+    for (const lang of ['en','or']) {
+        const e=create();
+        e.selectLanguage(lang);
+        const topics=api.menu('main',lang).choices.filter(([key])=>key==='products');
+        assert.equal(topics.length,1);
+        const menu=api.menu('products',lang);
+        assert.deepEqual(menu.choices.map(([id])=>id),['drone','device','compare']);
+        assert.deepEqual(menu.actions.map(a=>a.link),['product.html','contact.html']);
+        const reply=e.help(topics[0][1]);
+        assert.deepEqual(reply.choices,menu.choices);
+        assert.deepEqual(reply.actions,menu.actions);
+        assert.equal(reply.text,menu.text);
+        assert.equal(e.help('Product showcase').matchedId,'ks-showcase');
+        assert.equal(e.help('Where is Product in Useful Links?').matchedId,'ks-catalog');
+        const slides=e.help('Which slide comes first?');
+        assert.equal(slides.matchedId,'ks-slides');
+        assert.match(slides.text,lang==='or'?/ଡ୍ରୋନ୍.*IoT.*ଉତ୍ପାଦ.*ଆମ ବିଷୟରେ/:/4\.5.*Drone.*Soil Testing Device.*Product.*About Us/);
+    }
+});
+
+test('V4 Both languages have ten selectable components with working exploration anchors',()=>{
+    const fs=require('node:fs');
+    const parts=data.knowledge.records.filter(r=>r.category==='products' && r.component);
+    for (const lang of ['en','or']) {
+        const e=create();
+        e.selectLanguage(lang);
+        for (const [product,count] of [['drone',6],['device',4]]) {
+            const list=e.help('',product+'-parts');
+            const expected=parts.filter(r=>r.product===product);
+            assert.equal(expected.length,count);
+            assert.deepEqual(list.choices.map(([id])=>id).sort(),expected.map(r=>r.intent).sort());
+            const [page,anchor]=list.link.split('#');
+            assert.ok(anchor && fs.readFileSync(require.resolve('./'+page),'utf8').includes('id="'+anchor+'"'));
+            for (const [key,label] of list.choices) {
+                const record=expected.find(r=>r.intent===key);
+                const reply=e.help(label,key);
+                assert.equal(reply.context.component,key);
+                assert.equal(reply.text,lang==='or'?record.answerOr:record.answerEn);
+                assert.equal(reply.link,list.link);
+                assert.ok(reply.choices.length && reply.actions.every(a=>api.safeRoute(a.link)));
+            }
+        }
+    }
+});
+
+test('V4 Drone spray, rotation, component context and plural product requests',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    assert.equal(e.help('Tell Me About The Drone').matchedId,'ks-drone');
+    const spray=e.help('What About Its Spraying System?');
+    assert.equal(spray.context.component,'drone-spray');
+    assert.match(spray.text,/crop/i);
+    assert.equal(e.help('Show Me The Product').actions[0].link,'drone-product.html');
+    assert.equal(e.help('How do I rotate it?').matchedId,'ks-drone-demo');
+    assert.equal(e.help('What about its motor?').matchedId,'ks-drone-motor');
+    assert.equal(e.help('Show the mist over the field').matchedId,'ks-spray-demo');
+    assert.equal(e.help('Show me your products').matchedId,'ks-products');
+    const comparison=e.help('Compare the drone and soil testing device');
+    assert.equal(comparison.matchedId,'ks-compare');
+    assert.deepEqual(comparison.actions.map(a=>a.link),['drone-product.html','soil-product.html']);
+});
+
+test('V4 Soil demo, readings, guidance and request preview remain distinct',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    assert.equal(e.help('mati testing machine').matchedId,'ks-device');
+    assert.equal(e.help('How does it work?').matchedId,'ks-device-demo');
+    assert.equal(e.help('How do I rotate it?').matchedId,'ks-device-parts');
+    assert.match(e.help('Are its readings live?').text,/illustrative/i);
+    for (const key of ['ph','moisture','temperature']) assert.equal(e.help('What about its '+key+'?').matchedId,'ks-device-'+key);
+    assert.equal(e.help('What about its antenna?').matchedId,'ks-device-antenna');
+    assert.equal(e.help('Show me its page').link,'soil-product.html');
+    assert.equal(e.help('Soil health tips').matchedId,'ks-soil-health-tips');
+    assert.equal(e.help('Mati pariksha').matchedId,'ks-soil-testing');
+    assert.ok(e.help('Book a soil test').actions.some(a=>a.link==='soil-health-tips.html#soil-test'));
+});
+
+test('V4 Unknown hardware and commercial details offer verified contacts and the selected product',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    for (const [name,page,questions] of [
+        ['farming drne','drone-product.html',['Battery life?','What is the tank capacity?','flight time']],
+        ['Soil sensor','soil-product.html',['Sensor accuracy?','Is it waterproof?','Bluetooth?']]
+    ]) {
+        assert.equal(e.help(name).link,page);
+        for (const q of [...questions,'How much does it cost?','Can I buy it?','Is it available?','Warranty?','Training?','Delivery?']) {
+            const r=e.help(q);
+            assert.equal(r.matchedId,questions.includes(q)?'ks-specs':'ks-enquiry',q);
+            assert.deepEqual(r.actions.map(a=>a.link),['contact.html','https://wa.me/919438754108',page]);
+            assert.equal(r.context.enquiry,true);
+            assert.equal(r.context.product,page.startsWith('drone')?'drone':'device');
+            assert.match(r.text,/not published|does not give verified/);
+        }
+    }
+});
+
+test('V4 Roman Odia and Odia follow-ups respect the independent chat language',()=>{
+    const e=create();
+    e.selectLanguage('or');
+    for (const [q,id] of [['krushi dron','drone'],['ମୋଟର୍ କଣ କରେ','drone-motor'],['dam kete','enquiry'],
+        ['drone spray dekha','spray-demo'],['ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର','device'],['mati re kete probe pase','device-probes'],
+        ['sensor kete sathik','specs'],['ଏହାର ପୃଷ୍ଠା ଦେଖାନ୍ତୁ','device']]) {
+        const r=e.help(q);
+        assert.equal(r.matchedId,'ks-'+id,q);
+        assert.match(r.text,/[ଅ-୿]/);
+        assert.ok(r.choices.every(([,label])=>/[ଅ-୿]/.test(label)));
+    }
+    e.selectLanguage('en');
+    const alias=e.help('Ama Krushi');
+    assert.match(alias.text,/Mo Krushi/);
+    assert.doesNotMatch(alias.text,/Ama Krushi/);
+});
+
+test('V4 Product routes resume once with contextual choices, Ask Another and End Chat',()=>{
+    for (const lang of ['en','or']) for (const [product,page] of [
+        ['products','product.html'],['drone','drone-product.html'],['device','soil-product.html']
+    ]) {
+        const env=sessionHarness();
+        const e=create();
+        e.selectLanguage(lang);
+        const reply=e.help('Compare our products');
+        env.saveHistory([{role:'bot',...reply}],lang,page);
+        const saved=env.loadHistory();
+        env.selected=saved.lang;
+        env.history=saved.items;
+        env.pending=saved.pending;
+        env.engine=null;
+        env.resumeNavigation();
+        env.resumeNavigation();
+        const restored=env.loadHistory();
+        assert.equal(restored.lang,lang);
+        assert.equal(restored.pending,null);
+        assert.equal(restored.items.length,1);
+        const last=restored.items[0];
+        assert.equal(last.followUp,product+'Back');
+        assert.equal(last.context.product,product==='products'?null:product);
+        const other=create();
+        other.selectLanguage(lang);
+        other.restoreDesk(last.context);
+        assert.equal(other.help('How much does it cost?').link,page);
+        assert.equal(last.choices[0][0],{drone:'drone-parts',device:'device-demo',products:'drone'}[product]);
+        let focused=false;
+        env.inputEl={focus(){ focused=true; }};
+        env.askAnother();
+        assert.ok(focused);
+        assert.equal(env.history.length,1);
+        api.finishChat(env.history,lang,'Done');
+        api.finishChat(env.history,lang,'Done');
+        assert.equal(env.history.filter(item=>item.ended).length,1);
+        other.resetContext();
+        assert.equal(other.getLanguage(),null);
+    }
 });

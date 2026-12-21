@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "4.0.0",
   "assistantNameEn": "Krushi-Shati",
   "assistantNameOr": "କୃଷି ସାଥୀ",
   "verificationDate": "2026-12-17",
@@ -15,16 +15,17 @@
     "upcoming-services",
     "contact",
     "legal",
-    "navigation"
+    "navigation",
+    "products"
   ],
   "records": [
     {
       "id": "ks-platform-overview",
       "category": "platform",
       "questionEn": "What Is Mo Krushi?",
-      "answerEn": "Mo Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news.",
+      "answerEn": "Mo Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news. Explore the agricultural drone and soil testing device under Product.",
       "questionOr": "ମୋ କୃଷି କଣ?",
-      "answerOr": "ମୋ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ। ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ।",
+      "answerOr": "ମୋ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ। ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ। ଉତ୍ପାଦ ବିଭାଗରେ କୃଷି ଡ୍ରୋନ୍ ଓ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ।",
       "variations": [
         "What is Mo Krushi",
         "Tell me about Mo Krushi",
@@ -785,7 +786,7 @@
       "id": "ks-office-address",
       "category": "contact",
       "questionEn": "Where Is Your Office Located?",
-      "answerEn": "Our office is located at: Plot no 505/1597, Room No. 14, Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003, India. Office hours are Monday to Saturday, 09:00 AM – 06:00 PM IST.",
+      "answerEn": "Our office is located at: Plot no 505/1597, Room No. 14, Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003. Office hours are Monday to Saturday, 09:00 AM – 06:00 PM IST.",
       "questionOr": "ଆପଣଙ୍କ କାର୍ଯ୍ୟାଳୟ କେଉଁଠାରେ ଅବସ୍ଥିତ?",
       "answerOr": "ଆମର କାର୍ଯ୍ୟାଳୟ ଠିକଣା: ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪, ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩। କାର୍ଯ୍ୟାଳୟ ସମୟ: ସୋମବାର – ଶନିବାର, ସକାଳ ୦୯:୦୦ – ସନ୍ଧ୍ୟା ୦୬:୦୦।",
       "variations": [
@@ -903,9 +904,9 @@
       "id": "ks-legal-privacy-terms",
       "category": "legal",
       "questionEn": "Where Can I Read The Privacy Policy And Terms And Conditions?",
-      "answerEn": "Use The Footer To Read The Privacy Policy Or Terms And Conditions. Both Open As PDF Documents.",
+      "answerEn": "Open Privacy Policy or Terms And Conditions in the top information bar. Each opens a PDF in a new tab.",
       "questionOr": "ଗୋପନୀୟତା ନୀତି ଏବଂ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ କେଉଁଠି ପଢ଼ିପାରିବି?",
-      "answerOr": "ପୃଷ୍ଠା ତଳେ ଗୋପନୀୟତା ନୀତି ବା ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ବାଛନ୍ତୁ। ଉଭୟ ଦଲିଲ PDF ରେ ଖୋଲିବ।",
+      "answerOr": "ଉପର ସୂଚନା ପଟିରେ ଗୋପନୀୟତା ନୀତି ବା ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ବାଛନ୍ତୁ। PDF ନୂଆ ଟ୍ୟାବ୍‌ରେ ଖୋଲିବ।",
       "variations": [
         "Privacy Policy",
         "Terms and Conditions",
@@ -1486,8 +1487,8 @@
       "category": "navigation",
       "questionEn": "What Is Krushi-Shati?",
       "questionOr": "କୃଷି ସାଥୀ କିଏ?",
-      "answerEn": "I Answer From Mo Krushi Pages And Local Records. Ask About A District, Crop, Soil Or Scheme. I Cannot Confirm Bookings Or Read Live Weather.",
-      "answerOr": "ମୁଁ ମୋ କୃଷି ପୃଷ୍ଠା ଓ ସ୍ଥାନୀୟ ତଥ୍ୟରୁ ଉତ୍ତର ଦିଏ। ଜିଲ୍ଲା, ଫସଲ, ମାଟି ବା ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ। ବୁକିଂ ନିଶ୍ଚିତ କରିବା ବା ସଦ୍ୟ ପାଣିପାଗ କହିବା ସମ୍ଭବ ନୁହେଁ।",
+      "answerEn": "I Answer From Mo Krushi Pages And Local Records. Ask About A District, Crop, Soil Or Scheme. I Cannot Confirm Bookings Or Read Live Weather. Explore the agricultural drone and soil testing device under Product.",
+      "answerOr": "ମୁଁ ମୋ କୃଷି ପୃଷ୍ଠା ଓ ସ୍ଥାନୀୟ ତଥ୍ୟରୁ ଉତ୍ତର ଦିଏ। ଜିଲ୍ଲା, ଫସଲ, ମାଟି ବା ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ। ବୁକିଂ ନିଶ୍ଚିତ କରିବା ବା ସଦ୍ୟ ପାଣିପାଗ କହିବା ସମ୍ଭବ ନୁହେଁ। ଉତ୍ପାଦ ବିଭାଗରେ କୃଷି ଡ୍ରୋନ୍ ଓ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ।",
       "keywords": [
         "krushi shati",
         "krushi-shati",
@@ -1670,6 +1671,1075 @@
       "pageLink": "crop-advisory.html",
       "pageLabelEn": "Open Crop Advisory",
       "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-products",
+      "category": "products",
+      "intent": "products",
+      "product": null,
+      "component": false,
+      "labelEn": "Our Products",
+      "labelOr": "ଆମ ଉତ୍ପାଦ",
+      "questionEn": "What products do you show?",
+      "questionOr": "ଆପଣଙ୍କର କେଉଁ ଉତ୍ପାଦ ଅଛି?",
+      "variations": [
+        "Tell me about your products",
+        "ଉତ୍ପାଦ ଦେଖାନ୍ତୁ",
+        "Our Products",
+        "ଆମ ଉତ୍ପାଦ",
+        "What does Mo Krushi sell?",
+        "Show me your products",
+        "What 3D demos can I explore?",
+        "କେଉଁ ଉତ୍ପାଦର 3D ଦୃଶ୍ୟ ଦେଖିପାରିବି?"
+      ],
+      "romanOdia": [
+        "tumara product kana"
+      ],
+      "keywords": [
+        "Our Products",
+        "ଆମ ଉତ୍ପାଦ"
+      ],
+      "answerEn": "Explore Mo Krushi's Agricultural Technology. Which Product Would You Like To Know About?",
+      "answerOr": "ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ। କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?",
+      "related": [
+        "drone",
+        "device",
+        "compare"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-compare",
+      "category": "products",
+      "intent": "compare",
+      "product": null,
+      "component": false,
+      "labelEn": "Compare Our Products",
+      "labelOr": "ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା",
+      "questionEn": "How do your products differ?",
+      "questionOr": "ଦୁଇଟି ଉତ୍ପାଦ ମଧ୍ୟରେ ତଫାତ କଣ?",
+      "variations": [
+        "Drone vs soil device",
+        "ଡ୍ରୋନ୍ ଓ ମାଟି ଯନ୍ତ୍ରର ପାର୍ଥକ୍ୟ"
+      ],
+      "romanOdia": [
+        "duita product bhitare pharaka kana"
+      ],
+      "keywords": [
+        "Compare Our Products",
+        "ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା"
+      ],
+      "answerEn": "The drone demonstration focuses on field operations and targeted crop care. The soil device shows how pH, moisture and temperature can help you understand soil conditions. They address different farming needs.",
+      "answerOr": "ଡ୍ରୋନ୍ ପ୍ରଦର୍ଶନରେ କ୍ଷେତ କାମ ଓ ନିର୍ଦ୍ଦିଷ୍ଟ ଅଞ୍ଚଳର ଫସଲ ଯତ୍ନ ଦେଖାଯାଏ। ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରରେ pH, ଆର୍ଦ୍ରତା ଓ ତାପମାତ୍ରାରୁ ମାଟିର ଅବସ୍ଥା କିପରି ବୁଝିହୁଏ ଦେଖାଯାଏ। ଦୁଇଟିର ଉଦ୍ଦେଶ୍ୟ ଅଲଗା।",
+      "related": [
+        "drone",
+        "device",
+        "enquiry"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-catalog",
+      "category": "products",
+      "intent": "catalog",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Cards",
+      "labelOr": "ଉତ୍ପାଦ କାର୍ଡ",
+      "questionEn": "How do I open a product card?",
+      "questionOr": "ଉତ୍ପାଦ ପୃଷ୍ଠା କିପରି ଖୋଲିବି?",
+      "variations": [
+        "Back to products",
+        "ଉତ୍ପାଦ ତାଲିକାକୁ ଫେରିବି କିପରି",
+        "Where is Product in Useful Links?",
+        "Where are the product cards?",
+        "ଉତ୍ପାଦ ଲିଙ୍କ୍ କେଉଁଠି?",
+        "How do I find the footer links?",
+        "ଫୁଟର୍‌ରେ ଉତ୍ପାଦ କେଉଁଠି ଅଛି?"
+      ],
+      "romanOdia": [
+        "product page kemiti kholibi",
+        "product link kouthi",
+        "footer re product kouthi achhi"
+      ],
+      "keywords": [
+        "Product Cards",
+        "ଉତ୍ପାଦ କାର୍ଡ"
+      ],
+      "answerEn": "Choose Product between Features and Farming Data in the menu or in the footer’s Useful Links. Below the showcase, select the drone or soil device card anywhere, including its arrow. Back To Products returns to the showcase.",
+      "answerOr": "ମେନୁରେ ସୁବିଧା ଓ ଚାଷ ତଥ୍ୟ ମଝିରେ ବା ପୃଷ୍ଠା ତଳେ ଉପଯୋଗୀ ଲିଙ୍କ୍‌ରୁ ଉତ୍ପାଦ ବାଛନ୍ତୁ। ଭିଡିଓ ତଳେ ଡ୍ରୋନ୍ ବା ମାଟି ଯନ୍ତ୍ରର କାର୍ଡରେ ଯେକୌଣସି ସ୍ଥାନରେ କିମ୍ବା ତୀର ଚିହ୍ନରେ ଦବାନ୍ତୁ। ଫେରିବାକୁ ଉତ୍ପାଦ ତାଲିକାର ଲିଙ୍କ୍ ଦବାନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "showcase"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-slides",
+      "category": "products",
+      "intent": "slides",
+      "product": null,
+      "component": false,
+      "labelEn": "Homepage Slides",
+      "labelOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ସ୍ଲାଇଡ୍",
+      "questionEn": "How many homepage slides are there?",
+      "questionOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାରେ କେତୋଟି ସ୍ଲାଇଡ୍ ଅଛି?",
+      "variations": [
+        "Why does About Us change to Product?",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାର ବଟନ୍ କାହିଁକି ବଦଳେ",
+        "Which slide comes first?",
+        "Which products are on the homepage?",
+        "ପ୍ରଥମ ସ୍ଲାଇଡ୍ କଣ?",
+        "What is the first slide?",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାରେ ପ୍ରଥମେ କଣ ଦେଖାଯାଏ?"
+      ],
+      "romanOdia": [
+        "home page re kete slide achhi",
+        "home page re prathame kana ase"
+      ],
+      "keywords": [
+        "Homepage Slides",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାର ସ୍ଲାଇଡ୍"
+      ],
+      "answerEn": "The six homepage slides change every 4.5 seconds. First comes the Agricultural Drone, then the IoT Based Soil Testing Device. Both show Product. The four farmer slides that follow show About Us. Select a dot to jump to a slide.",
+      "answerOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ଛଅଟି ସ୍ଲାଇଡ୍ ପ୍ରତି ୪.୫ ସେକେଣ୍ଡରେ ବଦଳେ। ପ୍ରଥମେ କୃଷି ଡ୍ରୋନ୍ ଓ ତା’ପରେ IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖାଯାଏ। ଦୁଇଟିରେ ଉତ୍ପାଦ ବଟନ୍ ଥାଏ। ପରବର୍ତ୍ତୀ ଚାରିଟି ଚାଷୀଙ୍କ ଛବିରେ ଆମ ବିଷୟରେ ବଟନ୍ ଥାଏ। ସ୍ଲାଇଡ୍ ବାଛିବାକୁ ବିନ୍ଦୁ ଦବାନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "catalog"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "home.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-enquiry",
+      "category": "products",
+      "intent": "enquiry",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Availability",
+      "labelOr": "ଉତ୍ପାଦର ଉପଲବ୍ଧତା",
+      "questionEn": "Where can I buy these products?",
+      "questionOr": "ଉତ୍ପାଦ କେଉଁଠି କିଣିବି?",
+      "variations": [
+        "Do you offer product training?",
+        "ଉତ୍ପାଦର ଦାମ କେତେ",
+        "How can I contact you about a product?",
+        "ଉତ୍ପାଦ ବିଷୟରେ କାହାକୁ ପଚାରିବି?"
+      ],
+      "romanOdia": [
+        "product dam kete",
+        "product bisayare kahaku pacharibi"
+      ],
+      "keywords": [
+        "Product Availability",
+        "ଉତ୍ପାଦର ଉପଲବ୍ଧତା"
+      ],
+      "answerEn": "Mo Krushi has not published prices, purchase availability, delivery, warranty or training terms. The demonstrations do not verify specifications, certification or performance. Contact our team for confirmation.",
+      "answerOr": "ମୋ କୃଷି ଏଯାଏଁ ଦାମ, ବିକ୍ରୟ ଉପଲବ୍ଧତା, ବିତରଣ, ୱାରେଣ୍ଟି ବା ପ୍ରଶିକ୍ଷଣର ସର୍ତ୍ତ ପ୍ରକାଶ କରିନାହିଁ। ପ୍ରଦର୍ଶନରୁ ଯାନ୍ତ୍ରିକ ବିବରଣୀ, ପ୍ରମାଣପତ୍ର ବା କାର୍ଯ୍ୟଦକ୍ଷତା ନିଶ୍ଚିତ ହୁଏନାହିଁ। ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "compare"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone",
+      "category": "products",
+      "intent": "drone",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Agricultural Drone",
+      "labelOr": "କୃଷି ଡ୍ରୋନ୍",
+      "questionEn": "What is the agricultural drone?",
+      "questionOr": "କୃଷି ଡ୍ରୋନ୍ କଣ?",
+      "variations": [
+        "Tell me about the drone",
+        "ଡ୍ରୋନ୍ ବିଷୟରେ କୁହନ୍ତୁ"
+      ],
+      "romanOdia": [
+        "drone bisayare kuha"
+      ],
+      "keywords": [
+        "Agricultural Drone",
+        "କୃଷି ଡ୍ରୋନ୍"
+      ],
+      "answerEn": "Mo Krushi shows how drones could support field operations and precision farming. Scroll from the introduction across the crops to the landing area, then explore the six highlighted parts.",
+      "answerOr": "କ୍ଷେତ କାମ ଓ ସଠିକ୍ ଚାଷ ପାଇଁ ଡ୍ରୋନ୍ କିପରି ସହାୟକ ହୋଇପାରେ ମୋ କୃଷିରେ ଦେଖନ୍ତୁ। ତଳକୁ ସ୍କ୍ରୋଲ୍ କଲେ ଡ୍ରୋନ୍ ଫସଲ ଉପର ଦେଇ ଅବତରଣ କରେ। ତା’ପରେ ଛଅଟି ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-apps",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Agricultural Drone",
+      "pageLabelOr": "କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-apps",
+      "category": "products",
+      "intent": "drone-apps",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Agricultural Applications",
+      "labelOr": "କ୍ଷେତରେ ବ୍ୟବହାର",
+      "questionEn": "What is precision farming with drones?",
+      "questionOr": "କୃଷିରେ ଡ୍ରୋନ୍ କିପରି ବ୍ୟବହାର ହୁଏ?",
+      "variations": [
+        "Can a drone spray crops?",
+        "ଡ୍ରୋନ୍ ଦ୍ୱାରା ସିଞ୍ଚନ",
+        "Agricultural spraying",
+        "Precision agriculture",
+        "Field operations"
+      ],
+      "romanOdia": [
+        "drone re spray kemiti hue"
+      ],
+      "keywords": [
+        "Agricultural Applications",
+        "କ୍ଷେତରେ ବ୍ୟବହାର"
+      ],
+      "answerEn": "Precision farming targets work where a field needs it. The page illustrates field management and crop protection, including spraying with compatible equipment and appropriate operating practices. It gives no verified coverage or spray rate.",
+      "answerOr": "ସଠିକ୍ ଚାଷରେ କ୍ଷେତର ଯେଉଁଠି ଆବଶ୍ୟକ ସେଠାରେ କାମ କରାଯାଏ। ପୃଷ୍ଠାରେ କ୍ଷେତ ପରିଚାଳନା ଓ ଉପଯୁକ୍ତ ସରଞ୍ଜାମ ଓ ପଦ୍ଧତିରେ ସିଞ୍ଚନ ଭଳି ଫସଲ ସୁରକ୍ଷାର ଉଦାହରଣ ଅଛି। ସିଞ୍ଚନ ହାର ବା କ୍ଷେତ୍ରଫଳର ପ୍ରମାଣିତ ତଥ୍ୟ ନାହିଁ।",
+      "related": [
+        "spray-demo",
+        "drone-spray",
+        "drone-tank"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Agricultural Drone",
+      "pageLabelOr": "କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-demo",
+      "category": "products",
+      "intent": "drone-demo",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Drone Flight And 3D View",
+      "labelOr": "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଓ 3D ଦୃଶ୍ୟ",
+      "questionEn": "How do I rotate the drone?",
+      "questionOr": "ଡ୍ରୋନ୍ କିପରି ଘୁରାଇବି?",
+      "variations": [
+        "How does the drone demo work?",
+        "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଦେଖିବି"
+      ],
+      "romanOdia": [
+        "drone kemiti ghureibi"
+      ],
+      "keywords": [
+        "Drone Flight And 3D View",
+        "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଓ 3D ଦୃଶ୍ୟ"
+      ],
+      "answerEn": "Scroll down to fly over the field and land, or up to reverse. In the approximate 3D view, drag or use arrow keys to rotate. Use Zoom In, Zoom Out or Reset View. A line connects the highlighted part to its label.",
+      "answerOr": "ତଳକୁ ସ୍କ୍ରୋଲ୍ କଲେ ଡ୍ରୋନ୍ କ୍ଷେତ ଉପରେ ଉଡ଼ି ଅବତରଣ କରେ। ଉପରକୁ ଗଲେ ଫେରେ। ଆନୁମାନିକ 3D ଦୃଶ୍ୟକୁ ଟାଣି କିମ୍ବା ତୀର କୀ ଦବାଇ ଘୁରାନ୍ତୁ। ଦୃଶ୍ୟକୁ ବଡ଼, ଛୋଟ ବା ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଇପାରିବେ। ରେଖାଟି ଅଂଶର ନାମ ଦେଖାଏ।",
+      "related": [
+        "drone-parts",
+        "spray-demo",
+        "drone-apps"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Agricultural Drone",
+      "pageLabelOr": "କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-parts",
+      "category": "products",
+      "intent": "drone-parts",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Explore Drone Components",
+      "labelOr": "ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "questionEn": "What parts does the drone have?",
+      "questionOr": "ଡ୍ରୋନ୍‌ରେ କେଉଁ ଅଂଶ ଅଛି?",
+      "variations": [
+        "How are drone parts highlighted?",
+        "ଡ୍ରୋନ୍ ଅଂଶର ନାମ"
+      ],
+      "romanOdia": [
+        "drone ra parts kana"
+      ],
+      "keywords": [
+        "Explore Drone Components",
+        "ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "After landing, the tour highlights the propellers, motors, frame, liquid tank, spraying assembly and landing gear in turn, about five seconds each. Select a point to inspect it. The tour resumes after you pause.",
+      "answerOr": "ଅବତରଣ ପରେ ପ୍ରପେଲର୍, ମୋଟର୍, ଢାଞ୍ଚା, ଟାଙ୍କି, ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା ଓ ଅବତରଣ ଗୋଡ଼ ପ୍ରାୟ ପାଞ୍ଚ ସେକେଣ୍ଡ ଲେଖାଏଁ ଦେଖାଯାଏ। ବିନ୍ଦୁ ଦବାଇ ଅଂଶ ବାଛନ୍ତୁ। କିଛି ସମୟ ପରେ ପ୍ରଦର୍ଶନ ଆପେ ଚାଲେ।",
+      "related": [
+        "drone-propeller",
+        "drone-motor",
+        "drone-frame",
+        "drone-tank",
+        "drone-spray",
+        "drone-gear"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device",
+      "category": "products",
+      "intent": "device",
+      "product": "device",
+      "component": false,
+      "labelEn": "IoT Based Soil Testing Device",
+      "labelOr": "IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର",
+      "questionEn": "What is the soil testing machine?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କଣ?",
+      "variations": [
+        "Soil checking device",
+        "ମାଟି ଯାଞ୍ଚ ଯନ୍ତ୍ର"
+      ],
+      "romanOdia": [
+        "mati pariksha yantra",
+        "mati testing machine",
+        "mati parikhya jantra"
+      ],
+      "keywords": [
+        "IoT Based Soil Testing Device",
+        "IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର"
+      ],
+      "answerEn": "The IoT Based Soil Testing Device demonstration shows how a field device can present soil pH, moisture and temperature. The readings are examples. For guidance use Soil Health Tips. Book A Soil Test opens a separate request preview.",
+      "answerOr": "IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରର ପ୍ରଦର୍ଶନରେ ମାଟିର pH, ଆର୍ଦ୍ରତା ଓ ତାପମାତ୍ରାର ନମୁନା ମାନ ଦେଖାଯାଏ। ପରାମର୍ଶ ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଦେଖନ୍ତୁ। ପରୀକ୍ଷା ବୁକିଂ ଅନୁରୋଧର ପୂର୍ବାବଲୋକନ ଅଲଗା।",
+      "related": [
+        "device-demo",
+        "device-readings",
+        "device-parts"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-demo",
+      "category": "products",
+      "intent": "device-demo",
+      "product": "device",
+      "component": false,
+      "labelEn": "How Does It Work?",
+      "labelOr": "ଏହା କିପରି କାମ କରେ?",
+      "questionEn": "How does the soil testing device work?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କିପରି କାମ କରେ?",
+      "variations": [
+        "Show the soil demo stages",
+        "ମାଟି ଯନ୍ତ୍ର ପ୍ରଦର୍ଶନର ପର୍ଯ୍ୟାୟ",
+        "How do the probes enter and leave the soil?",
+        "ଯନ୍ତ୍ରଟି ଚାଲୁ ହେଲେ କଣ ହୁଏ?",
+        "Show me the power-on demo",
+        "How does soil insertion work?",
+        "How does the device come out of the soil?"
+      ],
+      "romanOdia": [
+        "mati machine kemiti chale",
+        "mati re machine kemiti pase"
+      ],
+      "keywords": [
+        "How Does It Work?",
+        "ଏହା କିପରି କାମ କରେ?"
+      ],
+      "answerEn": "Scroll down through six stages or up to reverse. The screen starts off, then shows Ready with a cyan light before any readings appear. Only the three probes enter the soil. The cutaway shows analysis with example readings. The device lifts out with readings still visible. Finally, drag the 3D view and select a point. This is a website demonstration, not a live test.",
+      "answerOr": "ଛଅଟି ପର୍ଯ୍ୟାୟ ଦେଖିବାକୁ ତଳକୁ ଓ ଫେରିବାକୁ ଉପରକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ। ଯନ୍ତ୍ର ଚାଲୁ ହେଲେ ମାପ ଦେଖାଇବା ପୂର୍ବରୁ ନୀଳ ଆଲୋକ ସହ ପ୍ରସ୍ତୁତ ସଙ୍କେତ ଦିଏ। କେବଳ ତିନୋଟି ପ୍ରୋବ୍ ମାଟିରେ ପଶେ। ବିଶ୍ଳେଷଣର ନମୁନା ମାନ ଦେଖାଯାଏ। ଯନ୍ତ୍ର ଉଠିଲେ ମଧ୍ୟ ମାନ ଦେଖାଯାଏ। ଶେଷରେ 3D ଛବି ଘୁରାଇ ବିନ୍ଦୁ ବାଛନ୍ତୁ। ଏହା ପ୍ରଦର୍ଶନ ମାତ୍ର।",
+      "related": [
+        "device-readings",
+        "device-parts",
+        "device-probes"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-parts",
+      "category": "products",
+      "intent": "device-parts",
+      "product": "device",
+      "component": false,
+      "labelEn": "Explore Device Components",
+      "labelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "questionEn": "What are the soil device parts?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଅଂଶ କଣ?",
+      "variations": [
+        "Rotate the soil device",
+        "ମାଟି ଯନ୍ତ୍ର କିପରି ଘୁରାଇବି",
+        "What are the soil device annotations?"
+      ],
+      "romanOdia": [
+        "mati machine parts dekha",
+        "mati machine kemiti ghureibi"
+      ],
+      "keywords": [
+        "Explore Device Components",
+        "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "At stage six, drag with a mouse or finger to rotate the 3D illustration. Select a point or a component name to follow its label to the enclosure, display, antenna or probes.",
+      "answerOr": "ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ମାଉସ୍ ବା ଆଙ୍ଗୁଠିରେ ଟାଣି 3D ଛବି ଘୁରାନ୍ତୁ। ଆବରଣ, ପରଦା, ଆଣ୍ଟେନା ବା ପ୍ରୋବ୍ ଚିହ୍ନିବାକୁ ବିନ୍ଦୁ ବା ଅଂଶର ନାମ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-case",
+        "device-display",
+        "device-antenna",
+        "device-probes"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-readings",
+      "category": "products",
+      "intent": "device-readings",
+      "product": "device",
+      "component": false,
+      "labelEn": "Understand Soil Readings",
+      "labelOr": "ମାଟିର ମାନ ବୁଝନ୍ତୁ",
+      "questionEn": "Are the device readings live?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ପ୍ରକୃତ ମାପ ଦେଖାଯାଏ କି?",
+      "variations": [
+        "Explain the soil readings",
+        "ମାଟି ମାପର ଅର୍ଥ କଣ"
+      ],
+      "romanOdia": [
+        "reading sata ki"
+      ],
+      "keywords": [
+        "Understand Soil Readings",
+        "ମାଟିର ମାନ ବୁଝନ୍ତୁ"
+      ],
+      "answerEn": "The display uses illustrative values only. pH indicates acidity or alkalinity, moisture indicates water content for irrigation planning, and temperature describes how warm the soil is. These examples cannot diagnose your field.",
+      "answerOr": "ପରଦାର ମାନ କେବଳ ଉଦାହରଣ। pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ। ଆର୍ଦ୍ରତାରୁ ଜଳସେଚନ ଯୋଜନା ପାଇଁ ଜଳର ପରିମାଣ ଓ ତାପମାତ୍ରାରୁ ମାଟିର ଉଷ୍ଣତା ବୁଝିହୁଏ। ଏଗୁଡ଼ିକ ଆପଣଙ୍କ କ୍ଷେତର ମାପ ନୁହେଁ।",
+      "related": [
+        "device-ph",
+        "device-moisture",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-ph",
+      "category": "products",
+      "intent": "device-ph",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil pH",
+      "labelOr": "ମାଟିର pH",
+      "questionEn": "What does device pH mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ pH ଅର୍ଥ କଣ?",
+      "variations": [
+        "Explain the pH reading",
+        "ପରଦାରେ pH"
+      ],
+      "romanOdia": [
+        "device ph kana"
+      ],
+      "keywords": [
+        "Soil pH",
+        "ମାଟିର pH"
+      ],
+      "answerEn": "The example pH reading illustrates soil acidity or alkalinity, which matters for crop suitability. Use a verified field result in Soil Health Tips.",
+      "answerOr": "ନମୁନା pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ। ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସରେ ପରୀକ୍ଷିତ ମାନ ଦିଅନ୍ତୁ।",
+      "related": [
+        "device-readings",
+        "device-moisture",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-moisture",
+      "category": "products",
+      "intent": "device-moisture",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil Moisture",
+      "labelOr": "ମାଟିର ଆର୍ଦ୍ରତା",
+      "questionEn": "What does the moisture reading mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ଆର୍ଦ୍ରତା କଣ ବୁଝାଏ?",
+      "variations": [
+        "Device water content",
+        "ଆର୍ଦ୍ରତାର ନମୁନା ମାପ"
+      ],
+      "romanOdia": [
+        "machine moisture kana"
+      ],
+      "keywords": [
+        "Soil Moisture",
+        "ମାଟିର ଆର୍ଦ୍ରତା"
+      ],
+      "answerEn": "Moisture describes water in the soil. A field measurement can inform irrigation planning. The demonstration percentage is only an example.",
+      "answerOr": "ଆର୍ଦ୍ରତା ମାଟିରେ ଜଳର ପରିମାଣ ବୁଝାଏ। କ୍ଷେତର ମାପ ଜଳସେଚନ ଯୋଜନାରେ ସାହାଯ୍ୟ କରେ। ପ୍ରଦର୍ଶନର ଶତକଡ଼ା ମାନ ଏକ ଉଦାହରଣ।",
+      "related": [
+        "device-readings",
+        "device-ph",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-temperature",
+      "category": "products",
+      "intent": "device-temperature",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil Temperature",
+      "labelOr": "ମାଟିର ତାପମାତ୍ରା",
+      "questionEn": "What does the device temperature mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ତାପମାତ୍ରା କଣ ବୁଝାଏ?",
+      "variations": [
+        "Explain the temperature reading",
+        "ପରଦାର ତାପମାତ୍ରା"
+      ],
+      "romanOdia": [
+        "machine temperature kana"
+      ],
+      "keywords": [
+        "Soil Temperature",
+        "ମାଟିର ତାପମାତ୍ରା"
+      ],
+      "answerEn": "Soil temperature describes the warmth around the probes. The demonstration illustrates growing conditions and does not report live air or soil temperatures.",
+      "answerOr": "ମାଟିର ତାପମାତ୍ରା ପ୍ରୋବ୍ ଚାରିପାଖର ଉଷ୍ଣତା ବୁଝାଏ। ଏହା ଫସଲ ବଢ଼ିବା ପରିସ୍ଥିତିର ଉଦାହରଣ। ବର୍ତ୍ତମାନର ମାଟି ବା ବାୟୁର ମାପ ନୁହେଁ।",
+      "related": [
+        "device-readings",
+        "device-ph",
+        "device-moisture"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-propeller",
+      "category": "products",
+      "intent": "drone-propeller",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Propeller System",
+      "labelOr": "ପ୍ରପେଲର୍ ବ୍ୟବସ୍ଥା",
+      "questionEn": "What is the use of drone propellers?",
+      "questionOr": "ପ୍ରପେଲର୍ କଣ କରେ?",
+      "variations": [
+        "How does a drone lift off?",
+        "ଡ୍ରୋନ୍ କିପରି ଉଡ଼େ"
+      ],
+      "romanOdia": [
+        "drone pankha kama kana"
+      ],
+      "keywords": [
+        "Propeller System",
+        "ପ୍ରପେଲର୍ ବ୍ୟବସ୍ଥା"
+      ],
+      "answerEn": "The blades above the motors generate lift. Coordinated rotation helps the drone hold position and change direction. Select its highlighted point after landing.",
+      "answerOr": "ମୋଟର୍ ଉପରେ ଥିବା ପଙ୍ଖା ଡ୍ରୋନ୍‌କୁ ଉପରକୁ ଉଠାଏ। ସମନ୍ୱିତ ଘୂର୍ଣ୍ଣନ ଡ୍ରୋନ୍‌କୁ ସ୍ଥିର ରଖିବା ଓ ଦିଗ ବଦଳାଇବାରେ ସାହାଯ୍ୟ କରେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-motor",
+      "category": "products",
+      "intent": "drone-motor",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Motor Assembly",
+      "labelOr": "ମୋଟର୍ ଅଂଶ",
+      "questionEn": "What does the drone motor do?",
+      "questionOr": "ଡ୍ରୋନ୍ ମୋଟର୍ କଣ କରେ?",
+      "variations": [
+        "Where are the drone motors?",
+        "ମୋଟର୍ କେଉଁଠି ଅଛି"
+      ],
+      "romanOdia": [
+        "motor ra kama kana"
+      ],
+      "keywords": [
+        "Motor Assembly",
+        "ମୋଟର୍ ଅଂଶ"
+      ],
+      "answerEn": "At the end of each arm, a motor turns the propeller above it to support flight. Select its highlighted point after landing.",
+      "answerOr": "ପ୍ରତ୍ୟେକ ବାହୁର ଶେଷରେ ଥିବା ମୋଟର୍ ଉପର ପଙ୍ଖାକୁ ଘୁରାଇ ଉଡ଼ାଣରେ ସାହାଯ୍ୟ କରେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-frame",
+      "category": "products",
+      "intent": "drone-frame",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Main Body And Frame",
+      "labelOr": "ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା",
+      "questionEn": "What supports the drone arms?",
+      "questionOr": "ଡ୍ରୋନ୍‌ର ଢାଞ୍ଚା କଣ କରେ?",
+      "variations": [
+        "Where is the drone frame?",
+        "ଡ୍ରୋନ୍‌ର ମୁଖ୍ୟ ଅଂଶ"
+      ],
+      "romanOdia": [
+        "drone dhanca kana"
+      ],
+      "keywords": [
+        "Main Body And Frame",
+        "ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା"
+      ],
+      "answerEn": "The central body and arms form the supporting frame. They hold the motors and other parts together above the tank. Select its highlighted point after landing.",
+      "answerOr": "ଟାଙ୍କି ଉପରେ ଥିବା ମୁଖ୍ୟ ଅଂଶ ଓ ବାହୁ ମିଶି ଢାଞ୍ଚା ଗଢ଼ନ୍ତି। ଏହା ମୋଟର୍ ଓ ଅନ୍ୟ ଅଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-tank",
+      "category": "products",
+      "intent": "drone-tank",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Agricultural Liquid Tank",
+      "labelOr": "କୃଷି ତରଳ ଟାଙ୍କି",
+      "questionEn": "What is the drone tank for?",
+      "questionOr": "ଡ୍ରୋନ୍ ଟାଙ୍କିର କାମ କଣ?",
+      "variations": [
+        "Where is liquid stored?",
+        "ତରଳ କେଉଁଠି ରହେ"
+      ],
+      "romanOdia": [
+        "drone tanki kana kare"
+      ],
+      "keywords": [
+        "Agricultural Liquid Tank",
+        "କୃଷି ତରଳ ଟାଙ୍କି"
+      ],
+      "answerEn": "The white tank beneath the central frame holds agricultural liquids for compatible spraying operations. Select its highlighted point after landing.",
+      "answerOr": "ମୁଖ୍ୟ ଢାଞ୍ଚା ତଳେ ଥିବା ଧଳା ଟାଙ୍କି ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ କୃଷି ତରଳ ରଖେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-spray",
+      "category": "products",
+      "intent": "drone-spray",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Spraying Assembly",
+      "labelOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା",
+      "questionEn": "What is the spraying assembly?",
+      "questionOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କଣ?",
+      "variations": [
+        "Where are the spray nozzles?",
+        "ନୋଜଲ୍ କେଉଁଠି ଅଛି",
+        "What about its spraying system?",
+        "How do the drone nozzles work?",
+        "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କିପରି କାମ କରେ?"
+      ],
+      "romanOdia": [
+        "spray nozzle kouthi",
+        "spray system kana kare"
+      ],
+      "keywords": [
+        "Spraying Assembly",
+        "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା"
+      ],
+      "answerEn": "The lines beneath the arms feed the spray nozzles. In the field animation, fine droplets fan down to the crop tops and fade on contact. After landing, select Spraying Assembly to locate the parts. The animation does not establish a real spray rate.",
+      "answerOr": "ବାହୁ ତଳର ନଳୀ ଦେଇ ନୋଜଲ୍‌କୁ ତରଳ ଯାଏ। କ୍ଷେତର ଦୃଶ୍ୟରେ ସୂକ୍ଷ୍ମ ବୁନ୍ଦା ତଳକୁ ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ। ଅବତରଣ ପରେ ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା ବାଛି ଅଂଶ ଦେଖନ୍ତୁ। ଏହାରୁ ପ୍ରକୃତ ସିଞ୍ଚନ ହାର ଜଣାପଡ଼େ ନାହିଁ।",
+      "related": [
+        "spray-demo",
+        "drone-parts",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-gear",
+      "category": "products",
+      "intent": "drone-gear",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Landing Gear",
+      "labelOr": "ଅବତରଣ ଗୋଡ଼",
+      "questionEn": "What supports the drone on the ground?",
+      "questionOr": "ଡ୍ରୋନ୍ ଭୂମିରେ କିପରି ଠିଆ ହୁଏ?",
+      "variations": [
+        "What is landing gear?",
+        "ଅବତରଣ ଗୋଡ଼ର କାମ"
+      ],
+      "romanOdia": [
+        "drone ra goda kahinki"
+      ],
+      "keywords": [
+        "Landing Gear",
+        "ଅବତରଣ ଗୋଡ଼"
+      ],
+      "answerEn": "The angled supports and rails below the tank carry the drone on the ground during take-off and landing. Select its highlighted point after landing.",
+      "answerOr": "ଟାଙ୍କି ତଳର ତେରଛା ଗୋଡ଼ ଓ ଦଣ୍ଡ ଉଡ଼ାଣ ଆରମ୍ଭ ଓ ଅବତରଣ ସମୟରେ ଭୂମିରେ ଡ୍ରୋନ୍‌ର ଭାର ସମ୍ଭାଳନ୍ତି। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-case",
+      "category": "products",
+      "intent": "device-case",
+      "product": "device",
+      "component": true,
+      "labelEn": "Protective Enclosure",
+      "labelOr": "ସୁରକ୍ଷା ଆବରଣ",
+      "questionEn": "What protects the soil device?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଆବରଣ କଣ?",
+      "variations": [
+        "What is the device housing?",
+        "ଯନ୍ତ୍ରର ପାର୍ଶ୍ୱ ବଟନ୍"
+      ],
+      "romanOdia": [
+        "machine ra cover kana"
+      ],
+      "keywords": [
+        "Protective Enclosure",
+        "ସୁରକ୍ଷା ଆବରଣ"
+      ],
+      "answerEn": "The silver casing surrounds the display and supports the device parts. Look for dark corner pads and the side button. Select its point in stage six.",
+      "answerOr": "ରୁପେଲି ଆବରଣ ପରଦାକୁ ଘେରି ଯନ୍ତ୍ରାଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ। କୋଣରେ କଳା ପ୍ୟାଡ୍ ଓ ପାର୍ଶ୍ୱରେ ବଟନ୍ ଦେଖନ୍ତୁ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-display",
+      "category": "products",
+      "intent": "device-display",
+      "product": "device",
+      "component": true,
+      "labelEn": "Digital Display",
+      "labelOr": "ଡିଜିଟାଲ୍ ପରଦା",
+      "questionEn": "What does the device display show?",
+      "questionOr": "ଯନ୍ତ୍ରର ପରଦାରେ କଣ ଦେଖାଯାଏ?",
+      "variations": [
+        "What is the cyan light?",
+        "ନୀଳ ଆଲୋକ କାହିଁକି",
+        "Device screen",
+        "Digital display"
+      ],
+      "romanOdia": [
+        "display re kana dekhae"
+      ],
+      "keywords": [
+        "Digital Display",
+        "ଡିଜିଟାଲ୍ ପରଦା"
+      ],
+      "answerEn": "The front screen shows the Mo Krushi logo and Ready status with a cyan light, then colour-coded example readings during analysis. These are illustrative only. Select its point in stage six.",
+      "answerOr": "ସାମ୍ନା ପରଦାରେ ମୋ କୃଷି ଲୋଗୋ ଓ ପ୍ରସ୍ତୁତି ସଙ୍କେତ ସହ ନୀଳ ଆଲୋକ ଦେଖାଯାଏ। ବିଶ୍ଳେଷଣ ସମୟର ରଙ୍ଗିନ ମାନ କେବଳ ଉଦାହରଣ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-antenna",
+      "category": "products",
+      "intent": "device-antenna",
+      "product": "device",
+      "component": true,
+      "labelEn": "Wireless Antenna",
+      "labelOr": "ବେତାର ଆଣ୍ଟେନା",
+      "questionEn": "Where is the device antenna?",
+      "questionOr": "ଆଣ୍ଟେନା କେଉଁଠି ଅଛି?",
+      "variations": [
+        "What is the antenna for?",
+        "ଆଣ୍ଟେନାର କାମ"
+      ],
+      "romanOdia": [
+        "antenna kana kare"
+      ],
+      "keywords": [
+        "Wireless Antenna",
+        "ବେତାର ଆଣ୍ଟେନା"
+      ],
+      "answerEn": "The black projection at the upper right represents a wireless antenna. The page does not specify a network, protocol or range. Select its point in stage six.",
+      "answerOr": "ଉପର ଡାହାଣ କୋଣର କଳା ଅଂଶଟି ବେତାର ଆଣ୍ଟେନା। ନେଟୱର୍କ, ଯୋଗାଯୋଗ ପଦ୍ଧତି ବା ଦୂରତା ବିଷୟରେ ତଥ୍ୟ ଦିଆଯାଇନାହିଁ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-probes",
+      "category": "products",
+      "intent": "device-probes",
+      "product": "device",
+      "component": true,
+      "labelEn": "Metallic Soil Sensor Probes",
+      "labelOr": "ଧାତବ ସେନ୍ସର୍ ପ୍ରୋବ୍",
+      "questionEn": "How many probes are there?",
+      "questionOr": "କେତୋଟି ପ୍ରୋବ୍ ଅଛି?",
+      "variations": [
+        "What touches the soil?",
+        "ମାଟିରେ କେଉଁ ଅଂଶ ପଶେ"
+      ],
+      "romanOdia": [
+        "mati re kete probe pase"
+      ],
+      "keywords": [
+        "Metallic Soil Sensor Probes",
+        "ଧାତବ ସେନ୍ସର୍ ପ୍ରୋବ୍"
+      ],
+      "answerEn": "Three pointed metal probes extend below the enclosure. They form the sensing area shown inside the soil while the screen and antenna stay above it. Select its point in stage six.",
+      "answerOr": "ଆବରଣ ତଳେ ତିନୋଟି ମୁନିଆ ଧାତବ ପ୍ରୋବ୍ ଅଛି। ପ୍ରଦର୍ଶନରେ ଏହି ସେନ୍ସର୍ ଅଂଶ ମାଟିରେ ପଶେ। ପରଦା ଓ ଆଣ୍ଟେନା ଉପରେ ରହେ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-showcase",
+      "category": "products",
+      "intent": "showcase",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Showcase",
+      "labelOr": "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ",
+      "questionEn": "How do the product videos switch?",
+      "questionOr": "ଉତ୍ପାଦର ଭିଡିଓ କିପରି ବଦଳେ?",
+      "variations": [
+        "Product showcase",
+        "How do I change product videos?",
+        "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ"
+      ],
+      "romanOdia": [
+        "product video kemiti badalibi",
+        "product video dekha"
+      ],
+      "keywords": [
+        "Product Showcase",
+        "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ"
+      ],
+      "answerEn": "On the Product page the drone video plays first. When a video ends, the next product comes forward with its own heading and image. Select a bottom indicator or swipe sideways on a touch screen to switch manually.",
+      "answerOr": "ଉତ୍ପାଦ ପୃଷ୍ଠାରେ ପ୍ରଥମେ ଡ୍ରୋନ୍ ଭିଡିଓ ଚାଲେ। ଭିଡିଓ ସରିଲେ ପରବର୍ତ୍ତୀ ଉତ୍ପାଦର ନାମ ଓ ଛବି ସାମ୍ନାକୁ ଆସେ। ନିଜେ ବଦଳାଇବାକୁ ତଳର ଚିହ୍ନ ଦବାନ୍ତୁ ବା ଟଚ୍ ସ୍କ୍ରିନ୍‌ରେ ପାର୍ଶ୍ୱକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ।",
+      "related": [
+        "catalog",
+        "drone",
+        "device"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-spray-demo",
+      "category": "products",
+      "intent": "spray-demo",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Watch The Spray Demonstration",
+      "labelOr": "ସିଞ୍ଚନ ପ୍ରଦର୍ଶନ ଦେଖନ୍ତୁ",
+      "questionEn": "Where can I see the drone spraying?",
+      "questionOr": "ଡ୍ରୋନ୍ ସିଞ୍ଚନ କେଉଁଠି ଦେଖିବି?",
+      "variations": [
+        "Show the spray animation",
+        "Does the mist reach the grass?",
+        "ସିଞ୍ଚନ ଦୃଶ୍ୟ ଦେଖାନ୍ତୁ",
+        "What is drone spraying?",
+        "ଡ୍ରୋନ୍ କିପରି ଫସଲ ଉପରେ ସିଞ୍ଚନ କରେ?"
+      ],
+      "romanOdia": [
+        "drone spray dekha",
+        "spray kouthi dekhibi",
+        "drone kemiti sinchana kare"
+      ],
+      "keywords": [
+        "Watch The Spray Demonstration",
+        "ସିଞ୍ଚନ ପ୍ରଦର୍ଶନ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "Scroll to the second scene and pause with the drone above the crops. Mist fans out from the nozzles, fades at the crop surface and stops as the drone leaves. Scroll back to replay it. This visual demonstration does not verify hardware performance.",
+      "answerOr": "ଦ୍ୱିତୀୟ ଦୃଶ୍ୟରେ ଡ୍ରୋନ୍ ଫସଲ ଉପରେ ଥିବାବେଳେ ସ୍କ୍ରୋଲ୍ ବନ୍ଦ କରନ୍ତୁ। ନୋଜଲ୍‌ରୁ ବୁନ୍ଦା ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ। ଡ୍ରୋନ୍ ଚାଲିଗଲେ ସିଞ୍ଚନ ବନ୍ଦ ହୁଏ। ପୁଣି ଦେଖିବାକୁ ଫେରି ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ। ଏହା କେବଳ ଦୃଶ୍ୟ ପ୍ରଦର୍ଶନ, ଯନ୍ତ୍ରର କାର୍ଯ୍ୟଦକ୍ଷତାର ପ୍ରମାଣ ନୁହେଁ।",
+      "related": [
+        "drone-spray",
+        "drone-apps",
+        "drone-demo"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Agricultural Drone",
+      "pageLabelOr": "କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-specs",
+      "category": "products",
+      "intent": "specs",
+      "product": null,
+      "component": false,
+      "labelEn": "Hardware Specifications",
+      "labelOr": "ଯାନ୍ତ୍ରିକ ବିବରଣୀ",
+      "questionEn": "Are the hardware specifications verified?",
+      "questionOr": "ଯନ୍ତ୍ରର ବିବରଣୀ ପ୍ରମାଣିତ କି?",
+      "variations": [
+        "What is the tank capacity?",
+        "What is the sensor accuracy?",
+        "ଡ୍ରୋନ୍ ବ୍ୟାଟେରୀର କ୍ଷମତା କେତେ?"
+      ],
+      "romanOdia": [
+        "drone battery kete samaya chale",
+        "sensor kete sathik"
+      ],
+      "keywords": [
+        "Hardware Specifications",
+        "ଯାନ୍ତ୍ରିକ ବିବରଣୀ"
+      ],
+      "answerEn": "The site does not give verified battery or tank capacity, flight time, spray rate or sensor accuracy. The 3D views and example readings illustrate the products. Please ask our team for confirmed specifications.",
+      "answerOr": "ବ୍ୟାଟେରୀ ବା ଟାଙ୍କିର କ୍ଷମତା, ଉଡ଼ାଣ ସମୟ, ସିଞ୍ଚନ ହାର ବା ସେନ୍ସର୍‌ର ସଠିକତା ବିଷୟରେ ପ୍ରମାଣିତ ତଥ୍ୟ ସାଇଟ୍‌ରେ ନାହିଁ। 3D ଦୃଶ୍ୟ ଓ ନମୁନା ମାପ କେବଳ ବୁଝାଇବା ପାଇଁ। ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "enquiry"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
     }
   ]
 }

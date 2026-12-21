@@ -1,0 +1,451 @@
+.product-hero {
+    --edge: clamp(28px, 5vw, 88px);
+    --headroom: var(--header-tab-height, 88px);
+    --motion: 1200ms;
+    --ease: ease-in-out;
+    --original-height: clamp(320px, 27vw, 460px);
+    --overhang: clamp(38px, 3.4vw, 54px);
+    height: calc(var(--original-height) + 135px);
+    margin-bottom: calc(var(--overhang) + 12px);
+    overflow: visible;
+    padding: 0;
+    text-align: left;
+    touch-action: pan-y pinch-zoom;
+}
+
+/* Round only the video and overlay, leaving the foreground free to project. */
+.product-hero::after {
+    border-radius: inherit;
+    background: radial-gradient(ellipse 58% 65% at 12% 53%, rgba(10,32,19,.48), transparent 90%);
+}
+
+.product-slide { display: contents; border-radius: inherit; }
+.product-scene, .product-scene > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+/* Keep an opaque base under the dissolving upper scene in both directions. */
+.product-scene {
+    isolation: isolate;
+    border-radius: inherit;
+    overflow: hidden;
+    transition: opacity var(--motion) ease-in-out;
+}
+.product-slide + .product-slide:not(.is-current) .product-scene { opacity: 0; }
+.product-scene video { opacity: 0; transition: opacity 350ms ease; }
+.product-scene video.playing { opacity: 1; }
+.product-hero.switching video { transition: none; }
+
+.product-copy, .product-object {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+}
+.product-copy {
+    inset: var(--headroom) 48% 55px var(--edge);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-shadow: 0 2px 6px rgba(10,32,19,.55);
+    transition: opacity 450ms ease-in-out;
+}
+.is-current .product-copy {
+    opacity: 1;
+    transition: opacity 750ms ease-in-out 450ms;
+}
+.product-copy h1 {
+    margin: 0;
+    font-size: clamp(1.85rem, 4vw, 3.7rem);
+    line-height: 1.24;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: white;
+    text-shadow: 0 2px 12px #11241755;
+}
+.product-copy p {
+    margin: 8px 0 0;
+    font-size: clamp(1rem, 1.35vw, 1.2rem);
+    line-height: 1.55;
+    color: white;
+}
+html[lang="or"] .product-copy h1 { letter-spacing: 0; line-height: 1.4; }
+
+.product-object {
+    /* Enlarge both axes of the previous contain box without stretching either PNG. */
+    inset: auto 1.5% calc(-1 * var(--overhang)) auto;
+    width: calc((43% - var(--edge)) * 1.18);
+    height: calc((var(--original-height) - var(--headroom) - 14px) * 1.18);
+    transform-origin: center;
+}
+.product-object img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 12px 9px rgba(12,32,18,.24)) drop-shadow(0 3px 3px rgba(12,32,18,.14));
+}
+.is-current .product-object {
+    z-index: 3;
+    transform: none;
+    opacity: 1;
+}
+/* Perspective halves the distant image, so a 0.6 scale gives 30% overall. */
+.product-hero.switching .product-object {
+    animation: product-depth var(--motion) var(--ease) reverse both;
+}
+.product-hero.switching .is-current .product-object {
+    animation-direction: normal;
+}
+@keyframes product-depth {
+    from { transform: perspective(900px) translateZ(-900px) scale(.6); opacity: 0; }
+    to { transform: perspective(900px) translateZ(0) scale(1); opacity: 1; }
+}
+
+.product-controls:not([hidden]) {
+    position: absolute;
+    z-index: 4;
+    bottom: clamp(8px, 1.3vw, 22px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+}
+.product-controls button {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: white;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+}
+.product-dot span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+.product-dot::before {
+    content: "";
+    height: 11px;
+    width: 11px;
+    background: rgba(255,255,255,.8);
+    border-radius: 4px;
+    box-shadow: 0 1px 4px rgba(10,32,19,.4), 0 0 0 1px rgba(10,32,19,.24);
+    transition: width 400ms, background-color 400ms;
+}
+.product-dot[aria-pressed="true"]::before { width: 21px; background: #F4A900; }
+.product-controls .product-toggle {
+    position: absolute;
+    right: 100%;
+    background: var(--green-deep);
+}
+.product-toggle:not(:focus-visible) {
+    clip-path: inset(50%);
+    pointer-events: none;
+}
+.product-controls button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: -3px;
+    box-shadow: inset 0 0 0 5px var(--green-deep);
+}
+.product-toggle:not(.paused) .play, .product-toggle.paused .pause { display: none; }
+
+@media (max-width: 992px) {
+    .product-hero {
+        --headroom: 28px;
+        --overhang: 32px;
+        height: 460px;
+    }
+    .product-object { height: calc((360px - var(--headroom) - 14px) * 1.18); }
+    .product-copy { right: 49%; }
+    .product-controls:not([hidden]) { bottom: 6px; }
+}
+@media (max-width: 700px) {
+    .product-hero {
+        --edge: 16px;
+        --overhang: 28px;
+        height: clamp(390px, 74vw, 440px);
+        margin-bottom: calc(var(--overhang) + 58px);
+        text-align: center;
+    }
+    .product-hero::after {
+        background: radial-gradient(ellipse 85% 40% at 50% 12%, rgba(8,30,16,.46), transparent 90%);
+    }
+    .product-copy { inset: 24px var(--edge) auto; }
+    .product-copy h1 { font-size: clamp(1.4rem, 6vw, 1.95rem); }
+    .product-copy p { margin-top: 4px; font-size: .94rem; line-height: 1.45; text-wrap: balance; }
+    .product-object {
+        right: 2%;
+        width: 96%;
+        height: calc((320px - 114px - 51px) * 1.18);
+    }
+    /* Keep the controls below the centred cutout on narrow screens. */
+    .product-controls:not([hidden]) { bottom: calc(-1 * var(--overhang) - 50px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .product-hero * { animation: none !important; transition: none !important; }
+}
+
+/* Product links — only the background takes the corner cut-out. */
+.product-catalog {
+    padding-block: clamp(32px, 4vw, 68px) clamp(64px, 7vw, 108px);
+    scroll-margin-top: 80px;
+}
+.product-catalog .section-heading {
+    text-align: center;
+    text-wrap: balance;
+    line-height: 1.4;
+    margin-bottom: clamp(60px, 7vw, 104px);
+}
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 90%;
+    margin-inline: auto;
+    gap: clamp(50.4px, 5.85vw, 93.6px);
+}
+.catalog-card {
+    --corner: clamp(72px, 7vw, 90px);
+    /* Enlarge the scoop independently of the caption's reserved space. */
+    --scoop: calc(var(--corner) * 1.19);
+    --cut: var(--scoop);
+    --motion: 550ms cubic-bezier(.22, .65, .28, 1);
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: min-content;
+    min-width: 0;
+    border-radius: clamp(24px, 3vw, 38px);
+    color: var(--ink);
+    text-decoration: none;
+}
+.catalog-card:focus-visible {
+    outline: 3px solid var(--green-deep);
+    outline-offset: 6px;
+}
+.catalog-surface, .catalog-surface::before {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+}
+.catalog-surface {
+    filter: drop-shadow(0 8px 12px rgba(31, 54, 35, .07));
+}
+.catalog-surface::before {
+    /* Extend the subtraction four units past both edges to avoid a subpixel seam. */
+    --mask: linear-gradient(#000 0 0), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 104 104'%3E%3Cpath d='M100 0A20 20 0 0 1 80 20H60A40 40 0 0 0 20 60V80A20 20 0 0 1 0 100V104H104V0Z'/%3E%3C/svg%3E");
+    --extent: calc(var(--cut) * 1.04);
+    --offset: calc(var(--cut) * -.04);
+    content: "";
+    background: radial-gradient(ellipse at 46% 34%, #f5ffdf, transparent 63%),
+                linear-gradient(145deg, #c3dfb3, #7aa47c);
+    -webkit-mask-image: var(--mask);
+    mask-image: var(--mask);
+    -webkit-mask-position: left top, right var(--offset) bottom var(--offset);
+    mask-position: left top, right var(--offset) bottom var(--offset);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%, var(--extent) var(--extent);
+    mask-size: 100% 100%, var(--extent) var(--extent);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: -webkit-mask-size var(--motion), -webkit-mask-position var(--motion),
+                mask-size var(--motion), mask-position var(--motion);
+}
+.catalog-soil .catalog-surface::before {
+    background: radial-gradient(ellipse at 52% 31%, #fffaf0, transparent 65%),
+                linear-gradient(150deg, #f2e3c5, #a2b294);
+}
+.catalog-art {
+    position: relative;
+    pointer-events: none;
+}
+.catalog-art img {
+    position: absolute;
+    max-width: none;
+    object-fit: contain;
+    filter: drop-shadow(0 14px 10px rgba(31, 47, 23, .25));
+    transition: transform var(--motion), filter var(--motion);
+}
+.catalog-drone .catalog-art img {
+    left: -2%;
+    top: 8%;
+    width: 104%;
+    height: 100%;
+}
+.catalog-soil .catalog-art img {
+    /* The device has wide transparent side margins. Size it by its height. */
+    left: 0;
+    top: -7cqw;
+    width: 100%;
+    height: calc(100% + 5cqw);
+}
+.catalog-mark {
+    position: absolute;
+    top: 2cqw;
+    right: 4cqw;
+    width: min(14cqw, 82px);
+}
+.catalog-mark img {
+    width: 100%;
+    height: auto;
+}
+.catalog-caption {
+    position: relative;
+    display: grid;
+    align-content: end;
+    text-align: left;
+    gap: 5px;
+    margin: 0 calc(var(--corner) + 4px) 4cqw 4cqw;
+    padding: calc(clamp(11px, 3cqw, 20px) + 1px);
+    min-height: clamp(94px, 22cqw, 144px);
+    transition: transform var(--motion);
+}
+.catalog-caption h3 {
+    color: #1f3623;
+    font-size: clamp(1.05rem, 4.8cqw, 1.875rem);
+    font-weight: 800;
+    line-height: 1.35;
+    text-wrap: balance;
+}
+.catalog-caption p {
+    color: #293f2b;
+    font-size: clamp(.875rem, 3cqw, 1.075rem);
+    font-weight: 500;
+    line-height: 1.45;
+}
+.catalog-arrow {
+    position: absolute;
+    /* Match the centre of the mask's quarter arc, 40% in from each edge. */
+    bottom: calc(var(--scoop) * .1);
+    right: calc(var(--scoop) * .1);
+    width: calc(var(--scoop) * .6);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #31563a, #1f3623 75%);
+    color: white;
+    transition: opacity var(--motion), transform var(--motion);
+}
+.catalog-arrow svg {
+    display: block;
+    width: 54%;
+    height: 54%;
+    stroke-width: 1.9;
+}
+
+/* Leave room for wrapped captions within a square on narrow cards. */
+@container (max-width: 430px) {
+    .catalog-drone .catalog-art img {
+        top: 20.5%;
+        height: 75%;
+    }
+    .catalog-caption {
+        min-height: 24cqw;
+        padding: clamp(3px, 10cqw - 28px, 12px) 1.5cqw;
+    }
+}
+
+/* Keep the notch and arrow open on small screens and touch-capable devices. */
+@media (min-width: 741px) and (hover: hover) and (not (any-pointer: coarse)) {
+    .catalog-card:not(:hover):not(:focus-visible) { --cut: 0px; }
+    .catalog-card:not(:hover):not(:focus-visible) .catalog-arrow {
+        opacity: 0;
+        transform: scale(.45);
+    }
+    .catalog-card:not(:hover):not(:focus-visible) .catalog-caption {
+        transform: translateX(2cqw);
+    }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .catalog-card:is(:hover, :focus-visible) .catalog-art img {
+        transform: perspective(900px) translate3d(0, -2%, 24px) scale(1.07);
+        filter: drop-shadow(0 22px 15px rgba(31, 47, 23, .31));
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .catalog-surface::before, .catalog-arrow, .catalog-caption, .catalog-art img {
+        transition: none;
+    }
+}
+
+/* Dedicated product pages */
+.inner-hero.catalog-detail {
+    height: auto;
+    min-height: clamp(390px, 34vw, 540px);
+    padding: 108px 6% 28px;
+    text-align: left;
+}
+.catalog-detail-layout {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1376px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 4%;
+    align-items: end;
+}
+.catalog-detail .inner-hero-title {
+    line-height: 1.35;
+    text-wrap: balance;
+}
+.catalog-detail-layout img {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 100%;
+    height: clamp(225px, 24vw, 390px);
+    object-fit: contain;
+    align-self: center;
+    filter: drop-shadow(0 10px 10px #10231355);
+}
+.catalog-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    place-self: start;
+    padding: 11px 18px;
+    min-height: 44px;
+    border-radius: 100px;
+    font-weight: 700;
+    background: var(--cream);
+    color: #1f3623;
+}
+.catalog-back:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+
+@media (max-width: 992px) {
+    .catalog-grid { width: calc(90% - 25.2px); }
+    .inner-hero.catalog-detail { padding-top: 28px; min-height: 320px; }
+}
+@media (max-width: 740px) {
+    .product-catalog .section-heading { margin-bottom: clamp(60px, 14vw, 94px); }
+    .catalog-grid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 504px;
+        width: 82.8%;
+        gap: clamp(62px, 13vw, 92px);
+    }
+    .inner-hero.catalog-detail { text-align: center; }
+    .catalog-detail-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    .catalog-detail .inner-hero-title { font-size: clamp(1.6rem, 6vw, 2.2rem); margin: 0; }
+    .catalog-detail-layout img { grid-area: auto; height: clamp(170px, 46vw, 265px); }
+    .catalog-back { justify-self: center; }
+}

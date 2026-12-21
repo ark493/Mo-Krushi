@@ -1,0 +1,620 @@
+/* Mo Krushi — IoT Soil Testing Device Product Page
+   Follows the same visual identity and responsive rhythm as drone-product.css */
+
+/* Fix position: sticky broken by html/body overflow-x: hidden in home.css */
+html:has(body.soil-page),
+body.soil-page {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+}
+
+.soil-page .top-bar { height: auto !important; }
+.soil-page .top-bar-inner {
+    flex-wrap: wrap;
+    row-gap: 3px;
+    padding-block: 4px !important;
+}
+.soil-page .top-message,
+.soil-page .top-meta .lang-switcher {
+    display: inline-flex;
+}
+.soil-page .top-message { white-space: normal; text-align: center; }
+.soil-page .top-meta { justify-content: center; }
+
+@media (max-width: 1160px) {
+    .soil-page .top-message { order: 1; flex-basis: 100%; justify-content: center; }
+    .soil-page .top-bar-inner { font-size: .78rem; }
+}
+@media (max-width: 680px) {
+    .soil-page .top-bar-inner { justify-content: center; }
+    .soil-page .top-message { order: 0; flex-basis: auto; font-size: .75rem; }
+    .soil-page .top-meta { gap: 2px 10px; }
+    .soil-page .top-meta .lang-btn { padding: 6px 9px; }
+    .soil-page .top-legal { gap: .4em; font-size: .75rem; }
+}
+
+.soil-story {
+    --forest: #1f3623;
+    --leaf: #28752d;
+    --gold: #f4a900;
+    --cream: #f7f5ee;
+    --ink-soft: #344436;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    margin-inline: calc(var(--frame-gutter-desktop, 48px) / 2);
+    padding: clamp(18px, 2vw, 32px) 0 clamp(48px, 6vw, 96px);
+    border-radius: var(--radius-hero, 36px);
+    background: var(--cream);
+    color: var(--forest);
+}
+
+.soil-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-inline-start: calc(var(--frame-gutter-desktop, 48px) / 2);
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    color: #ffffff;
+    background: var(--forest);
+    font-weight: 700;
+    font-size: .93rem;
+    text-decoration: none;
+    transition: background-color .25s ease;
+}
+.soil-back svg { transition: transform .25s ease; }
+.soil-back:is(:hover, :focus-visible) { background: var(--leaf); }
+.soil-back:is(:hover, :focus-visible) svg { transform: translateX(-3px); }
+.soil-story :focus-visible { outline: 3px solid var(--leaf); outline-offset: 3px; }
+
+/* Main two-column scroll choreography grid */
+.soil-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(24px, 3.8vw, 68px);
+    align-items: start;
+    position: relative;
+    margin-top: clamp(12px, 1.8vw, 24px);
+    min-width: 0;
+}
+
+.soil-grid > * {
+    min-width: 0;
+}
+
+/* Sticky 3D Viewport (Left column on desktop/laptop) */
+.soil-stage-wrap {
+    position: sticky;
+    top: clamp(14px, 3vh, 36px);
+    align-self: start;
+    height: min(82svh, 740px);
+    height: min(82dvh, 740px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 28px;
+    background: radial-gradient(ellipse at 50% 48%, #e4ecce 0%, #f1f0e6 56%, rgba(247, 245, 238, 0) 84%);
+}
+
+.soil-stage {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+}
+
+.soil-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity .35s ease;
+}
+
+.soil-story.has-3d .soil-canvas {
+    opacity: 1;
+}
+
+.soil-fallback {
+    position: absolute;
+    inset: 8%;
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+    filter: drop-shadow(0 18px 28px rgba(31, 54, 35, 0.16));
+    transition: opacity .35s ease;
+}
+
+.soil-story.has-3d .soil-fallback {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Pointer Leader Lines & Callout (matching drone-product.css) */
+.soil-pointer {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    user-select: none;
+}
+.soil-pointer[hidden] { display: none; }
+.soil-pointer-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+.soil-pointer-line {
+    fill: none;
+    stroke: var(--forest);
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+    filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.95));
+}
+.soil-pointer-dot {
+    fill: var(--gold);
+    stroke: var(--forest);
+    stroke-width: 0.7;
+}
+.soil-pointer-callout {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: var(--forest);
+    color: #ffffff;
+    font-size: clamp(.78rem, 1vw, .92rem);
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(31, 54, 35, 0.22);
+}
+
+/* Stage 06 interactive drag rotation & component hotspot dots */
+.soil-story.is-interactive .soil-canvas {
+    cursor: grab;
+    touch-action: none;
+}
+.soil-story.is-interactive .soil-canvas:active {
+    cursor: grabbing;
+}
+
+.soil-hotspots {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+}
+.soil-hotspots[hidden] { display: none; }
+.soil-hotspot-btn {
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: manipulation;
+}
+.soil-hotspot-btn::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--forest);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 2px 6px rgba(16, 37, 17, 0.45);
+    transition: transform .2s ease, background-color .2s ease;
+}
+.soil-hotspot-btn:hover::before { transform: scale(1.25); }
+.soil-hotspot-btn[aria-pressed="true"]::before {
+    transform: scale(1.42);
+    background: var(--gold);
+    box-shadow: 0 0 0 2px var(--forest), 0 3px 8px rgba(16, 37, 17, 0.45);
+}
+
+/* Stage 06 component explanation selector cards */
+.soil-parts-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+.soil-part-item {
+    width: 100%;
+    text-align: start;
+    padding: 13px 15px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(31, 54, 35, 0.14);
+    background: #ffffff;
+    color: var(--forest);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.soil-part-item:hover {
+    border-color: rgba(40, 117, 45, 0.42);
+}
+.soil-part-item.is-active {
+    border-color: var(--leaf);
+    background: #f2f8ec;
+    box-shadow: 0 6px 16px rgba(31, 54, 35, 0.08);
+}
+.soil-part-item h3 {
+    margin: 0;
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+.soil-part-item p {
+    margin: 4px 0 0 !important;
+    font-size: .92rem !important;
+    line-height: 1.48 !important;
+    color: var(--ink-soft);
+}
+
+/* Right-column narrative scenes */
+.soil-steps {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: clamp(28px, 5vh, 56px);
+}
+
+.soil-step {
+    min-height: clamp(320px, 48svh, 460px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: clamp(24px, 3.6vh, 40px);
+    max-width: 58ch;
+    opacity: 0.52;
+    transform: translateY(8px);
+    transition: opacity .32s ease, transform .32s ease;
+}
+
+.soil-step:first-child {
+    min-height: clamp(460px, 72svh, 660px);
+}
+
+.soil-step:last-child {
+    min-height: clamp(380px, 58svh, 540px);
+}
+
+.soil-step.is-active {
+    opacity: 1;
+    transform: none;
+}
+
+.soil-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--leaf);
+    font-size: .82rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.soil-label::before {
+    content: "";
+    width: 28px;
+    height: 3px;
+    background: var(--gold);
+    flex: 0 0 28px;
+}
+
+.soil-story h1,
+.soil-story h2 {
+    margin: 14px 0 0;
+    color: var(--forest);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.12;
+    text-wrap: balance;
+}
+.soil-story h1 {
+    font-size: clamp(2.4rem, 4.6vw, 4.4rem);
+    line-height: 1.06;
+}
+.soil-story h2 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+}
+.soil-step p:not(.soil-label) {
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.12vw, 1.12rem);
+    line-height: 1.66;
+}
+
+.soil-story:lang(or) :is(h1, h2, h3, .soil-label) {
+    letter-spacing: normal;
+    line-height: 1.38;
+    text-transform: none;
+}
+.soil-story:lang(or) .soil-label { font-size: .96rem; }
+
+/* Measurement cards in Scene 04 */
+.soil-metrics {
+    display: grid;
+    gap: 14px;
+    margin-top: 22px;
+    list-style: none;
+    padding: 0;
+}
+.soil-metric {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 14px;
+    align-items: start;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #ffffff;
+    border: 1px solid rgba(31, 54, 35, 0.1);
+    box-shadow: 0 6px 18px rgba(31, 54, 35, 0.05);
+}
+.soil-metric-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: .82rem;
+}
+.soil-metric-badge--ph { background: #146ce0; }
+.soil-metric-badge--moist { background: #269918; }
+.soil-metric-badge--temp { background: #dc7208; }
+.soil-metric h3 {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+.soil-metric p {
+    margin-top: 4px !important;
+    font-size: .95rem !important;
+    line-height: 1.5 !important;
+}
+
+/* Illustrative Demo Readings strip in Scene 05 */
+.soil-readings {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+.soil-reading {
+    padding: 16px 12px;
+    border-radius: 16px;
+    text-align: center;
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(31, 54, 35, 0.12);
+}
+.soil-reading--ph { background: linear-gradient(180deg, #1680ff 0%, #0a3d94 100%); }
+.soil-reading--moist { background: linear-gradient(180deg, #32b818 0%, #0f630e 100%); }
+.soil-reading--temp { background: linear-gradient(180deg, #f2880a 0%, #993f06 100%); }
+.soil-reading span {
+    display: block;
+    font-size: .85rem;
+    font-weight: 700;
+    opacity: 0.92;
+}
+.soil-reading strong {
+    display: block;
+    margin-top: 4px;
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    font-weight: 800;
+    line-height: 1.1;
+}
+.soil-demo-note {
+    margin-top: 12px !important;
+    font-size: .88rem !important;
+    color: #4f6151 !important;
+    font-style: italic;
+}
+
+/* Reserve right edge for floating action buttons on laptop/desktop */
+@media (min-width: 901px) and (max-width: 1600px) {
+    .soil-steps {
+        padding-inline-end: 46px;
+    }
+}
+
+/* Tablet Landscape & Short Laptops (e.g. 1024x768, 1366x768) */
+@media (min-width: 901px) and (max-height: 820px) {
+    .soil-stage-wrap {
+        top: 12px;
+        height: min(86svh, 660px);
+        height: min(86dvh, 660px);
+    }
+    .soil-step {
+        min-height: clamp(280px, 44svh, 400px);
+        padding-block: 22px;
+    }
+    .soil-step:first-child {
+        min-height: clamp(380px, 66svh, 540px);
+    }
+}
+
+/* Keep the demonstration in its own track, including on short landscape screens. */
+@media (max-width: 1024px) {
+    .soil-story {
+        --dock-clearance: max(56px, calc(env(safe-area-inset-right) + 38px));
+        --stage-height: min(76svh, 82vw, 580px);
+        --caption-space: 52px;
+        padding-block: 14px 28px;
+        border-radius: 24px;
+    }
+    .soil-story .soil-grid {
+        width: calc(100% - 20px) !important;
+        max-width: none !important;
+        grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+        gap: clamp(10px, 2.5vw, 26px);
+        padding-inline: 0 var(--dock-clearance);
+    }
+    .soil-back {
+        margin-inline-start: 10px;
+        font-size: .88rem;
+        padding: 9px 16px;
+    }
+    .soil-stage-wrap {
+        top: max(8px, calc(46svh - var(--stage-height) / 2));
+        height: var(--stage-height);
+        border-radius: 20px;
+    }
+    /* The canvas, SVG and hit targets use the same rectangle. The label
+       sits outside it, in the remaining space within the sticky column. */
+    .soil-canvas, .soil-pointer, .soil-hotspots {
+        position: absolute;
+        inset: 0 0 auto;
+        width: 100%;
+        height: calc(100% - var(--caption-space));
+        min-width: 0;
+        min-height: 0;
+    }
+    .soil-pointer-callout {
+        top: calc(100% + 4px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        max-width: 100%;
+        padding: 5px 8px;
+        white-space: normal;
+        text-align: center;
+        text-wrap: balance;
+        overflow-wrap: anywhere;
+    }
+    .soil-hotspot-btn { width: 44px; height: 44px; }
+    .soil-hotspot-btn[hidden] { display: none; }
+    .soil-hotspot-btn::before {
+        position: relative;
+        left: var(--marker-x, 0px);
+        top: var(--marker-y, 0px);
+    }
+    .soil-steps {
+        padding: 0;
+        min-width: 0;
+        text-align: start;
+        overflow-wrap: anywhere;
+    }
+    .soil-step,
+    .soil-step:first-child,
+    .soil-step:last-child {
+        min-height: clamp(210px, 42svh, 380px);
+        padding-block: clamp(20px, 4vw, 34px);
+        max-width: 100%;
+        opacity: 1;
+        transform: none;
+        border-bottom: 1px solid rgba(31, 54, 35, 0.08);
+    }
+    .soil-step:first-child { min-height: clamp(240px, 55svh, 480px); }
+    .soil-step:last-child { border-bottom: 0; padding-bottom: 0; }
+    .soil-story h1 { font-size: clamp(1.52rem, 5.2vw, 2.7rem); }
+    .soil-story h2 { font-size: clamp(1.24rem, 4.2vw, 1.95rem); }
+    .soil-label, .soil-story:lang(or) .soil-label {
+        font-size: .78rem;
+        letter-spacing: normal;
+    }
+    .soil-step p:not(.soil-label) {
+        font-size: clamp(.94rem, 2.4vw, 1.04rem);
+        line-height: 1.58;
+    }
+    .soil-metrics, .soil-parts-list { grid-template-columns: minmax(0, 1fr); }
+    .soil-metric, .soil-part-item {
+        padding: 12px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+    .soil-metric {
+        gap: 10px;
+        grid-template-columns: 38px minmax(0, 1fr);
+    }
+    .soil-metric-badge { width: 38px; height: 38px; font-size: .76rem; }
+    .soil-readings { gap: 6px; }
+    .soil-reading { padding: 10px 4px; border-radius: 12px; }
+    .soil-reading span { font-size: .76rem; }
+    .soil-reading strong { font-size: clamp(1.05rem, 3.6vw, 1.4rem); }
+}
+
+@media (max-width: 992px) {
+    .soil-story { margin-inline: calc(var(--frame-gutter-tablet) / 2); }
+}
+@media (max-width: 640px) {
+    .soil-story { margin-inline: calc(var(--frame-gutter-mobile) / 2); }
+}
+@media (max-width: 700px) {
+    .soil-story .soil-grid { grid-template-columns: minmax(0, 39fr) minmax(0, 61fr); }
+    .soil-label { gap: 6px; }
+    .soil-label::before { flex-basis: 14px; }
+    .soil-story h1, .soil-story h2, .soil-step p:not(.soil-label) { margin-top: 10px; }
+    .soil-metrics, .soil-parts-list, .soil-readings { margin-top: 14px; }
+    .soil-readings { grid-template-columns: minmax(0, 1fr); }
+    .soil-reading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 8px;
+    }
+    .soil-reading strong { margin: 0; }
+    .soil-metric, .soil-part-item { padding: 9px; }
+    .soil-metric { grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 6px; }
+    .soil-metric-badge { width: 30px; height: 30px; border-radius: 9px; }
+    .soil-metric div { display: contents; }
+    .soil-metric p { grid-column: 1 / -1; }
+    .soil-pointer-callout { padding: 4px; font-size: .75rem; }
+}
+@media (max-width: 480px) {
+    .soil-story {
+        --dock-clearance: max(50px, calc(env(safe-area-inset-right) + 34px));
+        --caption-space: 62px;
+        border-radius: 18px;
+    }
+    .soil-story .soil-grid {
+        grid-template-columns: minmax(0, min(36%, calc(100% - 158px))) minmax(0, 1fr);
+    }
+    .soil-step p:not(.soil-label), .soil-part-item p, .soil-metric p {
+        font-size: .875rem !important;
+        line-height: 1.53 !important;
+    }
+    .soil-step .soil-demo-note { font-size: .82rem !important; }
+    .soil-metric, .soil-part-item { padding: 8px; }
+    .soil-metric h3, .soil-part-item h3 { font-size: .95rem; line-height: 1.4; }
+    .soil-label, .soil-story:lang(or) .soil-label { font-size: .75rem; }
+}
+@media (max-width: 390px) {
+    .soil-metric { grid-template-columns: minmax(0, 1fr); }
+    .soil-reading { justify-content: center; flex-direction: column; }
+}
+@media (max-width: 1024px) and (max-height: 520px) {
+    .soil-story { --stage-height: calc(100svh - 16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .soil-story *,
+    .soil-story *::before,
+    .soil-story *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+    .soil-step {
+        opacity: 1;
+        transform: none;
+    }
+}

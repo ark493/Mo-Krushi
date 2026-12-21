@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        try {
+            if (localStorage.getItem('amaKrushiHomeLang') === 'en') document.documentElement.lang = 'en';
+        } catch { /* Keep the default Odia language when storage is unavailable. */ }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agricultural Drone | Mo Krushi</title>
+    <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <meta name="description" content="ଆଧୁନିକ କୃଷି ଜ୍ଞାନ, ଆବଶ୍ୟକୀୟ ସୂଚନା ଏବଂ ଡିଜିଟାଲ୍ ସୁବିଧା ସହିତ ଓଡ଼ିଶାର ଚାଷୀଙ୍କୁ ସଶକ୍ତ କରିବା।">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
+    <link rel="preload" as="image" href="assets/images/drone-product.png">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
+    <link rel="stylesheet" href="drone-product.css">
+    <noscript><style>#pageBufferOverlay { display: none; }</style></noscript>
+</head>
+<body class="inner-page product-page drone-page">
+    <!-- Page Buffering & Navigation Overlay (Mo Krushi Animation) -->
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
+        <div class="buffer-orbit"></div>
+        <div class="buffer-orbit-inner"></div>
+        <div class="buffer-logo-circle" aria-hidden="true">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ମୋ କୃଷି">
+            <strong class="buffer-name" lang="en">Mo Krushi</strong>
+            <strong class="buffer-name" lang="or">ମୋ କୃଷି</strong>
+        </div>
+        <div class="buffer-status" role="status">
+            <span lang="en">Loading...</span>
+            <span lang="or">ଲୋଡ୍ ହେଉଛି...</span>
+        </div>
+    </div>
+
+    <!-- Top Information Bar -->
+    <!-- ==========================================
+     TOP INFORMATION BAR
+     Purpose: Contact information, language switcher and legal links.
+     Used in: All pages
+========================================== -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-contacts">
+                <a href="mailto:amakrushi15@gmail.com" class="top-meta-item">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span>amakrushi15@gmail.com</span>
+                </a>
+                <a href="tel:+919438754108" class="top-meta-item">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>+91 9438754108</span>
+                </a>
+            </div>
+            <div class="top-message">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+                <span data-or="ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ ।" data-en="Smart Digital Agriculture Platform For Odisha's Farmers.">ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।</span>
+            </div>
+            <div class="top-meta">
+                <div class="lang-switcher" role="group" aria-label="Language Switcher">
+                    <button type="button" class="lang-btn active" id="langOr" data-lang="or">ଓଡ଼ିଆ</button>
+                    <button type="button" class="lang-btn" id="langEn" data-lang="en">EN</button>
+                </div>
+                <div class="top-legal">
+                    <a href="assets/documents/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" data-en="Privacy Policy" data-or="ଗୋପନୀୟତା ନୀତି">ଗୋପନୀୟତା ନୀତି</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="assets/documents/terms-and-conditions.pdf" target="_blank" rel="noopener noreferrer" data-en="Terms And Conditions" data-or="ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ">ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <main class="flight">
+        <a class="flight-back" href="product.html">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <span data-en="Back To Products" data-or="ଉତ୍ପାଦ ତାଲିକାକୁ ଫେରନ୍ତୁ">ଉତ୍ପାଦ ତାଲିକାକୁ ଫେରନ୍ତୁ</span>
+        </a>
+        <div class="container flight-rail">
+            <section class="flight-scene flight-intro" aria-labelledby="drone-title">
+                <div class="flight-slot launch" aria-hidden="true">
+                    <svg class="flight-contours" viewBox="0 0 600 380" fill="none" stroke="currentColor" stroke-width="1">
+                        <defs>
+                            <path id="terrace" d="M-20 300C65 116 166 263 247 126S493 1 632 145"/>
+                        </defs>
+                        <use href="#terrace" y="0"/>
+                        <use href="#terrace" y="16"/>
+                        <use href="#terrace" y="32"/>
+                        <use href="#terrace" y="48"/>
+                        <use href="#terrace" y="64"/>
+                        <use href="#terrace" y="80"/>
+                        <use href="#terrace" y="96"/>
+                        <use href="#terrace" y="112"/>
+                        <use href="#terrace" y="128"/>
+                        <use href="#terrace" y="144"/>
+                        <use href="#terrace" y="160"/>
+                        <use href="#terrace" y="176"/>
+                        <use href="#terrace" y="192"/>
+                    </svg>
+                    <img class="static-craft" src="assets/images/drone-product.png" width="1600" height="800" alt="">
+                </div>
+                <div class="flight-copy">
+                    <p class="flight-label" data-en="MO KRUSHI TECHNOLOGY" data-or="ମୋ କୃଷି ପ୍ରଯୁକ୍ତି">ମୋ କୃଷି ପ୍ରଯୁକ୍ତି</p>
+                    <h1 id="drone-title" data-en="Agricultural Drone" data-or="କୃଷି ଡ୍ରୋନ୍">କୃଷି ଡ୍ରୋନ୍</h1>
+                    <h2 data-en="A New Perspective On Smart Farming" data-or="ସ୍ମାର୍ଟ ଚାଷ ପାଇଁ ଏକ ନୂଆ ଦୃଷ୍ଟିକୋଣ">ସ୍ମାର୍ଟ ଚାଷ ପାଇଁ ଏକ ନୂଆ ଦୃଷ୍ଟିକୋଣ</h2>
+                    <p data-en="Discover Modern Agricultural Drone Technology Designed To Support Farmers In Exploring More Efficient, Precise And Technology-Driven Farming Practices." data-or="ଅଧିକ ଦକ୍ଷତା ଓ ସଠିକତାର ସହ ଚାଷ କରିବା ପାଇଁ ଚାଷୀଙ୍କୁ ନୂଆ ଉପାୟ ଖୋଜିବାରେ ସାହାଯ୍ୟ କରୁଥିବା ଆଧୁନିକ କୃଷି ଡ୍ରୋନ୍ ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ।">ଅଧିକ ଦକ୍ଷତା ଓ ସଠିକତାର ସହ ଚାଷ କରିବା ପାଇଁ ଚାଷୀଙ୍କୁ ନୂଆ ଉପାୟ ଖୋଜିବାରେ ସାହାଯ୍ୟ କରୁଥିବା ଆଧୁନିକ କୃଷି ଡ୍ରୋନ୍ ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                    <p data-en="From Agricultural Field Operations To Modern Crop Management, Mo Krushi Envisions Bringing Advanced Farming Technology Closer To Odisha&#x27;s Farmers." data-or="କ୍ଷେତ କାମଠାରୁ ଆଧୁନିକ ଫସଲ ପରିଚାଳନା ପର୍ଯ୍ୟନ୍ତ ଉନ୍ନତ କୃଷି ପ୍ରଯୁକ୍ତିକୁ ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ପାଖରେ ପହଞ୍ଚାଇବା ମୋ କୃଷିର ଲକ୍ଷ୍ୟ।">କ୍ଷେତ କାମଠାରୁ ଆଧୁନିକ ଫସଲ ପରିଚାଳନା ପର୍ଯ୍ୟନ୍ତ ଉନ୍ନତ କୃଷି ପ୍ରଯୁକ୍ତିକୁ ଓଡ଼ିଶାର ଚାଷୀଙ୍କ ପାଖରେ ପହଞ୍ଚାଇବା ମୋ କୃଷିର ଲକ୍ଷ୍ୟ।</p>
+                </div>
+            </section>
+
+            <section class="flight-scene flight-field" aria-labelledby="field-title">
+                <div class="field-landscape" aria-hidden="true">
+                    <div class="flight-slot field-hover">
+                        <img class="static-craft" src="assets/images/drone-product.png" width="1600" height="800" alt="">
+                    </div>
+                    <img class="flight-crops" src="assets/images/drone-field-grass.png" decoding="async" hidden alt="">
+                </div>
+                <div class="flight-copy">
+                    <div data-reveal>
+                        <p class="flight-label" data-en="TECHNOLOGY IN THE FIELD" data-or="ଚାଷ ଜମିରେ ପ୍ରଯୁକ୍ତି">ଚାଷ ଜମିରେ ପ୍ରଯୁକ୍ତି</p>
+                        <h2 id="field-title" data-en="Bringing Innovation To Every Field" data-or="ପ୍ରତି କ୍ଷେତରେ ନୂଆ ପ୍ରଯୁକ୍ତି">ପ୍ରତି କ୍ଷେତରେ ନୂଆ ପ୍ରଯୁକ୍ତି</h2>
+                    </div>
+                    <p data-reveal data-en="Agricultural Drone Technology Opens New Possibilities For Modern Farming By Supporting Field Operations, Improving Access To Agricultural Technology And Helping Farmers Explore More Informed Crop Management Practices." data-or="କ୍ଷେତ କାମରେ ସହାୟତା, କୃଷି ପ୍ରଯୁକ୍ତିର ସହଜ ଉପଲବ୍ଧତା ଓ ତଥ୍ୟ ଆଧାରିତ ଫସଲ ପରିଚାଳନା ମାଧ୍ୟମରେ କୃଷି ଡ୍ରୋନ୍ ଆଧୁନିକ ଚାଷ ପାଇଁ ନୂଆ ସମ୍ଭାବନା ଆଣିଛି।">କ୍ଷେତ କାମରେ ସହାୟତା, କୃଷି ପ୍ରଯୁକ୍ତିର ସହଜ ଉପଲବ୍ଧତା ଓ ତଥ୍ୟ ଆଧାରିତ ଫସଲ ପରିଚାଳନା ମାଧ୍ୟମରେ କୃଷି ଡ୍ରୋନ୍ ଆଧୁନିକ ଚାଷ ପାଇଁ ନୂଆ ସମ୍ଭାବନା ଆଣିଛି।</p>
+                    <ul class="flight-uses">
+                            <li data-reveal>
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8 14q0-6 8-6 0 8-8 6l5-4"/></svg>
+                                <div>
+                                    <h3 data-en="Crop Protection" data-or="ଫସଲ ସୁରକ୍ଷା">ଫସଲ ସୁରକ୍ଷା</h3>
+                                    <p data-en="Explore Drone-Assisted Agricultural Spraying Applications With Appropriate Equipment And Operating Practices." data-or="ଉପଯୁକ୍ତ ଉପକରଣ ଓ ସଠିକ୍ ପରିଚାଳନା ପଦ୍ଧତି ଅନୁସରଣ କରି ଡ୍ରୋନ୍ ସାହାଯ୍ୟରେ କୃଷି ଦ୍ରବଣ ସିଞ୍ଚନ ବିଷୟରେ ଜାଣନ୍ତୁ।">ଉପଯୁକ୍ତ ଉପକରଣ ଓ ସଠିକ୍ ପରିଚାଳନା ପଦ୍ଧତି ଅନୁସରଣ କରି ଡ୍ରୋନ୍ ସାହାଯ୍ୟରେ କୃଷି ଦ୍ରବଣ ସିଞ୍ଚନ ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                                </div>
+                            </li>
+                            <li data-reveal>
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M2 16l8-4M4 21l8-9m0 9 2-9m7 9-5-9M7 9a5 5 0 0 1 10 0"/></svg>
+                                <div>
+                                    <h3 data-en="Field Operations" data-or="କ୍ଷେତ କାମ">କ୍ଷେତ କାମ</h3>
+                                    <p data-en="Discover New Approaches To Managing Agricultural Activities Across Farming Areas." data-or="ବିଭିନ୍ନ ଚାଷ ଜମିରେ କୃଷି କାର୍ଯ୍ୟ ପରିଚାଳନାର ନୂଆ ପଦ୍ଧତି ବିଷୟରେ ଜାଣନ୍ତୁ।">ବିଭିନ୍ନ ଚାଷ ଜମିରେ କୃଷି କାର୍ଯ୍ୟ ପରିଚାଳନାର ନୂଆ ପଦ୍ଧତି ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                                </div>
+                            </li>
+                            <li data-reveal>
+                                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5m9 1v-5q0-5 5-5 0 5-5 5-5 0-5-4 5 0 5 4"/></svg>
+                                <div>
+                                    <h3 data-en="Precision Agriculture" data-or="ସଠିକ୍ ଚାଷ ପ୍ରଣାଳୀ">ସଠିକ୍ ଚାଷ ପ୍ରଣାଳୀ</h3>
+                                    <p data-en="Explore Technology-Driven Approaches To More Targeted And Informed Farming Operations." data-or="ତଥ୍ୟ ଆଧାରରେ ଜମିର ନିର୍ଦ୍ଦିଷ୍ଟ ଆବଶ୍ୟକତା ଅନୁସାରେ ଚାଷ କରିବା ପାଇଁ ପ୍ରଯୁକ୍ତିର ବ୍ୟବହାର ବିଷୟରେ ଜାଣନ୍ତୁ।">ତଥ୍ୟ ଆଧାରରେ ଜମିର ନିର୍ଦ୍ଦିଷ୍ଟ ଆବଶ୍ୟକତା ଅନୁସାରେ ଚାଷ କରିବା ପାଇଁ ପ୍ରଯୁକ୍ତିର ବ୍ୟବହାର ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                                </div>
+                            </li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="flight-tour" aria-labelledby="explore-title">
+                <div class="flight-scene flight-stage">
+                    <div class="landing-display">
+                        <div class="flight-slot landing">
+                            <div class="aircraft">
+                                <img src="assets/images/drone-product.png" width="1600" height="800" fetchpriority="high" alt="ମୋ କୃଷିର କୃଷି ଡ୍ରୋନ୍" data-alt-en="Mo Krushi Agricultural Drone" data-alt-or="ମୋ କୃଷିର କୃଷି ଡ୍ରୋନ୍">
+                                <svg class="skid-shadow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none"><line/><line/></svg>
+                                <canvas class="drone-model" width="800" height="400" role="img" aria-labelledby="model-title" aria-describedby="model-help" tabindex="-1" aria-hidden="true"></canvas>
+                                <div class="flight-points" role="group" aria-labelledby="explore-title">
+                                    <svg class="part-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+                                    <span class="part-callout" aria-hidden="true"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="model-controls" hidden>
+                            <span id="model-title" data-en="Approximate 3D View" data-or="ଆନୁମାନିକ ତ୍ରିମାତ୍ରିକ ରୂପ">ଆନୁମାନିକ ତ୍ରିମାତ୍ରିକ ରୂପ</span>
+                            <span id="model-help" data-en="Drag Or Use Arrow Keys To Rotate" data-or="ଘୁରାଇବା ପାଇଁ ଟାଣନ୍ତୁ କିମ୍ବା ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ">ଘୁରାଇବା ପାଇଁ ଟାଣନ୍ତୁ କିମ୍ବା ତୀର କୀ ବ୍ୟବହାର କରନ୍ତୁ</span>
+                            <div>
+                                <button type="button" data-camera="-"><span aria-hidden="true">−</span><span class="flight-sr" data-en="Zoom Out" data-or="ଛୋଟ କରନ୍ତୁ">ଛୋଟ କରନ୍ତୁ</span></button>
+                                <button type="button" data-camera="+"><span aria-hidden="true">+</span><span class="flight-sr" data-en="Zoom In" data-or="ବଡ଼ କରନ୍ତୁ">ବଡ଼ କରନ୍ତୁ</span></button>
+                                <button type="button" data-camera="Home">
+                                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 6"/></svg>
+                                    <span data-en="Reset View" data-or="ପୂର୍ବ ଦୃଶ୍ୟକୁ ଫେରନ୍ତୁ">ପୂର୍ବ ଦୃଶ୍ୟକୁ ଫେରନ୍ତୁ</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flight-copy">
+                        <p class="flight-label" data-en="ENGINEERING &amp; TECHNOLOGY" data-or="ଇଞ୍ଜିନିୟରିଂ ଓ ପ୍ରଯୁକ୍ତି">ଇଞ୍ଜିନିୟରିଂ ଓ ପ୍ରଯୁକ୍ତି</p>
+                        <h2 id="explore-title" data-en="Explore The Technology Inside" data-or="ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ବିଷୟରେ ଜାଣନ୍ତୁ">ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ବିଷୟରେ ଜାଣନ୍ତୁ</h2>
+                        <p data-en="Take A Closer Look At The Agricultural Drone And Discover The Components That Contribute To Its Structure, Flight And Agricultural Applications." data-or="କୃଷି ଡ୍ରୋନ୍‌କୁ ପାଖରୁ ଦେଖନ୍ତୁ ଏବଂ ଏହାର ଗଠନ, ଉଡ଼ାଣ ଓ କୃଷି କାର୍ଯ୍ୟରେ ବ୍ୟବହୃତ ବିଭିନ୍ନ ଯନ୍ତ୍ରାଂଶ ବିଷୟରେ ଜାଣନ୍ତୁ।">କୃଷି ଡ୍ରୋନ୍‌କୁ ପାଖରୁ ଦେଖନ୍ତୁ ଏବଂ ଏହାର ଗଠନ, ଉଡ଼ାଣ ଓ କୃଷି କାର୍ଯ୍ୟରେ ବ୍ୟବହୃତ ବିଭିନ୍ନ ଯନ୍ତ୍ରାଂଶ ବିଷୟରେ ଜାଣନ୍ତୁ।</p>
+                        <div class="flight-parts">
+                            <ol aria-live="off" aria-atomic="true">
+                                <li id="part-1" data-x="14" data-y="22">
+                                    <h3 data-en="Propeller System" data-or="ପ୍ରପେଲର ବ୍ୟବସ୍ଥା">ପ୍ରପେଲର ବ୍ୟବସ୍ଥା</h3>
+                                    <p data-en="The Propellers Generate The Lift Required For Drone Flight. Their Coordinated Movement Supports Controlled Aerial Positioning And Manoeuvring." data-or="ପ୍ରପେଲରଗୁଡ଼ିକ ଘୂରି ଡ୍ରୋନ୍‌କୁ ଉପରକୁ ଉଠାଇବା ପାଇଁ ଆବଶ୍ୟକ ବଳ ସୃଷ୍ଟି କରନ୍ତି। ସେଗୁଡ଼ିକର ସମନ୍ୱିତ ଘୂର୍ଣ୍ଣନ ଡ୍ରୋନ୍‌କୁ ଆକାଶରେ ସ୍ଥିର ରହିବା ଓ ଦିଗ ବଦଳାଇବାରେ ସାହାଯ୍ୟ କରେ।">ପ୍ରପେଲରଗୁଡ଼ିକ ଘୂରି ଡ୍ରୋନ୍‌କୁ ଉପରକୁ ଉଠାଇବା ପାଇଁ ଆବଶ୍ୟକ ବଳ ସୃଷ୍ଟି କରନ୍ତି। ସେଗୁଡ଼ିକର ସମନ୍ୱିତ ଘୂର୍ଣ୍ଣନ ଡ୍ରୋନ୍‌କୁ ଆକାଶରେ ସ୍ଥିର ରହିବା ଓ ଦିଗ ବଦଳାଇବାରେ ସାହାଯ୍ୟ କରେ।</p>
+                                </li>
+                                <li id="part-2" data-x="90" data-y="38">
+                                    <h3 data-en="Motor Assembly" data-or="ମୋଟର ବ୍ୟବସ୍ଥା">ମୋଟର ବ୍ୟବସ୍ଥା</h3>
+                                    <p data-en="The Motor Assembly Drives The Propellers And Contributes To The Drone&#x27;s Flight Movement." data-or="ମୋଟର ପ୍ରପେଲରଗୁଡ଼ିକୁ ଘୂରାଏ ଓ ଡ୍ରୋନ୍‌କୁ ଉଡ଼ିବାରେ ସାହାଯ୍ୟ କରେ।">ମୋଟର ପ୍ରପେଲରଗୁଡ଼ିକୁ ଘୂରାଏ ଓ ଡ୍ରୋନ୍‌କୁ ଉଡ଼ିବାରେ ସାହାଯ୍ୟ କରେ।</p>
+                                </li>
+                                <li id="part-3" data-x="65" data-y="31">
+                                    <h3 data-en="Main Body And Frame" data-or="ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା">ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା</h3>
+                                    <p data-en="The Main Body And Supporting Frame Hold The Drone&#x27;s Components Together And Provide Its Structural Foundation." data-or="ମୁଖ୍ୟ ଅଂଶ ଓ ଆଧାର ଢାଞ୍ଚା ଡ୍ରୋନ୍‌ର ବିଭିନ୍ନ ଯନ୍ତ୍ରାଂଶକୁ ଏକାଠି ଧରି ରଖେ ଏବଂ ମଜବୁତ ଆଧାର ଦିଏ।">ମୁଖ୍ୟ ଅଂଶ ଓ ଆଧାର ଢାଞ୍ଚା ଡ୍ରୋନ୍‌ର ବିଭିନ୍ନ ଯନ୍ତ୍ରାଂଶକୁ ଏକାଠି ଧରି ରଖେ ଏବଂ ମଜବୁତ ଆଧାର ଦିଏ।</p>
+                                </li>
+                                <li id="part-4" data-x="40" data-y="60">
+                                    <h3 data-en="Agricultural Liquid Tank" data-or="କୃଷି ଦ୍ରବଣ ଟାଙ୍କି">କୃଷି ଦ୍ରବଣ ଟାଙ୍କି</h3>
+                                    <p data-en="The Liquid Tank Holds Agricultural Solutions For Compatible Spraying Operations." data-or="ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ ଏହି ଟାଙ୍କିରେ କୃଷି ଦ୍ରବଣ ରଖାଯାଏ।">ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ ଏହି ଟାଙ୍କିରେ କୃଷି ଦ୍ରବଣ ରଖାଯାଏ।</p>
+                                </li>
+                                <li id="part-5" data-x="13.9" data-y="75.5">
+                                    <h3 data-en="Spraying Assembly" data-or="ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା">ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା</h3>
+                                    <p data-en="The Spraying Assembly Distributes Agricultural Solutions Through Its Delivery Components During Appropriate Field Operations." data-or="ଉପଯୁକ୍ତ କ୍ଷେତ କାମ ସମୟରେ ଏହି ବ୍ୟବସ୍ଥା ନଳୀ ଓ ନୋଜଲ୍ ମାଧ୍ୟମରେ କୃଷି ଦ୍ରବଣ ସିଞ୍ଚନ କରେ।">ଉପଯୁକ୍ତ କ୍ଷେତ କାମ ସମୟରେ ଏହି ବ୍ୟବସ୍ଥା ନଳୀ ଓ ନୋଜଲ୍ ମାଧ୍ୟମରେ କୃଷି ଦ୍ରବଣ ସିଞ୍ଚନ କରେ।</p>
+                                </li>
+                                <li id="part-6" data-x="68" data-y="87.4">
+                                    <h3 data-en="Landing Gear" data-or="ଅବତରଣ ଢାଞ୍ଚା">ଅବତରଣ ଢାଞ୍ଚା</h3>
+                                    <p data-en="The Landing Gear Supports The Drone During Take-Off, Landing And Ground Placement." data-or="ଉଡ଼ାଣ ଆରମ୍ଭ କରିବା, ଅବତରଣ କରିବା ଓ ଭୂମିରେ ରଖିବା ସମୟରେ ଏହି ଢାଞ୍ଚା ଡ୍ରୋନ୍‌କୁ ଆଧାର ଦିଏ।">ଉଡ଼ାଣ ଆରମ୍ଭ କରିବା, ଅବତରଣ କରିବା ଓ ଭୂମିରେ ରଖିବା ସମୟରେ ଏହି ଢାଞ୍ଚା ଡ୍ରୋନ୍‌କୁ ଆଧାର ଦିଏ।</p>
+                                </li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+<footer class="site-footer" id="footer">
+        <svg class="footer-botanical footer-botanical-left" viewBox="0 0 180 180" aria-hidden="true"><path d="M18 164C52 90 94 47 166 16M47 132C31 107 34 79 59 64c8 28 1 52-12 68ZM83 94c-3-28 12-49 40-57 1 28-13 48-40 57ZM111 61c4-24 22-38 45-39-3 22-19 37-45 39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="footer-botanical footer-botanical-right" viewBox="0 0 180 180" aria-hidden="true"><path d="M162 16C128 90 86 133 14 164M133 48c16 25 13 53-12 68-8-28-1-52 12-68ZM97 86c3 28-12 49-40 57-1-28 13-48 40-57ZM69 119c-4 24-22 38-45 39 3-22 19-37 45-39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="container footer-grid">
+            <div class="footer-col footer-brand-col">
+                <a class="footer-brand-lockup" href="home.html" aria-label="Mo Krushi Home"><img loading="lazy" src="assets/images/logo.png" alt="ମୋ କୃଷି | Mo Krushi" class="footer-logo" id="footerLogo"><strong data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</strong></a>
+                <p class="footer-intro" data-or="ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।" data-en="Trusted Agricultural Knowledge, Data, And Digital Support In The Local Language For Odisha's Farmers.">ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।</p>
+                <form class="footer-subscribe" action="#footer" aria-label="Newsletter Subscription">
+                    <input type="email" placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-or-placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-en-placeholder="Enter Your Email" aria-label="Enter Your Email">
+                    <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z"></path><path d="m10.5 13.5 4-4"></path></svg></button>
+                </form>
+                <!-- Update YouTube & Instagram URLs once Mo Krushi channels are created -->
+                <div class="footer-social" aria-label="Social Media">
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଉପଯୋଗୀ ଲିଙ୍କ୍" data-en="Useful Links">ଉପଯୋଗୀ ଲିଙ୍କ୍</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
+                    <li><a href="about.html" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
+                    <li><a href="features.html" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                    <li><a href="product.html" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
+                    <li><a href="farming-data.html" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
+                    <li><a href="news.html" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                    <li><a href="contact.html" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଆମର ସମ୍ବାଦ" data-en="Our News">ଆମର ସମ୍ବାଦ</h3>
+                <div class="footer-news-list">
+                    <a href="news.html" class="footer-news-item"><img loading="lazy" src="assets/images/hero-paddy.jpg" alt="Paddy Field"><span><time>10 December, 2026</time><strong data-or="ଧାନ ଚାଷ ପାଇଁ ଋତୁକାଳୀନ ପରାମର୍ଶ" data-en="Seasonal Guidance For Stronger Paddy Cultivation">ଧାନ ଚାଷ ପାଇଁ ଋତୁକାଳୀନ ପରାମର୍ଶ</strong></span></a>
+                    <a href="news.html" class="footer-news-item"><img loading="lazy" src="assets/images/intro-farmer.jpg" alt="Odisha Farmer"><span><time>04 December, 2026</time><strong data-or="ମାଣ୍ଡିଆ ଚାଷ ଓ ବଜାର ସୂଚନା" data-en="Mandia Cultivation And Market Updates">ମାଣ୍ଡିଆ ଚାଷ ଓ ବଜାର ସୂଚନା</strong></span></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଯୋଗାଯୋଗ କରନ୍ତୁ" data-en="Contact Us">ଯୋଗାଯୋଗ କରନ୍ତୁ</h3>
+                <div class="footer-contact-list">
+                    <a href="mailto:amakrushi15@gmail.com" class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                        </span>
+                        <span><small>Email Us:</small><strong>amakrushi15@gmail.com</strong></span>
+                    </a>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </span>
+                        <span>
+                            <small data-or="ଠିକଣା:" data-en="Location:">ଠିକଣା:</small>
+                            <a href="https://www.google.com/maps/place/Software+Technology+Park+of+India+(STPI),+Jeypore/@18.8837177,82.5626579,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3aed005235860b:0x3226c86b491de4!8m2!3d18.8837177!4d82.5626579!16s%2Fg%2F11x6fbp4sr" target="_blank" rel="noopener noreferrer" class="footer-map-link" title="Open STPI Jayapur Location On Google Maps">
+                                <span class="footer-addr-line" data-or="ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪" data-en="Plot no 505/1597, Room No. 14">Plot no 505/1597, Room No. 14</span>
+                                <span class="footer-addr-line" data-or="ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର" data-en="Software Technology Park of India (STPI), Jayapur">Software Technology Park of India (STPI), Jayapur</span>
+                                <span class="footer-addr-line" data-or="କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩" data-en="Koraput, Odisha, 764003">Koraput, Odisha, 764003</span>
+                            </a>
+                        </span>
+                    </div>
+                    <a href="tel:+919438754108" class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </span>
+                        <span><small>Phone:</small><strong>+91 9438754108</strong></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-grid">
+                <div class="footer-copy-brand">
+                    <span class="footer-copy-year">© 2026</span>
+                    <img loading="lazy" src="assets/images/logo.png" alt="Mo Krushi" class="footer-copy-logo" />
+                    <span class="footer-copy-name" data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</span>
+                </div>
+                <p class="footer-copy-center"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Swiftrise Solution Pvt. Ltd.</a> All Rights Reserved.</p>
+                <div class="footer-credit">
+                    <span data-en="Developed By" data-or="ବିକାଶ କରିଛି">ବିକାଶ କରିଛି</span>
+                    <a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer" data-en="Swiftrise Solution Pvt. Ltd." data-or="ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍">ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="home.js" defer></script>
+    <script src="drone-viewer.js" defer></script>
+    <script src="drone-product.js" defer></script>
+</body>
+</html>

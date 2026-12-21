@@ -130,6 +130,8 @@
     }
 
     const routes = new Set([
+        'product.html','drone-product.html','soil-product.html',
+        'drone-product.html#explore-title','soil-product.html#soil-explore-title',
         'home.html','about.html','features.html','contact.html','farming-data.html','news.html',
         'weather-updates.html','government-schemes.html','crop-advisory.html','soil-health-tips.html',
         'equipment-rental.html','pesticide-marketplace.html','crop-advisory.html#analysis',
@@ -188,6 +190,18 @@
 
     // Stable choice IDs keep the conversation independent of translated button text.
     const topics = {
+        about:['About Mo Krushi','ମୋ କୃଷି ବିଷୟରେ',[
+            ['platform-overview','What Is Mo Krushi?','ମୋ କୃଷି କଣ?'],
+            ['mission-vision','Mission And Vision','ଲକ୍ଷ୍ୟ ଓ ଦୃଷ୍ଟିକୋଣ'],
+            ['navigation-language','Change Language','ଭାଷା ବଦଳାନ୍ତୁ']]],
+        products:['Our Products','ଆମ ଉତ୍ପାଦ',[
+            ['drone','Agricultural Drone','କୃଷି ଡ୍ରୋନ୍'],
+            ['device','IoT Based Soil Testing Device','IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର'],
+            ['compare','Compare Our Products','ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା']]],
+        booking:['Book A Soil Test','ମାଟି ପରୀକ୍ଷା ବୁକ୍ କରନ୍ତୁ',[
+            ['soil-testing','How To Request A Test','ପରୀକ୍ଷା ଅନୁରୋଧ କିପରି କରିବି?'],
+            ['soil-booking-status','Is My Booking Confirmed?','ବୁକିଂ ନିଶ୍ଚିତ ହୋଇଛି କି?'],
+            ['soil-health-tips','Explore Soil Health Tips','ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ']]],
         crop:['🌾 Crop Advisory','🌾 ଫସଲ ପରାମର୍ଶ',[
             ['smart-picks','Recommend Suitable Crops','ଉପଯୁକ୍ତ ଫସଲ ବାଛନ୍ତୁ'],
             ['crop-analysis','Analyze A Specific Crop','ନିର୍ଦ୍ଦିଷ୍ଟ ଫସଲ ବିଶ୍ଳେଷଣ'],
@@ -199,7 +213,7 @@
             ['rain','Rainfall Information','ବର୍ଷା ତଥ୍ୟ'],
             ['forecast','Weather Forecast','ପାଣିପାଗ ପୂର୍ବାନୁମାନ'],
             ['alerts','Farming Weather Advice','ଚାଷ ପାଇଁ ପାଣିପାଗ ପରାମର୍ଶ']]],
-        soil:['🌱 Soil Health & Testing','🌱 ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ଓ ପରୀକ୍ଷା',[
+        soil:['🌱 Soil Health Tips','🌱 ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ',[
             ['soil-inputs','Understand My Soil','ମୋ ମାଟି ବିଷୟରେ ଜାଣିବି'],
             ['soil-fit','Suitable Crops For My Soil','ମୋ ମାଟି ପାଇଁ ଉପଯୁକ୍ତ ଫସଲ'],
             ['soil-improve','Improve Soil Health','ମାଟିର ଗୁଣ ସୁଧାରନ୍ତୁ'],
@@ -225,7 +239,7 @@
             ['pesticide-marketplace','Pesticide Marketplace','କୀଟନାଶକ ବଜାର'],
             ['equipment-rental','Equipment Rental','କୃଷି ଯନ୍ତ୍ର ଭଡ଼ା'],
             ['tools','Service Availability','ସେବା ଉପଲବ୍ଧତା']]],
-        contact:['📞 Contact & Support','📞 ଯୋଗାଯୋଗ ଓ ସହାୟତା',[
+        contact:['📞 Contact Our Team','📞 ଯୋଗାଯୋଗ ଓ ସହାୟତା',[
             ['contact-team','Contact Mo Krushi','ମୋ କୃଷି ସହ ଯୋଗାଯୋଗ'],
             ['whatsapp-support','WhatsApp Support','ହ୍ୱାଟ୍ସଆପ୍ ସହାୟତା'],
             ['office-address','Office Location','କାର୍ଯ୍ୟାଳୟ ଠିକଣା'],
@@ -247,7 +261,18 @@
             choices:Object.entries(topics).map(([key,v])=>[key,v[or?1:0]])
         };
         if (!Object.hasOwn(topics,id)) return null;
-        return {text:topics[id][or?1:0],choices:topics[id][2].map(([key,en,od])=>[key,or?od:en])};
+        const result={text:topics[id][or?1:0],choices:topics[id][2].map(([key,en,od])=>[key,or?od:en])};
+        if (id==='products') {
+            result.text=or?'ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ। କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?':
+                "Explore Mo Krushi's Agricultural Technology. Which Product Would You Like To Know About?";
+            result.actions=[{link:'product.html',linkLabel:or?'ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ':'Explore All Products'},
+                {link:'contact.html',linkLabel:or?'ଆମ ଦଳ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ':'Contact Our Team'}];
+        }
+        if (id==='booking') {
+            result.text=or?'ଏହା କେବଳ ପୂର୍ବାବଲୋକନ। ବୁକିଂ ନିଶ୍ଚିତ ହୁଏନାହିଁ।':'This request form is a preview. It does not confirm a booking.';
+            result.actions=actionsFor({matchedId:'ks-soil-testing'},lang).slice(1);
+        }
+        return result;
     }
     function finishChat(history,lang,text) {
         if (history.at(-1)?.ended) return;
@@ -619,6 +644,132 @@
             };
         }
 
+        const products = new Map(records.filter(r=>r.category==='products').map(r=>[r.intent,r]));
+
+        // Keep hardware terms separate from the soil guidance and booking workflows.
+        const droneName = /\b(drones?|dron|drons|drne|dronee|dorne|droon|uav|quadcopter)\b|ଡ୍ରୋନ|ଡ୍ରୋନ/;
+        const deviceName = /\b(iot|devices?|devce|devise|sensors?|sensar|soil testing product|probes?|tester|(soil|mati) (testing |checking |test |parikshya )?(machine|meter|kit|yantra|jantra))\b|ମାଟି.*(ଯନ୍ତ୍ର|ମେସିନ)|ସେନ୍ସର|ପ୍ରୋବ|ଡିଭାଇସ/;
+        const components = {
+            'drone-propeller':/propell?e?r|rotor|pankha|ପଙ୍ଖା|ପ୍ରପେଲ/,
+            'drone-motor':/\bmotors?\b|ମୋଟର/,
+            'drone-frame':/\b(frame|arms?|main body|dhanca)\b|ଢାଞ୍ଚା|ମୁଖ୍ୟ ଅଂଶ/,
+            'drone-tank':/\b(tank|tanki)\b|ଟାଙ୍କି/,
+            'drone-spray':/nozzle|spray(ing)? (assembly|system)|ନୋଜଲ|ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା/,
+            'drone-gear':/landing gear|skids|landing legs|ଅବତରଣ ଗୋଡ଼/,
+            'device-probes':/probe|ପ୍ରୋବ/,
+            'device-antenna':/antenna|ଆଣ୍ଟେନା/,
+            'device-case':/enclosure|casing|housing|ଆବରଣ/,
+            'device-display':/digital display|cyan|status led|ପରଦା/
+        };
+        function subject(norm) {
+            if (droneName.test(norm)) return 'drone';
+            if (deviceName.test(norm)) return 'device';
+            const part=Object.keys(components).find(key=>components[key].test(norm));
+            if (part) return products.get(part)?.product;
+            if (/\bproducts\b|ସବୁ ଉତ୍ପାଦ/.test(norm)) return null;
+            if (desk.topic==='products' && desk.product) return desk.product;
+            if (/battery|flight time|spray rate|ବ୍ୟାଟେରୀ/.test(norm)) return 'drone';
+            return null;
+        }
+
+        function productIntent(norm) {
+            const exact = questions.get(norm);
+            if (exact) return exact.category==='products' ? exact.intent : null;
+            if (/dosage|pesticide dose|how much (pesticide|fertili[sz]er)|କୀଟନାଶକ ମାତ୍ରା/.test(norm)) return null;
+            if (/home ?page.*(slide|hero|button|banner|drone|product)|hero slide|first (hero )?slide|ପ୍ରଥମ ସ୍ଲାଇଡ|ମୁଖ୍ୟ ପୃଷ୍ଠା.*(ସ୍ଲାଇଡ|ବଟନ)/.test(norm)) return 'slides';
+            if (/product.*(video|showcase|carousel)|ଉତ୍ପାଦ.*ଭିଡିଓ/.test(norm)) return 'showcase';
+            if (/useful links|footer.*(product|links)|product.*(card|menu|navigation)|back to products|ଉତ୍ପାଦ.*(କାର୍ଡ|ମେନୁ)|ଉପଯୋଗୀ ଲିଙ୍କ/.test(norm)) return 'catalog';
+            const drone=droneName.test(norm);
+            const device=deviceName.test(norm);
+            const general=/\b(products?|produts?|prodcts?|utpad[a]?)\b|ଉତ୍ପାଦ(?!ନ)/.test(norm);
+            const prior=desk.topic==='products' && desk.product;
+            if (/^compare (both|them)$/.test(norm) || (drone && device && /soil|mati|ମାଟି/.test(norm)) ||
+                ((general || prior || drone || device) && /compare|versus|\bvs\b|difference|ତୁଳନା|ପାର୍ଥକ୍ୟ|pharaka/.test(norm))) return 'compare';
+            if (!drone && !device && !general && /book|test my soil|soil test|mati parikshya|ମାଟି ପରୀକ୍ଷା|ବୁକ୍|fertili|ପାଣିପାଗ|weather|scheme|mandi|cultivation|office|soil health|soil type|improve|contact|ଯୋଗାଯୋଗ/.test(norm)) return null;
+            if (!drone && !device && !general && (entity(norm,cropAliases) || /crop (cost|price|yield)|district|rainfall|ଫସଲର ଦାମ/.test(norm))) return null;
+
+            const product=subject(norm);
+            const specs=/\b(accuracy|accurate|precision level|capacity|battery|specs?|specifications?|weight|speed|litres?|liters?|range|distance|duration|flight time|how long|how far|how many acres|payload|voltage|gps|wifi|wi fi|bluetooth|network|protocol|connectivity|waterproof|camera|autonomous|spray rate|sathik|khyamata)\b|କ୍ଷମତା|ବ୍ୟାଟେରୀ|ସଠିକତା|କେତେ ସଠିକ|ଉଡ଼ାଣ ସମୟ/.test(norm);
+            const enquiry=/\b(price|prices|pricing|costs?|how much|buy|purchase|order|delivery|deliver|stock|availability|available|warranty|guarantee|training|certified|certification|dam|dama|mulya|kete tanka|kinibi|kiniba|miliba)\b|ଦାମ|ମୂଲ୍ୟ|କିଣ|ଉପଲବ୍ଧ|ମିଳିବ|ପ୍ରଶିକ୍ଷଣ|ସାର୍ଟିଫିକେଟ|ସଠିକତା|ୱାରେଣ୍ଟି|ୱାରଣ୍ଟି|ଡେଲିଭରି/.test(norm);
+            if (specs && (product || general)) return 'specs';
+            if ((product || general) && /\b(enquir|inquir)|ସମ୍ପର୍କ|ଯୋଗାଯୋଗ|ବିଷୟରେ କାହାକୁ/.test(norm)) return 'enquiry';
+            if (enquiry && (product || general || desk.topic==='products' || /warranty|delivery|training|ଡେଲିଭରି|ୱାରେଣ୍ଟି/.test(norm))) return 'enquiry';
+            if (prior && !drone && !device && /^(show me (the |this |that )?product( page)?|open (the |this )?product( page)?|product page|product dekha)$/.test(norm)) return prior;
+            if (general && !drone && !device && /\bproducts\b|ସବୁ ଉତ୍ପାଦ/.test(norm)) return 'products';
+            if (product==='device' && /insertion|insert|extract|power|ready|ପଶେ|ବାହାର|ଚାଲୁ/.test(norm)) return 'device-demo';
+            const part=Object.keys(components).find(key=>key.startsWith(product+'-') && components[key].test(norm));
+            if (part) return part;
+            if (product && /parts?|components?|hotspots?|annotations?|highlight|ଯନ୍ତ୍ରାଂଶ|ଅଂଶ/.test(norm)) return product+'-parts';
+            if (/\bmist\b|spray(ing)? (demo|animation|scene)|how.*spray(ing)?.*work|ସିଞ୍ଚନ (ଦୃଶ୍ୟ|ପ୍ରଦର୍ଶନ)/.test(norm) ||
+                (product==='drone' && /spray|ସିଞ୍ଚନ|ଛିଞ୍ଚ/.test(norm) && /show|watch|demo|see|field|dekha|ଦେଖ/.test(norm))) return 'spray-demo';
+            if (/agricultural spraying|precision agriculture|precision farming|field operations/.test(norm)) return 'drone-apps';
+            if (product==='drone') {
+                if (/spray|applications?|field operations|precision|uses?|କାମରେ|ସିଞ୍ଚନ|ବ୍ୟବହାର/.test(norm)) return 'drone-apps';
+                if (/3d|demo|rotat|zoom|flight|fly|scroll|land|how.*work|ghur|ଘୁରା|ଉଡ଼ାଣ|ପ୍ରଦର୍ଶନ|ଅବତରଣ/.test(norm)) return 'drone-demo';
+            }
+            if (product==='device') {
+                if (/ph\b/.test(norm)) return 'device-ph';
+                if (/moisture|ଆର୍ଦ୍ରତା/.test(norm)) return 'device-moisture';
+                if (/temperature|ତାପମାତ୍ରା/.test(norm)) return 'device-temperature';
+                if (/reading|live|measure|what sensors|ମାପ|ରିଡିଂ/.test(norm)) return 'device-readings';
+                if (/display|screen/.test(norm)) return 'device-display';
+                if (/3d|rotat|ଘୁରା|ghur/.test(norm)) return 'device-parts';
+                if (/work|demo|stage|analysis|scroll|kemiti|କିପରି|ପର୍ଯ୍ୟାୟ|ପ୍ରଦର୍ଶନ/.test(norm)) return 'device-demo';
+            }
+            if (drone || device) return product;
+            if (general || /\b3d (demos?|demonstrations?|models?)\b|^3d$/.test(norm)) return 'products';
+            if (prior && /its page|show me|open it|view it|link|ପୃଷ୍ଠା|ଦେଖା|dekha/.test(norm)) return prior;
+            return null;
+        }
+
+        function productChoices(keys,lang) {
+            return keys.filter(key=>products.has(key)).map(key=>{
+                const item=products.get(key);
+                return [key,lang==='or'?item.labelOr:item.labelEn];
+            });
+        }
+
+        function productReply(id,lang,query) {
+            const r=products.get(id);
+            if (!r) return null;
+            const t=(en,od)=>lang==='or'?od:en;
+            const res=formatRecordResponse(r,lang,1);
+            const enquiry=id==='enquiry' || id==='specs';
+            const product=enquiry ? subject(normalizeText(query)) : r.product;
+            const selected=products.get(product);
+            const action=record=>({link:record.pageLink,linkLabel:t(record.pageLabelEn,record.pageLabelOr)});
+            const contact=actionsFor({matchedId:'ks-contact-team',link:'contact.html'},lang);
+            res.actions=[action(r)];
+            let related=r.related;
+            if (id==='compare') {
+                res.actions=['drone','device'].filter(key=>products.has(key)).map(key=>{
+                    const item=products.get(key);
+                    return {...action(item),choices:productChoices(item.related,lang)};
+                });
+            }
+            if (id==='products') res.actions=menu('products',lang).actions;
+            if (enquiry) {
+                const target=selected || r;
+                res.actions=[...contact.slice(0,2),action(target)];
+                res.link=target.pageLink;
+                res.linkLabel=action(target).linkLabel;
+                if (selected) {
+                    res.text=t(selected.labelEn,selected.labelOr)+'\n'+res.text;
+                    related=[product+'-parts',product+'-demo','compare'];
+                }
+            } else if (product==='drone') {
+                res.actions.push(contact[0]);
+            } else if (product==='device') {
+                res.actions.push(actionsFor({matchedId:'ks-soil-testing'},lang)[1]);
+            }
+            res.choices=productChoices(related || [],lang);
+            Object.assign(desk,{topic:'products',product:product||null,productTopic:id,
+                component:r.component?id:(enquiry && desk.product===product?desk.component:null),
+                enquiry,previousQuestion:query,waiting:null});
+            res.context={...desk};
+            return res;
+        }
+
         function answer(rawQuery, options = {}) {
             const query = rawQuery.trim();
             const lang = resolveLang(query, options.lang);
@@ -657,6 +808,11 @@
                 };
             }
 
+            const id=productIntent(norm);
+            if (id && products.has(id)) return productReply(id,lang,query);
+            if (desk.topic==='products') {
+                Object.assign(desk,{topic:null,product:null,productTopic:null,component:null,enquiry:false});
+            }
             const exact = questions.get(norm);
             if (exact) return formatRecordResponse(exact,lang,1);
             const schemeId = detectScheme(norm) || (state.lastTopicId?.startsWith('dataset-scheme-') &&
@@ -685,7 +841,7 @@
 
             // Weighted knowledge search
             const tokens = tokenize(query);
-            const scored = records
+            const scored = records.filter(r=>r.category!=='products')
                 .map(rec => ({ rec, score: scoreRecord(rec, norm, tokens) }))
                 .filter(item => item.score > 0)
                 .sort((a, b) => b.score - a.score);
@@ -740,6 +896,7 @@
             if (!Object.hasOwn(DISTRICT_ALIASES,desk.district)) delete desk.district;
             if (!Object.hasOwn(seasonAliases,desk.season)) delete desk.season;
             if (!Object.hasOwn(topics,desk.topic)) delete desk.topic;
+            if (desk.topic!=='products' || !['device','drone'].includes(desk.product)) delete desk.product;
             if (!Number.isFinite(desk.acres) || desk.acres<=0) delete desk.acres;
         }
         function help(query,choice) {
@@ -747,8 +904,13 @@
             const or = lang==='or';
             const t = (a,b)=>or?b:a;
             const norm = normalizeText(query);
+            if (choice && products.has(choice)) return productReply(choice,lang,query);
+            if (!choice && productIntent(norm) && products.size) {
+                const response=this.ask(query,{lang});
+                return response.replies ? {...response,choices:response.replies.at(-1).choices||[],context:{...desk}} : response;
+            }
             const direct = Object.entries(topics).find(([id])=>menu(id,lang).choices.some(([key])=>key===choice));
-            if (direct) desk.topic=direct[0];
+            if (direct && !topics[desk.topic]?.[2].some(([id])=>id===choice)) desk.topic=direct[0];
             if (choice==='profit') desk.topic='crop';
             if (choice?.startsWith('crop:')) {
                 desk.crop=choice.slice(5);
@@ -867,6 +1029,7 @@
             if (!res) {
                 res=this.ask(query,{lang});
                 const answer=res.replies?.at(-1)||res;
+                if (answer.context?.topic==='products') return {...res,choices:answer.choices,context:answer.context};
                 const category=records.find(r=>r.id===answer.matchedId)?.category;
                 const page=answer.link?.split('.')[0];
                 desk.topic=({'crop-advisory':'crop','soil-health-tips':'soil','weather-updates':'weather',
@@ -936,12 +1099,12 @@
             ask(raw, options={}) {
                 const query = typeof raw==='string' ? raw.trim().slice(0,300) : '';
                 const lang = resolveLang(query,options.lang);
-                const parts = questions.has(normalizeText(query)) ? [query] : query.split(/[?？।;]+\s*|\s+(?:and|also|ଏବଂ|au)\s+(?=how |where |what |which |can |do |check weather|weather|contact|soil|crop advisory|government schemes|କିପରି|କେଉଁ|ମାଟି|ପାଣିପାଗ)/i)
+                const parts = questions.has(normalizeText(query)) || (!/[?？।;].+/.test(query) && productIntent(normalizeText(query))==='compare') ? [query] : query.split(/[?？।;]+\s*|\s+(?:and|also|ଏବଂ|au)\s+(?=how |where |what |which |can |do |check weather|weather|contact|soil|crop advisory|government schemes|କିପରି|କେଉଁ|ମାଟି|ପାଣିପାଗ)/i)
                     .map(s=>s.trim()).filter(Boolean).slice(0,4);
                 const replies = (parts.length?parts:['']).map(q=>{
                     const res=answer(q,options);
                     if (!safeRoute(res.link)) res.link=null;
-                    res.actions=actionsFor(res,lang);
+                    res.actions ??= actionsFor(res,lang);
                     return res;
                 });
                 if (replies.length===1) return replies[0];

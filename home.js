@@ -1,13 +1,13 @@
 // Ama Krushi Homepage Script
 
-// Keep the full address and controls visible when the translated row runs out of space.
+// Keep contact details and legal links visible when the translated row runs out of space.
 function initTopBarFit() {
     const row = document.querySelector('.top-bar-inner');
     const message = row?.querySelector('.top-message');
     if (!message) return;
-    const items = [message, ...row.querySelectorAll('.top-meta > *')];
+    const items = Array.from(row.children);
     function fit() {
-        if (!row.clientWidth) return;
+        if (!row.clientWidth || window.innerWidth <= 992) return;
         message.hidden = false;
         const gap = parseFloat(getComputedStyle(row).columnGap);
         const required = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
@@ -512,6 +512,7 @@ function initNavSearch() {
  */
 function initHeroSlider() {
     const slider = document.getElementById('heroSlider');
+    const primary = document.querySelector('.home-page .hero-primary');
     const dotsContainer = document.getElementById('heroDots');
     const farmerWrap = document.getElementById('heroFarmerWrap');
     if (!slider) return;
@@ -529,7 +530,7 @@ function initHeroSlider() {
     function prepareSlide(index) {
         const slide = slides[index];
         if (slide.dataset.background) {
-            slide.style.backgroundImage = 'url("' + slide.dataset.background + '")';
+            slide.style.backgroundImage = `url("${slide.dataset.background}")`;
             delete slide.dataset.background;
         }
         const farmer = farmerSlides[index]?.querySelector('img[data-src]');
@@ -542,6 +543,9 @@ function initHeroSlider() {
     function goToSlide(index) {
         const nextIndex = (index + slides.length) % slides.length;
         prepareSlide(nextIndex);
+        const isProduct = slides[nextIndex].classList.contains('hero-product-slide');
+        slider.classList.toggle('is-product', isProduct);
+        if (primary) primary.href = isProduct ? 'product.html' : 'about.html';
         slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
         farmerSlides.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
         dots.forEach((d, i) => {
@@ -575,7 +579,12 @@ function initHeroSlider() {
     });
 
     goToSlide(currentIndex);
-    whenLoaded(() => prepareSlide((currentIndex + 1) % slides.length));
+    whenLoaded(() => {
+        prepareSlide((currentIndex + 1) % slides.length);
+        slides.forEach((slide, index) => {
+            if (slide.classList.contains('hero-product-slide')) prepareSlide(index);
+        });
+    });
     startTimer();
 }
 
