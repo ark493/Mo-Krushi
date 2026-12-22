@@ -13,10 +13,11 @@ function initTopBarFit() {
         const required = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
         message.hidden = required + gap * (items.length - 1) > row.getBoundingClientRect().width;
     }
-    new ResizeObserver(fit).observe(row);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(row);
+    else window.addEventListener('resize', fit);
     new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    document.fonts.ready.then(fit);
-    document.fonts.addEventListener('loadingdone', fit);
+    document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
     fit();
 }
 
@@ -53,20 +54,16 @@ function deferPageMedia() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initPageBuffer();
-    deferPageMedia();
-    initLanguageSwitcher();
-    initTopBarFit();
-    initStickyHeader();
-    initMobileMenu();
-    initHeroSlider();
-    initNewsFilters();
-    initFarmersCounter();
-    initFeatureGallery();
-    initOdishaDistrictMap();
-    initTestimonials();
-    initScrollReveal();
-    initBackToTop();
+    // Optional features must not block navigation, translations or reveals.
+    for (const setup of [
+        initPageBuffer, deferPageMedia, initLanguageSwitcher, initTopBarFit,
+        initStickyHeader, initMobileMenu, initHeroSlider, initNewsFilters,
+        initFarmersCounter, initFeatureGallery, initOdishaDistrictMap,
+        initTestimonials, initScrollReveal, initBackToTop, initBrandText
+    ]) {
+        try { setup(); }
+        catch (error) { console.warn(setup.name, error); }
+    }
 });
 
 function loadKrushiShatiAssets() {
@@ -241,9 +238,10 @@ function initPageBuffer() {
     }
 
     // Count time already displayed before DOM readiness toward the minimum.
-    const firstPaint = performance.getEntriesByName('first-contentful-paint', 'paint')[0];
+    const firstPaint = performance.getEntriesByName?.('first-contentful-paint', 'paint')?.[0];
     const elapsed = firstPaint ? performance.now() - firstPaint.startTime : 0;
     setTimeout(() => overlay.classList.remove('is-active'), Math.max(0, 2000 - elapsed));
+    overlay.classList.add('buffer-managed');
 
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
@@ -273,6 +271,7 @@ function initPageBuffer() {
 
         if (targetUrl.pathname === location.pathname && targetUrl.hash) return;
         overlay.classList.add('is-active');
+        setTimeout(() => overlay.classList.remove('is-active'), 2000);
     });
 }
 
@@ -290,17 +289,21 @@ function initLanguageSwitcher() {
     const mobileHero = window.matchMedia('(max-width: 992px)');
 
     // Both translations share a grid cell so the taller one sizes each row.
-    function syncHeroLabels() {
+    function syncHeroLabels(event) {
         const active = document.documentElement.lang;
+        const slide = document.querySelector('.hero-slide.active');
         heroLabels.forEach(label => {
+            const subtitle = label.matches('.hero-subtitle');
+            if (!subtitle && event?.type === 'herochange') return;
+            const copy = lang => (subtitle && slide?.dataset[lang === 'en' ? 'pointsEn' : 'pointsOr']) || label.dataset[lang];
             if (!mobileHero.matches) {
-                label.textContent = label.dataset[active];
+                label.textContent = copy(active);
                 return;
             }
             const versions = ['en', 'or'].map(lang => {
                 const span = document.createElement('span');
                 span.lang = lang;
-                span.textContent = label.dataset[lang];
+                span.textContent = copy(lang);
                 if (lang !== active) span.setAttribute('aria-hidden', 'true');
                 return span;
             });
@@ -308,7 +311,11 @@ function initLanguageSwitcher() {
         });
     }
 
-    if (heroLabels.length) mobileHero.addEventListener('change', syncHeroLabels);
+    if (heroLabels.length) {
+        document.addEventListener('herochange', syncHeroLabels);
+        if (mobileHero.addEventListener) mobileHero.addEventListener('change', syncHeroLabels);
+        else mobileHero.addListener(syncHeroLabels);
+    }
 
     /**
      * Wraps the word named by data-accent-or / data-accent-en in a span so the
@@ -366,7 +373,7 @@ function initLanguageSwitcher() {
         try { localStorage.setItem('amaKrushiHomeLang', activeLang); }
         catch { /* Language switching still works without persistent storage. */ }
         markHeadingAccents();
-        if (mobileHero.matches) syncHeroLabels();
+        if (heroLabels.length) syncHeroLabels();
         if (typeof window.updateFarmersCounterLang === 'function') {
             window.updateFarmersCounterLang(activeLang);
         }
@@ -501,6 +508,7 @@ function initHeroSlider() {
             d.setAttribute('aria-selected', String(isActive));
         });
         currentIndex = nextIndex;
+        document.dispatchEvent(new Event('herochange'));
         if (document.readyState === 'complete') prepareSlide((currentIndex + 1) % slides.length);
     }
 
@@ -587,9 +595,16 @@ function initScrollReveal() {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, { threshold: 0 });
 
     items.forEach(el => observer.observe(el));
+    document.documentElement.classList.add('reveals-ready');
+    window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        items.forEach(el => {
+            if (!el.classList.contains('is-visible')) observer.observe(el);
+        });
+    });
 }
 
 /**
@@ -858,10 +873,17 @@ function initFeatureGallery() {
     gallery.addEventListener('focusin', syncAutoplay);
     gallery.addEventListener('focusout', () => queueMicrotask(syncAutoplay));
     document.addEventListener('visibilitychange', syncAutoplay);
-    motion.addEventListener('change', () => {
+    const motionChanged = () => {
         settle();
         syncAutoplay();
-    });
+    };
+    if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+    else motion.addListener(motionChanged);
+    if (!window.IntersectionObserver) {
+        inView = true;
+        syncAutoplay();
+        return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
         if (inView && !expanded && !gallery.matches(':focus-within')) select(active);
@@ -1115,3 +1137,38 @@ function initTestimonials() {
         });
     }, { passive: true });
 })();
+
+// Translate first, then decorate descriptive text without parsing markup.
+function initBrandText() {
+    const prose = 'p, blockquote, figcaption, dd, .testimonial-quote, .ks-msg--bot .ks-bubble';
+    function emphasize(node) {
+        if (!/Mo Krushi|ମୋ କୃଷି/.test(node.data)) return;
+        const parent = node.parentElement;
+        if (!parent || !parent.closest(prose) || parent.closest('strong, button, nav, .footer-brand-lockup, .ks-msg--user, [contenteditable]')) return;
+        const chunks = node.data.split(/(Mo Krushi|ମୋ କୃଷି)/g);
+        if (chunks.length === 1) return;
+        const fragment = document.createDocumentFragment();
+        chunks.forEach((text, i) => {
+            if (i % 2 === 0) fragment.append(text);
+            else {
+                const brand = document.createElement('strong');
+                brand.className = 'mk-brand';
+                brand.textContent = text;
+                fragment.append(brand);
+            }
+        });
+        node.replaceWith(fragment);
+    }
+    function scan(root) {
+        if (root.nodeType === Node.TEXT_NODE) return emphasize(root);
+        if (root.nodeType !== Node.ELEMENT_NODE || (!root.closest(prose) && !root.querySelector(prose))) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(emphasize);
+    }
+    scan(document.body);
+    new MutationObserver(records => {
+        for (const record of records) record.addedNodes.forEach(scan);
+    }).observe(document.body, { childList: true, subtree: true });
+}

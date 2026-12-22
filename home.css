@@ -909,9 +909,11 @@ html[lang="en"] .hero-subtitle {
 /* ==========================================
    SHARED SECTION TYPOGRAPHY & REVEAL
 ========================================== */
-.reveal {
+.reveals-ready .reveal:not(.is-visible) {
     opacity: 0;
     transform: translateY(28px);
+}
+.reveal {
     transition: opacity 0.65s ease, transform 0.65s ease;
 }
 
@@ -4128,12 +4130,12 @@ html[lang="or"] .hero h1 {
 
 /* Let the highlighted word settle into its colour as the section
    fades in, then keep it once revealed. */
-.home-page .reveal:not(.is-visible) .heading-accent {
+.reveals-ready .home-page .reveal:not(.is-visible) .heading-accent {
     color: var(--ink);
     text-decoration-color: transparent;
 }
 
-.home-page .reveal:not(.is-visible) .cta-heading .heading-accent {
+.reveals-ready .home-page .reveal:not(.is-visible) .cta-heading .heading-accent {
     color: var(--cream);
 }
 
@@ -4958,4 +4960,13 @@ html body .footer-brand-name::after {
     .back-to-top {
         transition: none;
     }
+}
+
+.home-page .hero-cinematic .hero-subtitle { font-weight: 700; }
+strong.mk-brand { font-weight: 700; color: inherit; }
+
+/* Release the loading layer even when the shared script never runs. */
+.page-buffer-overlay.is-active:not(.buffer-managed) { animation: release-buffer 0s 2s forwards; }
+@keyframes release-buffer {
+    to { visibility: hidden; pointer-events: none; }
 }

@@ -32,6 +32,8 @@
         // Build conservative bounds once for small runs of adjacent triangles.
         // These accelerate annotation visibility only. GPU indices stay intact.
         const blocks = [];
+        // The lens centre and its close-fitting black housing share the frame mesh.
+        anchors.push([[0, .025, 1.625]]);
         for (const { indices, part } of batches) {
             for (let start = 0; start < indices.length; start += 48 * 3) {
                 const end = Math.min(start + 48 * 3, indices.length);
@@ -114,6 +116,7 @@
                     }
                 }
             }
+            if (part === 6) return a*c > 0 && hit === 2 && Math.abs(nearest - depth) < .045;
             return hit === part && Math.abs(nearest - depth) < .44;
         }
         const points = model.anchors.map((options, part) => {

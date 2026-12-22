@@ -195,8 +195,8 @@
             ['mission-vision','Mission And Vision','ଲକ୍ଷ୍ୟ ଓ ଦୃଷ୍ଟିକୋଣ'],
             ['navigation-language','Change Language','ଭାଷା ବଦଳାନ୍ତୁ']]],
         products:['Our Products','ଆମ ଉତ୍ପାଦ',[
-            ['drone','Agricultural Drone','କୃଷି ଡ୍ରୋନ୍'],
-            ['device','IoT Based Soil Testing Device','IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର'],
+            ['drone','Mo Krushi Drone','ମୋ କୃଷି ଡ୍ରୋନ୍'],
+            ['device','IoT Based Mo Krushi Soil Testing Device','IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର'],
             ['compare','Compare Our Products','ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା']]],
         booking:['Book A Soil Test','ମାଟି ପରୀକ୍ଷା ବୁକ୍ କରନ୍ତୁ',[
             ['soil-testing','How To Request A Test','ପରୀକ୍ଷା ଅନୁରୋଧ କିପରି କରିବି?'],

@@ -14,7 +14,7 @@
         ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
         : false;
 
-    docEl.classList.add('about-js');
+
 
     function onReady(fn) {
         if (document.readyState === 'loading') {
@@ -145,6 +145,7 @@
         Array.prototype.forEach.call(items, function (el) {
             observer.observe(el);
         });
+        docEl.classList.add('about-js');
     }
 
     /* Very subtle parallax on decorative SVG flourishes only.

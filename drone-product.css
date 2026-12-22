@@ -283,22 +283,24 @@
 .is-landed .model-controls { visibility: visible; opacity: 1; }
 .model-controls > span { display: block; }
 #model-title { color: var(--forest); font-weight: 700; }
-.model-controls > div {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 9px;
+.flight button[data-camera] {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    visibility: hidden;
+    font-size: 1.25rem;
 }
-.flight .model-controls button { font-size: 1.25rem; }
-.flight button[data-camera="Home"] {
-    display: flex;
-    justify-content: center;
-    width: auto;
-    gap: 6px;
-    padding-inline: 14px;
-    font-size: .86rem;
-    border-radius: 24px;
+.flight.is-landed.has-model button[data-camera] { visibility: visible; }
+.flight [data-camera="-"] { left: 0; }
+.flight [data-camera="+"] { right: 0; }
+/* Keep the canvas, contact shadow and projected labels on the same 2:1 plane. */
+.has-model :is(.drone-model, .skid-shadow, .flight-points) {
+    margin: auto;
+    width: calc(100% - 96px);
+    height: calc(100% - 48px);
 }
+.has-model .part-callout { max-width: calc(100% + 88px); }
 .flight-points button[hidden], .model-controls[hidden], .part-callout[hidden] { display: none; }
 .flight-parts {
     border-top: 1px solid #1f36232e;
@@ -323,7 +325,7 @@
     cursor: pointer;
     touch-action: manipulation;
 }
-.model-controls button:is(:hover,:focus-visible) {
+.flight button[data-camera]:is(:hover,:focus-visible) {
     background: var(--forest);
     color: white;
 }
@@ -448,7 +450,6 @@
     .flight .part-callout { overflow-wrap: anywhere; }
     .flight-stage { padding-bottom: 0; }
     .flight .landing { margin-block: calc(11% + 3.6rem); }
-    .model-controls > div { flex-wrap: wrap; }
     /* Reserve the actual control height during lazy loading, including Odia wraps. */
     .awaiting-model .model-controls[hidden] { display: block; visibility: hidden; }
 }
@@ -514,14 +515,6 @@
     .flight-back { margin-inline-start: calc(var(--frame-gutter-mobile) / 2); }
 }
 @media (max-width: 620px) {
-    .flight button[data-camera="Home"] { width: 44px; padding: 0; }
-    .flight button[data-camera="Home"] span {
-        position: absolute;
-        clip-path: inset(50%);
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-    }
     .model-controls { font-size: .78rem; }
 }
 @media (max-width: 600px) {
@@ -531,12 +524,14 @@
     .flight-field { grid-template-columns: max(146px, 56%) minmax(0, 1fr); }
     .flight-stage { padding-bottom: 0; }
 }
-@media (max-width: 479px) {
+@media (max-width: 700px) {
     /* Give the landed diagram and its touch targets the full usable rail. */
     .flight-stage { grid-template-columns: minmax(0, 1fr); gap: 20px; }
     .flight .landing { margin-block: calc(11% + 3rem); }
     .flight .part-callout { padding-inline: 5px; }
     .flight .model-controls { overflow-wrap: anywhere; }
+}
+@media (max-width: 479px) {
     .flight .flight-uses { gap: 14px; margin-top: 18px; }
 }
 @media (max-width: 374px) {
@@ -547,4 +542,36 @@
         animation: none !important;
         transition: none !important;
     }
+}
+
+.flight-ad { padding-top: clamp(24px, 4vw, 60px); }
+.flight-ad h2 { text-align: center; margin: 0 auto 20px; }
+.ad-frame { position: relative; aspect-ratio: 16 / 9; }
+.ad-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: black;
+    border-radius: clamp(12px, 2vw, 24px);
+}
+.flight .ad-frame button { position: absolute; color: white; border-color: #ffffff80; }
+.flight .ad-sound { bottom: 12px; right: 12px; background: #14271bd9; }
+.ad-sound[aria-pressed="true"] .muted, .ad-sound[aria-pressed="false"] .audible { display: none; }
+.flight .ad-play { inset: 0; width: 100%; height: 100%; border: none; border-radius: 16px; }
+.ad-play::before {
+    content: '▶';
+    background: #14271bd9;
+    border-radius: 50%;
+    width: 48px;
+    line-height: 48px;
+}
+.ad-play.playing::before { content: 'Ⅱ'; opacity: 0; }
+.ad-play.playing:focus-visible::before { opacity: 1; }
+@media (hover: hover) {
+    .ad-play.playing:hover::before { opacity: 1; }
+}
+.ad-frame button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media (max-width: 700px) {
+    .flight .flight-ad { padding-right: max(62px, calc(env(safe-area-inset-right) + 46px)); }
 }

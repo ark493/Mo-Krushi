@@ -397,7 +397,7 @@
         const img = document.querySelector('.soil-fallback');
         if (!img) return;
         const isEn = document.documentElement.lang === 'en';
-        img.alt = isEn ? 'Mo Krushi IoT Based Soil Testing Device' : 'ମୋ କୃଷି IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର';
+        img.alt = isEn ? 'IoT Based Mo Krushi Soil Testing Device' : 'IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର';
         invalidate();
     }
 

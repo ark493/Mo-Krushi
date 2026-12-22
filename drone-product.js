@@ -64,7 +64,8 @@
         const width = layer.clientWidth;
         const targetWidth = 100 * 44 / Math.max(width, 1);
         const placed = [];
-        const order = [current, ...points.map((_, i) => i).filter(i => i !== current)];
+        // Prioritize the lens between the closely spaced frame and tank.
+        const order = new Set([current, parts.length - 1, ...points.keys()]);
         for (const i of order) {
             const point = positions[i];
             const active = current === i;
@@ -121,12 +122,54 @@
             .catch(() => setModel(null));
     }
 
+    // Reach even closely spaced markers on compact diagrams.
+    layer.addEventListener('keydown', event => {
+        if (!['ArrowRight', 'ArrowLeft'].includes(event.key)) return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const start = points.indexOf(event.target);
+        for (let step = 1; step <= parts.length; step++) {
+            const next = (start + direction * step + parts.length) % parts.length;
+            if (modelPoints && !modelPoints[next]) continue;
+            choose(next);
+            points[next].focus({ preventScroll: true });
+            break;
+        }
+    });
+
+    let reading = false;
+    let keyboardFocus = false;
+    stage.addEventListener('keydown', () => { keyboardFocus = true; clearTimeout(timer); });
+    stage.addEventListener('pointerdown', () => { keyboardFocus = false; queueTour(10000); });
+
+    stage.addEventListener('focusin', event => {
+        keyboardFocus = !!window.CSS?.supports('selector(:focus-visible)') && event.target.matches(':focus-visible');
+        queueTour(10000);
+    });
+    stage.addEventListener('focusout', () => queueMicrotask(() => queueTour(10000)));
+    descriptions.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        reading = true;
+        clearTimeout(timer);
+    });
+    descriptions.addEventListener('pointerleave', () => {
+        reading = false;
+        queueTour(10000);
+    });
+
     function queueTour(delay = 5000) {
         clearTimeout(timer);
-        if (!landed || !inView || reduced.matches || dragging || document.hidden) return;
+        if (!landed || !inView || reduced.matches || dragging || reading || document.hidden ||
+            stage.matches(':focus-within') && keyboardFocus) return;
         timer = setTimeout(() => {
             descriptions.setAttribute('aria-live', 'off');
-            select((current + 1) % parts.length);
+            for (let step = 1; step <= parts.length; step++) {
+                const next = (current + step) % parts.length;
+                if (!modelPoints || modelPoints[next]) {
+                    select(next);
+                    break;
+                }
+            }
             queueTour();
         }, delay);
     }
@@ -503,11 +546,147 @@
         loadViewer();
     }
     if (!('ResizeObserver' in window)) window.addEventListener('resize', annotate);
-    reduced.addEventListener('change', motion);
+    if (reduced.addEventListener) reduced.addEventListener('change', motion);
+    else reduced.addListener(motion);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', invalidate);
     window.addEventListener('orientationchange', invalidate);
     window.addEventListener('pageshow', invalidate);
     document.addEventListener('visibilitychange', visibility);
     document.fonts.ready.then(invalidate);
+})();
+
+// A single media element follows the site's language and visibility.
+(() => {
+    const section = document.querySelector('.flight-ad');
+    if (!section) return;
+    const video = section.querySelector('video');
+    const sound = section.querySelector('.ad-sound');
+    const play = section.querySelector('.ad-play');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const odia = 'assets/videos/mo-krushi-drone-odia.mp4';
+    const hindi = 'assets/video/mo-krushi-drone-hindi.mp4';
+    const alternate = 'assets/videos/mo-krushi-drone-hindi.mp4';
+    const isOdia = () => document.documentElement.lang === 'or';
+    let near = false, visible = false, paused = reduced.matches;
+    let fallback = hindi, source, available, attempt = 0;
+    let odiaReady = null;
+
+    function labels() {
+        const or = isOdia();
+        const playing = !video.paused;
+        play.classList.toggle('playing', playing);
+        play.setAttribute('aria-label', playing ? (or ? 'ଭିଡିଓ ରୋକନ୍ତୁ' : 'Pause Video')
+            : (or ? 'ଭିଡିଓ ଚଲାନ୍ତୁ' : 'Play Video'));
+        sound.setAttribute('aria-pressed', String(!video.muted));
+        sound.setAttribute('aria-label', video.muted ? (or ? 'ଶବ୍ଦ ଚାଲୁ କରନ୍ତୁ' : 'Unmute Video')
+            : (or ? 'ଶବ୍ଦ ବନ୍ଦ କରନ୍ତୁ' : 'Mute Video'));
+    }
+
+    async function sync() {
+        const id = ++attempt;
+        if (!source || !visible || paused || document.hidden || section.hidden) {
+            video.pause();
+            return;
+        }
+        try {
+            await video.play();
+        } catch (error) {
+            if (id !== attempt || error.name === 'AbortError') return;
+            if (!video.muted && error.name === 'NotAllowedError') {
+                video.muted = true;
+                return sync();
+            }
+            paused = true;
+            labels();
+        }
+    }
+
+    function chooseSource() {
+        labels();
+        if (!near) return;
+        if (!window.fetch || !window.AbortController) return load(fallback);
+        if (isOdia() && !available) {
+            // Probe only once per page. Never download two video streams.
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 3500);
+            available = fetch(odia, { method: 'HEAD', cache: 'no-cache', signal: controller.signal })
+                .then(response => response.ok && /video|octet-stream/i.test(response.headers.get('Content-Type')))
+                .catch(() => false)
+                .then(found => {
+                    clearTimeout(timeout);
+                    odiaReady = found;
+                    if (isOdia()) load(found ? odia : fallback);
+                });
+        }
+        if (isOdia() && odiaReady === null) return;
+        load(isOdia() && odiaReady ? odia : fallback);
+    }
+
+    function load(path) {
+        if (source === path) return;
+        source = path;
+        video.pause();
+        video.preload = 'metadata';
+        video.src = path;
+        section.hidden = false;
+        sync();
+    }
+    video.addEventListener('error', () => {
+        if (!video.error) return;
+        if (source === odia) {
+            odiaReady = false;
+            load(fallback);
+        } else if (source === hindi) {
+            fallback = alternate;
+            load(fallback);
+        } else {
+            section.hidden = true;
+        }
+    });
+    for (const event of ['playing', 'pause', 'volumechange']) video.addEventListener(event, labels);
+    sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        labels();
+    });
+    play.addEventListener('click', () => {
+        paused = !video.paused;
+        sync();
+    });
+    reduced.addEventListener?.('change', () => {
+        paused = reduced.matches;
+        sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    new MutationObserver(chooseSource).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['lang']
+    });
+    if ('IntersectionObserver' in window) {
+        const approach = new IntersectionObserver(entries => {
+            if (!entries.some(entry => entry.isIntersecting)) return;
+            approach.disconnect();
+            near = true;
+            section.hidden = false;
+            chooseSource();
+        }, { rootMargin: '400px' });
+        document.querySelectorAll('.flight-tour, .site-footer').forEach(el => approach.observe(el));
+        new IntersectionObserver(entries => {
+            const entry = entries[entries.length - 1];
+            visible = entry.intersectionRatio >= .3;
+            sync();
+        }, { threshold: [0, .3] }).observe(video);
+    } else {
+        near = true;
+        chooseSource();
+        const check = () => {
+            const rect = video.getBoundingClientRect();
+            const active = rect.top < innerHeight - rect.height * .3 && rect.bottom > rect.height * .3;
+            if (visible === active) return;
+            visible = active;
+            sync();
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        check();
+    }
 })();
