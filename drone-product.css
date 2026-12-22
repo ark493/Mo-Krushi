@@ -544,19 +544,86 @@
     }
 }
 
-.flight-ad { padding-top: clamp(24px, 4vw, 60px); }
-.flight-ad h2 { text-align: center; margin: 0 auto 20px; }
-.ad-frame { position: relative; aspect-ratio: 16 / 9; }
+/* One 16:9 player moves between the opening dialog and the inline slot. */
+.flight:has(.flight-ad:not([hidden])) { padding-bottom: clamp(26px, 3vw, 48px); }
+@media (max-width: 1024px) {
+    .flight-ad { padding-top: clamp(20px, 3vw, 32px); }
+}
+.flight-ad h2 { text-align: center; margin: 0 auto 18px; }
+.ad-slot, .ad-popup {
+    --ad-radius: clamp(12px, 2vw, 20px);
+    aspect-ratio: 16 / 9;
+    margin: auto;
+    border-radius: var(--ad-radius);
+    box-shadow: 0 0 0 2px var(--forest), 0 10px 26px #14271b24;
+}
+.ad-slot {
+    position: relative;
+    width: min(720px, 100% - 16px);
+}
+.ad-slot::before, .ad-slot::after {
+    content: "";
+    position: absolute;
+    inset: -7px auto auto -7px;
+    width: clamp(30px, 7%, 58px);
+    aspect-ratio: 1;
+    border: solid #c99021;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: calc(var(--ad-radius) + 6px);
+    pointer-events: none;
+}
+.ad-slot::after { inset: auto -7px -7px auto; transform: rotate(180deg); }
+html.drone-ad-open, html.drone-ad-open body { overflow: hidden; overscroll-behavior: none; }
+.ad-popup {
+    position: fixed;
+    inset: 0;
+    width: min(960px, 94vw, 156vh);
+    width: min(960px, 94vw, 156dvh);
+    max-width: none;
+    max-height: none;
+    overflow: hidden;
+    padding: 0;
+    border: none;
+    background: #102218;
+    box-shadow: 0 0 0 2px var(--forest), 0 18px 56px #06180b66;
+}
+.ad-popup:not([open]) { display: none; }
+.ad-popup::backdrop { background: rgba(4, 15, 9, .72); }
+.ad-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 .ad-frame video {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
     background: black;
-    border-radius: clamp(12px, 2vw, 24px);
+    border-radius: var(--ad-radius);
 }
-.flight .ad-frame button { position: absolute; color: white; border-color: #ffffff80; }
-.flight .ad-sound { bottom: 12px; right: 12px; background: #14271bd9; }
+.flight .ad-frame button, .flight .ad-close {
+    position: absolute;
+    color: white;
+    border-color: #ffffff80;
+}
+.flight .ad-sound, .flight .ad-close {
+    right: clamp(8px, 2vw, 16px);
+    background: #14271bea;
+}
+.flight .ad-close { top: clamp(8px, 2vw, 16px); z-index: 1; }
+.flight .ad-sound { bottom: clamp(8px, 2vw, 16px); }
+.ad-popup .ad-sound[aria-pressed="false"]::before {
+    content: attr(aria-label);
+    position: absolute;
+    right: calc(100% + 6px);
+    width: max-content;
+    max-width: 50vw;
+    padding: 6px 10px;
+    font: 700 .85rem/1.4 var(--font-main);
+    background: #14271bea;
+    border-radius: 16px;
+}
+.ad-popup.closing, .ad-popup.closing::backdrop { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .ad-popup, .ad-popup::backdrop { transition: opacity .16s ease; }
+}
 .ad-sound[aria-pressed="true"] .muted, .ad-sound[aria-pressed="false"] .audible { display: none; }
 .flight .ad-play { inset: 0; width: 100%; height: 100%; border: none; border-radius: 16px; }
 .ad-play::before {
@@ -571,7 +638,10 @@
 @media (hover: hover) {
     .ad-play.playing:hover::before { opacity: 1; }
 }
-.ad-frame button:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+.ad-frame button:focus-visible, .flight .ad-close:focus-visible { outline: 3px solid white; outline-offset: -4px; }
+@media (min-width: 701px) and (max-width: 900px) {
+    .ad-slot { max-width: calc(100vw - 164px); }
+}
 @media (max-width: 700px) {
     .flight .flight-ad { padding-right: max(62px, calc(env(safe-area-inset-right) + 46px)); }
 }

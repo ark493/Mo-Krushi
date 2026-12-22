@@ -1,3 +1,19 @@
+/* Preserve the 4:3 photo and extend its edges behind the wide banner. */
+html:not(.hero-image-missing) .inner-hero-bg {
+    background-image: none;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before,
+html:not(.hero-image-missing) .inner-hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--inner-hero-bg) center / contain no-repeat;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before {
+    background-size: cover;
+    filter: blur(32px);
+}
+
 .feature-detail-page .features-main { background: #f7f5ee; }
 .ca {
     --forest: #1f3623;

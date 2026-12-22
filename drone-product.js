@@ -560,20 +560,27 @@
 (() => {
     const section = document.querySelector('.flight-ad');
     if (!section) return;
+    const popup = section.querySelector('.ad-popup');
+    const close = popup.querySelector('.ad-close');
+    const slot = section.querySelector('.ad-slot');
+    const frame = section.querySelector('.ad-frame');
     const video = section.querySelector('video');
     const sound = section.querySelector('.ad-sound');
     const play = section.querySelector('.ad-play');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    const odia = 'assets/videos/mo-krushi-drone-odia.mp4';
+    const odia = 'assets/video/mo-krushi-drone-odia.mp4';
     const hindi = 'assets/video/mo-krushi-drone-hindi.mp4';
-    const alternate = 'assets/videos/mo-krushi-drone-hindi.mp4';
     const isOdia = () => document.documentElement.lang === 'or';
-    let near = false, visible = false, paused = reduced.matches;
-    let fallback = hindi, source, available, attempt = 0;
-    let odiaReady = null;
+    let opening = true, closing = false, visible = false, paused = reduced.matches;
+    let suspended = false;
+    let previousFocus, closeTimer, stallTimer;
+    const failed = new Set();
+    let source, resumeAt = 0, attempt = 0;
 
     function labels() {
         const or = isOdia();
+        popup.setAttribute('aria-label', or ? 'ମୋ କୃଷି ଡ୍ରୋନ୍' : 'Mo Krushi Drone');
+        close.setAttribute('aria-label', or ? 'ବିଜ୍ଞାପନ ବନ୍ଦ କରନ୍ତୁ' : 'Close Advertisement');
         const playing = !video.paused;
         play.classList.toggle('playing', playing);
         play.setAttribute('aria-label', playing ? (or ? 'ଭିଡିଓ ରୋକନ୍ତୁ' : 'Pause Video')
@@ -583,68 +590,143 @@
             : (or ? 'ଶବ୍ଦ ବନ୍ଦ କରନ୍ତୁ' : 'Mute Video'));
     }
 
+    // A stalled opening stream must not strand the visitor behind the dialog.
+    function watchStall() {
+        clearTimeout(stallTimer);
+        if (popup.open && !paused && !closing && !document.hidden) {
+            stallTimer = setTimeout(dismiss, 12000);
+        }
+    }
+
     async function sync() {
         const id = ++attempt;
-        if (!source || !visible || paused || document.hidden || section.hidden) {
+        clearTimeout(stallTimer);
+        const active = opening ? popup.open && !closing : visible;
+        if (!source || !active || paused || suspended || document.hidden || section.hidden) {
             video.pause();
             return;
         }
+        if (resumeAt > 0) {
+            watchStall();
+            return; // Wait for the replacement track's duration before seeking.
+        }
         try {
+            if (video.paused || video.readyState < 3) watchStall();
             await video.play();
         } catch (error) {
-            if (id !== attempt || error.name === 'AbortError') return;
-            if (!video.muted && error.name === 'NotAllowedError') {
+            if (id !== attempt) return;
+            clearTimeout(stallTimer);
+            if (!video.muted && error.name !== 'NotSupportedError') {
                 video.muted = true;
                 return sync();
             }
+            // Both autoplay modes were refused. Leave a keyboard-accessible play button.
             paused = true;
+            video.pause();
             labels();
         }
     }
 
     function chooseSource() {
         labels();
-        if (!near) return;
-        if (!window.fetch || !window.AbortController) return load(fallback);
-        if (isOdia() && !available) {
-            // Probe only once per page. Never download two video streams.
-            const controller = new AbortController();
-            const timeout = setTimeout(() => controller.abort(), 3500);
-            available = fetch(odia, { method: 'HEAD', cache: 'no-cache', signal: controller.signal })
-                .then(response => response.ok && /video|octet-stream/i.test(response.headers.get('Content-Type')))
-                .catch(() => false)
-                .then(found => {
-                    clearTimeout(timeout);
-                    odiaReady = found;
-                    if (isOdia()) load(found ? odia : fallback);
-                });
+        if (suspended || closing || section.hidden) return sync();
+        const preferred = isOdia() ? odia : hindi;
+        const path = failed.has(preferred) ? (preferred === odia ? hindi : odia) : preferred;
+        if (failed.has(path)) {
+            dismiss();
+            section.hidden = true;
+            return sync();
         }
-        if (isOdia() && odiaReady === null) return;
-        load(isOdia() && odiaReady ? odia : fallback);
-    }
 
-    function load(path) {
-        if (source === path) return;
-        source = path;
-        video.pause();
-        video.preload = 'metadata';
-        video.src = path;
-        section.hidden = false;
+        if (source !== path) {
+            // Keep the last position through rapid toggles before metadata arrives.
+            if (!resumeAt && !video.ended) resumeAt = video.currentTime;
+            ++attempt;
+            video.pause();
+            source = path;
+            video.preload = opening && !paused && !document.hidden ? 'auto' :
+                (opening || visible ? 'metadata' : 'none');
+            video.src = path;
+        } else if (visible && video.preload === 'none') {
+            video.preload = 'metadata';
+        }
         sync();
     }
-    video.addEventListener('error', () => {
-        if (!video.error) return;
-        if (source === odia) {
-            odiaReady = false;
-            load(fallback);
-        } else if (source === hindi) {
-            fallback = alternate;
-            load(fallback);
-        } else {
-            section.hidden = true;
-        }
+
+    video.addEventListener('loadedmetadata', () => {
+        if (!resumeAt || video.readyState < 1 || video.currentSrc !== video.src) return;
+        video.currentTime = Math.min(resumeAt, Math.max(0, video.duration - .05));
+        resumeAt = 0;
+        sync();
     });
-    for (const event of ['playing', 'pause', 'volumechange']) video.addEventListener(event, labels);
+    video.addEventListener('error', () => {
+        if (!video.error || !source || failed.has(source)) return;
+        failed.add(source);
+        chooseSource();
+    });
+
+    function finishDismissal() {
+        clearTimeout(closeTimer);
+        popup.close();
+        document.documentElement.classList.remove('drone-ad-open');
+        slot.append(frame);
+        video.preload = 'metadata';
+        opening = false;
+        closing = false;
+        video.loop = true;
+        video.muted = true;
+        resumeAt = 0;
+        if (video.readyState) video.currentTime = 0;
+        paused = reduced.matches;
+        const target = previousFocus?.isConnected && previousFocus !== document.body
+            ? previousFocus : document.querySelector('.flight-back');
+        target?.focus({ preventScroll: true });
+        chooseSource();
+    }
+
+    function dismiss() {
+        if (!popup.open || closing) return;
+        closing = true;
+        ++attempt;
+        clearTimeout(stallTimer);
+        video.pause();
+        video.muted = true;
+        popup.classList.add('closing');
+        if (reduced.matches || document.hidden || video.error) finishDismissal();
+        else closeTimer = setTimeout(finishDismissal, 160);
+    }
+
+    function openOnce() {
+        if (!opening || popup.open || section.hidden || suspended) return;
+        previousFocus = document.activeElement;
+        try {
+            popup.showModal();
+        } catch {
+            // Older browsers without modal support retain the inline player.
+            opening = false;
+            chooseSource();
+            return;
+        }
+        popup.append(frame);
+        video.loop = false;
+        video.muted = false;
+        document.documentElement.classList.add('drone-ad-open');
+        labels();
+        sync();
+    }
+
+    close.addEventListener('click', dismiss);
+    popup.addEventListener('cancel', event => {
+        event.preventDefault();
+        dismiss();
+    });
+    video.addEventListener('ended', dismiss);
+    video.addEventListener('waiting', watchStall);
+    video.addEventListener('playing', () => {
+        clearTimeout(stallTimer);
+        labels();
+    });
+    for (const event of ['pause', 'volumechange']) video.addEventListener(event, labels);
     sound.addEventListener('click', () => {
         video.muted = !video.muted;
         labels();
@@ -658,35 +740,53 @@
         sync();
     });
     document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', () => {
+        suspended = true;
+        ++attempt;
+        clearTimeout(stallTimer);
+        video.pause();
+        if (popup.open) finishDismissal();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            suspended = false;
+            chooseSource();
+        }
+    });
     new MutationObserver(chooseSource).observe(document.documentElement, {
         attributes: true, attributeFilter: ['lang']
     });
+
+    // Observe the stationary slot, never the player while it is in the dialog.
+    function setVisible(value) {
+        if (visible === value) return;
+        visible = value;
+        if (!opening) chooseSource();
+    }
+    section.hidden = false;
     if ('IntersectionObserver' in window) {
-        const approach = new IntersectionObserver(entries => {
-            if (!entries.some(entry => entry.isIntersecting)) return;
-            approach.disconnect();
-            near = true;
-            section.hidden = false;
-            chooseSource();
-        }, { rootMargin: '400px' });
-        document.querySelectorAll('.flight-tour, .site-footer').forEach(el => approach.observe(el));
         new IntersectionObserver(entries => {
-            const entry = entries[entries.length - 1];
-            visible = entry.intersectionRatio >= .3;
-            sync();
-        }, { threshold: [0, .3] }).observe(video);
+            setVisible(entries[entries.length - 1].intersectionRatio >= .3);
+        }, { threshold: [0, .3] }).observe(slot);
     } else {
-        near = true;
-        chooseSource();
         const check = () => {
-            const rect = video.getBoundingClientRect();
-            const active = rect.top < innerHeight - rect.height * .3 && rect.bottom > rect.height * .3;
-            if (visible === active) return;
-            visible = active;
-            sync();
+            const rect = slot.getBoundingClientRect();
+            setVisible(rect.top < innerHeight - rect.height * .3 && rect.bottom > rect.height * .3);
         };
         window.addEventListener('scroll', check, { passive: true });
         window.addEventListener('resize', check);
         check();
     }
+
+    // Resolve the language while the existing page buffer is still on screen.
+    chooseSource();
+    const buffer = document.getElementById('pageBufferOverlay');
+    if (buffer?.classList.contains('is-active')) {
+        const ready = new MutationObserver(() => {
+            if (buffer.classList.contains('is-active')) return;
+            ready.disconnect();
+            openOnce();
+        });
+        ready.observe(buffer, { attributes: true, attributeFilter: ['class'] });
+    } else openOnce();
 })();

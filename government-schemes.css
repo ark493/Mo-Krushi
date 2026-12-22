@@ -3,6 +3,23 @@
    Uses Ama Krushi tokens (#F7F5EE, #1F3623, #B85D19, #F4A900)
 ========================================== */
 
+/* Keep the laptop at the right edge inside the existing hero zoom. */
+html:not(.hero-image-missing) .inner-hero-bg {
+    background-image: none;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before,
+html:not(.hero-image-missing) .inner-hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0 4%;
+    background: var(--inner-hero-bg) center / contain no-repeat;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before {
+    inset: 0;
+    background-size: cover;
+    filter: blur(32px);
+}
+
 .feature-detail-page .features-main {
     background: #F7F5EE;
 }

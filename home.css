@@ -4963,7 +4963,14 @@ html body .footer-brand-name::after {
 }
 
 .home-page .hero-cinematic .hero-subtitle { font-weight: 700; }
-strong.mk-brand { font-weight: 700; color: inherit; }
+body strong.mk-brand {
+    font: inherit;
+    font-weight: 800;
+    color: inherit;
+    text-shadow: none;
+    background: none;
+    text-decoration: none;
+}
 
 /* Release the loading layer even when the shared script never runs. */
 .page-buffer-overlay.is-active:not(.buffer-managed) { animation: release-buffer 0s 2s forwards; }

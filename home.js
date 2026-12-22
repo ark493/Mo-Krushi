@@ -1140,16 +1140,24 @@ function initTestimonials() {
 
 // Translate first, then decorate descriptive text without parsing markup.
 function initBrandText() {
-    const prose = 'p, blockquote, figcaption, dd, .testimonial-quote, .ks-msg--bot .ks-bubble';
+    const excluded = [
+        'nav, [role="navigation"], .site-header, .top-bar, .mobile-drawer, footer, .site-footer',
+        '.brand-lockup, .brand-name, .cs-brand, .page-buffer-overlay, .animation-screen',
+        'script, style, template, noscript, svg, canvas, video, code, pre, kbd, samp',
+        'textarea, select, [contenteditable], .ks-msg--user, .mk-brand'
+    ].join(', ');
+    // Keep Odia grammatical suffixes outside the emphasized name.
+    const brandName = /(Mo Krushi(?![\p{L}\p{N}_])|ମୋ କୃଷି)(?![@/]|\.[a-z0-9])/iu;
+    const matches = new RegExp(brandName.source, 'giu');
     function emphasize(node) {
-        if (!/Mo Krushi|ମୋ କୃଷି/.test(node.data)) return;
         const parent = node.parentElement;
-        if (!parent || !parent.closest(prose) || parent.closest('strong, button, nav, .footer-brand-lockup, .ks-msg--user, [contenteditable]')) return;
-        const chunks = node.data.split(/(Mo Krushi|ମୋ କୃଷି)/g);
-        if (chunks.length === 1) return;
-        const fragment = document.createDocumentFragment();
+        if (!parent || !brandName.test(node.data) || parent.closest(excluded)) return;
+        const chunks = node.data.split(matches);
+        // Keep translated labels as a single item so flex gaps stay unchanged.
+        const fragment = parent.matches('.flight-label, .soil-label, .about-kicker, .section-kicker, .btn, .ks-chip')
+            ? document.createElement('span') : document.createDocumentFragment();
         chunks.forEach((text, i) => {
-            if (i % 2 === 0) fragment.append(text);
+            if (i % 2 === 0 || /[\p{L}\p{N}_@/\\]$/u.test(chunks[i - 1])) fragment.append(text);
             else {
                 const brand = document.createElement('strong');
                 brand.className = 'mk-brand';
@@ -1157,11 +1165,11 @@ function initBrandText() {
                 fragment.append(brand);
             }
         });
-        node.replaceWith(fragment);
+        if (fragment.querySelector('.mk-brand')) node.replaceWith(fragment);
     }
     function scan(root) {
         if (root.nodeType === Node.TEXT_NODE) return emphasize(root);
-        if (root.nodeType !== Node.ELEMENT_NODE || (!root.closest(prose) && !root.querySelector(prose))) return;
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(excluded)) return;
         const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
         const nodes = [];
         while (walker.nextNode()) nodes.push(walker.currentNode);
@@ -1169,6 +1177,9 @@ function initBrandText() {
     }
     scan(document.body);
     new MutationObserver(records => {
-        for (const record of records) record.addedNodes.forEach(scan);
-    }).observe(document.body, { childList: true, subtree: true });
+        for (const record of records) {
+            if (record.type === 'characterData') emphasize(record.target);
+            else record.addedNodes.forEach(scan);
+        }
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
 }
