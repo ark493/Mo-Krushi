@@ -76,7 +76,7 @@ html:not(.hero-image-missing) .inner-hero-bg::before {
 .ca-stepper input { width: 100%; border: none; text-align: center; appearance: textfield; }
 .ca-stepper input::-webkit-inner-spin-button { appearance: none; }
 .ca-stepper button { flex: 0 0 48px; font-size: 1.4rem; border-radius: 11px; background: #eef3e6; }
-.ca-options { margin-top: 8px; display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+.ca-options { margin-top: 8px; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
 .ca-options label { cursor: pointer; position: relative; }
 .ca-options input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ca-options span {

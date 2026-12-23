@@ -15,6 +15,8 @@
     const parts = all('.flight-parts li');
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const compact = matchMedia('(max-width: 1024px)');
+    const stackedQuery = matchMedia('(max-width: 640px)');
+    const adOpen = () => document.documentElement.classList.contains('drone-ad-open');
     const grass = find('.flight-crops');
     const clamp = value => Math.min(1, Math.max(0, value));
     const mix = (a, b, t) => a + (b - a) * t;
@@ -81,11 +83,11 @@
             button.style.left = x + '%';
             button.style.top = y + '%';
             if (!active) continue;
-            const tip = y > 50 ? 122 : -22;
+            const tip = stackedQuery.matches ? -22 : (y > 50 ? 122 : -22);
             const direction = Math.sign(tip);
             paths[i].setAttribute('d', 'M' + x + ' ' + y + 'V' + (tip - direction * 17)
                 + 'L50 ' + (tip - direction * 7) + 'V' + tip);
-            callout.classList.toggle('below', y > 50);
+            callout.classList.toggle('below', !stackedQuery.matches && y > 50);
         }
         callout.hidden = !positions[current];
     }
@@ -159,7 +161,7 @@
 
     function queueTour(delay = 5000) {
         clearTimeout(timer);
-        if (!landed || !inView || reduced.matches || dragging || reading || document.hidden ||
+        if (!landed || !inView || reduced.matches || dragging || reading || document.hidden || adOpen() ||
             stage.matches(':focus-within') && keyboardFocus) return;
         timer = setTimeout(() => {
             descriptions.setAttribute('aria-live', 'off');
@@ -242,7 +244,8 @@
             left: b.x - b.width / 2, width: b.width, height: grass.offsetHeight,
             top: b.y - b.width / 4 + grass.offsetTop - slots[1].offsetTop
         };
-        geometry = { anchors, crossings, start, field, end, narrow, crops };
+        const stacked = stackedQuery.matches;
+        geometry = { anchors, crossings, start, field, end, narrow, stacked, text, crops };
         dirty = false;
     }
 
@@ -257,6 +260,18 @@
         const to = returning ? c : b;
         const t = returning ? last : first;
         const { middle, gap } = g.crossings[returning ? 1 : 0];
+        if (g.stacked) {
+            const cy = mix(from.y, to.y, smooth(t));
+            const x = mix(from.x, to.x, smooth(t));
+            const bank = Math.sin(2 * Math.PI * t) * (returning ? -1 : 1);
+            const scale = mix(from.width, to.width, smooth(t)) / c.width;
+            const box = g.text[returning ? 1 : 0];
+            const pad = 42;
+            const enter = ramp(cy, box.top - pad * 1.5, box.top + 8);
+            const exit = ramp(cy, box.bottom - 8, box.bottom + pad * 1.5);
+            const opacity = 1 - 0.86 * enter * (1 - exit);
+            return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * 1.8, opacity };
+        }
         // On compact screens, clear the outgoing copy before crossing the gap.
         const u = g.narrow ? ramp(t, .32, .68) : ramp(t, .24, .76);
         const bank = Math.sin(2 * Math.PI * t) * (returning ? -1 : 1);
@@ -267,7 +282,7 @@
         const cy = mix(mix(from.y, middle - drift / 2, rise), to.y - drift, descent) + drift * smooth(t);
         const crossingWidth = Math.min(from.width * (g.narrow ? .84 : .72), gap * 1.45);
         const scale = mix(mix(from.width, crossingWidth, rise), to.width, descent) / c.width;
-        return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * (g.narrow ? 2 : 4.5) };
+        return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * (g.narrow ? 2 : 4.5), opacity: 1 };
     }
 
     // Nozzle tips in the original 1600 x 800 PNG. Keep the mist in the
@@ -416,6 +431,8 @@
         const landing = ramp(p.last, .62, 1);
         const flying = Math.sin(Math.PI * (p.first + p.last)) ** 2;
         craft.style.transform = p.last === 1 ? 'none' : 'translate3d(' + p.x + 'px,' + p.y + 'px,0) rotate(' + p.angle + 'deg) scale(' + p.scale + ')';
+        if (g.stacked && p.last < 1) craft.style.opacity = p.opacity.toFixed(3);
+        else craft.style.removeProperty('opacity');
         craft.style.setProperty('--altitude', (42 + flying * 28 - landing * 107) + '%');
         craft.style.setProperty('--shade', .56 - flying * .35 + landing * .38);
         craft.style.setProperty('--spread', .88 + flying * .18 - landing * .04);
@@ -427,7 +444,7 @@
 
     function draw(now) {
         frame = 0;
-        if (reduced.matches || document.hidden) return;
+        if (reduced.matches || document.hidden || (adOpen() && lastFlightY !== undefined)) return;
         const y = window.scrollY;
         if (dirty) {
             measure(y);
@@ -451,7 +468,7 @@
     }
 
     function schedule() {
-        if (!frame && !reduced.matches && !document.hidden) frame = requestAnimationFrame(draw);
+        if (!frame && !reduced.matches && !document.hidden && (!adOpen() || lastFlightY === undefined)) frame = requestAnimationFrame(draw);
     }
     function invalidate() {
         dirty = true;
@@ -508,6 +525,17 @@
     motion();
     visibility();
     new MutationObserver(translate).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+    let wasAdOpen = adOpen();
+    new MutationObserver(() => {
+        const open = adOpen();
+        if (open === wasAdOpen) return;
+        wasAdOpen = open;
+        queueTour();
+        if (open) {
+            cancelAnimationFrame(frame);
+            frame = 0;
+        } else invalidate();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     if ('ResizeObserver' in window) {
         const resize = new ResizeObserver(entries => {
             if (entries.some(entry => entry.target === slots[2])) annotate();

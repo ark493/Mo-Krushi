@@ -16,6 +16,9 @@
     if (!story || !canvas || steps.length !== 6) return;
 
     const compact = matchMedia('(max-width: 1024px)');
+    const stageWrap = story.querySelector('.soil-stage-wrap');
+    const isStacked = () => window.innerWidth <= 640 && window.innerHeight > 520;
+    const adOpen = () => document.documentElement.classList.contains('soil-ad-open');
     const pointerSvg = pointerLine.ownerSVGElement;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const clamp = (v, min = 0, max = 1) => Math.min(max, Math.max(min, v));
@@ -239,8 +242,10 @@
 
     // Interpolate around the boundaries, holding the corresponding pose
     // through long readings and component descriptions in either language.
-    function compactIndex(boxes, height, scrollY) {
-        const focus = Math.min(height * .46, boxes[0].top + boxes[0].height / 2);
+    function compactIndex(boxes, height, scrollY, stageHeight) {
+        const focus = isStacked()
+            ? stageHeight + Math.max(40, (height - stageHeight) * 0.36)
+            : Math.min(height * .46, boxes[0].top + boxes[0].height / 2);
         for (let i = 1; i < boxes.length; i++) {
             const span = Math.min(height * .2, boxes[i-1].height * .45, boxes[i].height * .45);
             const delta = focus + scrollY - boxes[i].top;
@@ -249,7 +254,7 @@
         return boxes.length - 1;
     }
 
-    let boxes, centers, width, height, previous;
+    let boxes, centers, width, height, stageHeight = 0, previous;
     function invalidate() {
         boxes = previous = null;
         schedule();
@@ -264,8 +269,9 @@
             centers = boxes.map(box => box.top + box.height / 2);
             width = canvas.clientWidth;
             height = canvas.clientHeight;
+            stageHeight = stageWrap ? stageWrap.offsetHeight : 0;
         }
-        if (compact.matches) return compactIndex(boxes, window.innerHeight, scrollY);
+        if (compact.matches) return compactIndex(boxes, window.innerHeight, scrollY, stageHeight);
         const focusY = scrollY + window.innerHeight * 0.48;
         if (focusY <= centers[0]) return 0;
         const last = centers.length - 1;
@@ -301,7 +307,7 @@
     let pixelCap = navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4 ? 1.25 : 2;
     function updateFrame(now) {
         raf = 0;
-        if (!visible || document.hidden || (!boxes && !steps[0].offsetParent)) return;
+        if (!visible || document.hidden || (adOpen() && previous) || (!boxes && !steps[0].offsetParent)) return;
         const pos = computeScrollIndex();
         const nearestIdx = Math.round(pos);
         setActiveStep(nearestIdx);
@@ -334,13 +340,13 @@
 
         Object.assign(pose, screenState(pos));
         const loading = pose.displayMode === 'welcome' || pose.displayMode === 'analysis';
-        if (loading && !reduced.matches && !loadingTimer) {
+        if (loading && !reduced.matches && !adOpen() && !loadingTimer) {
             // Refresh just the loading dots between scroll events via the same frame queue.
             loadingTimer = setTimeout(() => {
                 loadingTimer = 0;
                 schedule();
             }, 200);
-        } else if (!loading || reduced.matches) {
+        } else if (!loading || reduced.matches || adOpen()) {
             clearTimeout(loadingTimer);
             loadingTimer = 0;
         }
@@ -367,7 +373,7 @@
     }
 
     function schedule() {
-        if (visible && !document.hidden && !raf) raf = window.requestAnimationFrame(updateFrame);
+        if (visible && !document.hidden && (!adOpen() || !previous) && !raf) raf = window.requestAnimationFrame(updateFrame);
     }
 
     // Mouse & touch drag rotation ONLY during Stage 06
@@ -439,6 +445,14 @@
             steps.forEach(step => resize.observe(step));
         }
         document.addEventListener('visibilitychange', () => document.hidden ? stopFrame() : invalidate());
+        let wasAdOpen = adOpen();
+        new MutationObserver(() => {
+            const open = adOpen();
+            if (open === wasAdOpen) return;
+            wasAdOpen = open;
+            if (open) stopFrame();
+            else invalidate();
+        }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
         window.addEventListener('pageshow', invalidate);
         window.addEventListener('scroll', schedule, { passive: true });
         window.addEventListener('resize', invalidate);
@@ -452,4 +466,243 @@
     } else {
         init();
     }
+})();
+
+// A single 16:9 media element follows the site's language and visibility
+// (mirrors the approved drone-product.js popup + bottom section lifecycle).
+(() => {
+    'use strict';
+
+    const section = document.querySelector('.soil-ad');
+    if (!section) return;
+    const popup = section.querySelector('.ad-popup');
+    const close = popup.querySelector('.ad-close');
+    const slot = section.querySelector('.ad-slot');
+    const frame = section.querySelector('.ad-frame');
+    const video = section.querySelector('video');
+    const sound = section.querySelector('.ad-sound');
+    const play = section.querySelector('.ad-play');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const odia = 'assets/video/mo-krushi-soil-odia.mp4';
+    const hindi = 'assets/video/mo-krushi-soil-hindi.mp4';
+    const isOdia = () => document.documentElement.lang === 'or';
+    let opening = true, closing = false, visible = false, paused = reduced.matches;
+    let suspended = false;
+    let previousFocus, closeTimer, stallTimer;
+    const failed = new Set();
+    let source, resumeAt = 0, attempt = 0;
+
+    function labels() {
+        const or = isOdia();
+        popup.setAttribute('aria-label', or ? 'ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର' : 'Mo Krushi Soil Testing Device');
+        close.setAttribute('aria-label', or ? 'ବିଜ୍ଞାପନ ବନ୍ଦ କରନ୍ତୁ' : 'Close Advertisement');
+        const playing = !video.paused;
+        play.classList.toggle('playing', playing);
+        play.setAttribute('aria-label', playing ? (or ? 'ଭିଡିଓ ରୋକନ୍ତୁ' : 'Pause Video')
+            : (or ? 'ଭିଡିଓ ଚଲାନ୍ତୁ' : 'Play Video'));
+        sound.setAttribute('aria-pressed', String(!video.muted));
+        sound.setAttribute('aria-label', video.muted ? (or ? 'ଶବ୍ଦ ଚାଲୁ କରନ୍ତୁ' : 'Unmute Video')
+            : (or ? 'ଶବ୍ଦ ବନ୍ଦ କରନ୍ତୁ' : 'Mute Video'));
+    }
+
+    // A stalled opening stream must not strand the visitor behind the dialog.
+    function watchStall() {
+        clearTimeout(stallTimer);
+        if (popup.open && !paused && !closing && !document.hidden) {
+            stallTimer = setTimeout(dismiss, 12000);
+        }
+    }
+
+    async function sync() {
+        const id = ++attempt;
+        clearTimeout(stallTimer);
+        const active = opening ? popup.open && !closing : visible;
+        if (!source || !active || paused || suspended || document.hidden || section.hidden) {
+            video.pause();
+            return;
+        }
+        if (resumeAt > 0) {
+            watchStall();
+            return; // Wait for the replacement track's duration before seeking.
+        }
+        try {
+            if (video.paused || video.readyState < 3) watchStall();
+            await video.play();
+        } catch (error) {
+            if (id !== attempt) return;
+            clearTimeout(stallTimer);
+            if (!video.muted && error.name !== 'NotSupportedError') {
+                video.muted = true;
+                return sync();
+            }
+            // Both autoplay modes were refused. Leave a keyboard-accessible play button.
+            paused = true;
+            video.pause();
+            labels();
+        }
+    }
+
+    function chooseSource() {
+        labels();
+        if (suspended || closing || section.hidden) return sync();
+        const preferred = isOdia() ? odia : hindi;
+        const path = failed.has(preferred) ? (preferred === odia ? hindi : odia) : preferred;
+        if (failed.has(path)) {
+            dismiss();
+            section.hidden = true;
+            return sync();
+        }
+
+        if (source !== path) {
+            // Keep the last position and mute state through rapid toggles before metadata arrives.
+            if (!resumeAt && !video.ended) resumeAt = video.currentTime;
+            ++attempt;
+            video.pause();
+            source = path;
+            video.preload = opening && !paused && !document.hidden ? 'auto' :
+                (opening || visible ? 'metadata' : 'none');
+            video.src = path;
+        } else if (visible && video.preload === 'none') {
+            video.preload = 'metadata';
+        }
+        sync();
+    }
+
+    video.addEventListener('loadedmetadata', () => {
+        if (!resumeAt || video.readyState < 1 || video.currentSrc !== video.src) return;
+        video.currentTime = Math.min(resumeAt, Math.max(0, video.duration - .05));
+        resumeAt = 0;
+        sync();
+    });
+    video.addEventListener('error', () => {
+        if (!video.error || !source || failed.has(source)) return;
+        failed.add(source);
+        chooseSource();
+    });
+
+    function finishDismissal() {
+        clearTimeout(closeTimer);
+        if (popup.open) popup.close();
+        popup.classList.remove('closing');
+        document.documentElement.classList.remove('soil-ad-open');
+        slot.append(frame);
+        video.preload = 'metadata';
+        opening = false;
+        closing = false;
+        video.loop = true;
+        video.muted = true;
+        resumeAt = 0;
+        if (video.readyState) video.currentTime = 0;
+        paused = reduced.matches;
+        const target = previousFocus?.isConnected && previousFocus !== document.body
+            ? previousFocus : document.querySelector('.soil-back');
+        target?.focus({ preventScroll: true });
+        chooseSource();
+    }
+
+    function dismiss() {
+        if (!popup.open || closing) return;
+        closing = true;
+        ++attempt;
+        clearTimeout(stallTimer);
+        video.pause();
+        video.muted = true;
+        popup.classList.add('closing');
+        if (reduced.matches || document.hidden || video.error) finishDismissal();
+        else closeTimer = setTimeout(finishDismissal, 160);
+    }
+
+    function openOnce() {
+        if (!opening || popup.open || section.hidden || suspended) return;
+        previousFocus = document.activeElement;
+        try {
+            popup.showModal();
+        } catch {
+            // Older browsers without modal support retain the inline player.
+            opening = false;
+            chooseSource();
+            return;
+        }
+        popup.append(frame);
+        video.loop = false;
+        video.muted = false;
+        document.documentElement.classList.add('soil-ad-open');
+        labels();
+        sync();
+    }
+
+    close.addEventListener('click', dismiss);
+    popup.addEventListener('cancel', event => {
+        event.preventDefault();
+        dismiss();
+    });
+    video.addEventListener('ended', dismiss);
+    video.addEventListener('waiting', watchStall);
+    video.addEventListener('playing', () => {
+        clearTimeout(stallTimer);
+        labels();
+    });
+    for (const event of ['pause', 'volumechange']) video.addEventListener(event, labels);
+    sound.addEventListener('click', () => {
+        video.muted = !video.muted;
+        labels();
+    });
+    play.addEventListener('click', () => {
+        paused = !video.paused;
+        sync();
+    });
+    reduced.addEventListener?.('change', () => {
+        paused = reduced.matches;
+        sync();
+    });
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pagehide', () => {
+        suspended = true;
+        ++attempt;
+        clearTimeout(stallTimer);
+        video.pause();
+        if (popup.open) finishDismissal();
+    });
+    window.addEventListener('pageshow', event => {
+        if (event.persisted) {
+            suspended = false;
+            chooseSource();
+        }
+    });
+    new MutationObserver(chooseSource).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['lang']
+    });
+
+    // Observe the stationary slot, never the player while it is in the dialog.
+    function setVisible(value) {
+        if (visible === value) return;
+        visible = value;
+        if (!opening) chooseSource();
+    }
+    section.hidden = false;
+    if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+            setVisible(entries[entries.length - 1].intersectionRatio >= .3);
+        }, { threshold: [0, .3] }).observe(slot);
+    } else {
+        const check = () => {
+            const rect = slot.getBoundingClientRect();
+            setVisible(rect.top < innerHeight - rect.height * .3 && rect.bottom > rect.height * .3);
+        };
+        window.addEventListener('scroll', check, { passive: true });
+        window.addEventListener('resize', check);
+        check();
+    }
+
+    // Resolve the language while the existing page buffer is still on screen.
+    chooseSource();
+    const buffer = document.getElementById('pageBufferOverlay');
+    if (buffer?.classList.contains('is-active')) {
+        const ready = new MutationObserver(() => {
+            if (buffer.classList.contains('is-active')) return;
+            ready.disconnect();
+            openOnce();
+        });
+        ready.observe(buffer, { attributes: true, attributeFilter: ['class'] });
+    } else openOnce();
 })();
