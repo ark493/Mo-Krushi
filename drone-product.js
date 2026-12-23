@@ -265,12 +265,7 @@
             const x = mix(from.x, to.x, smooth(t));
             const bank = Math.sin(2 * Math.PI * t) * (returning ? -1 : 1);
             const scale = mix(from.width, to.width, smooth(t)) / c.width;
-            const box = g.text[returning ? 1 : 0];
-            const pad = 42;
-            const enter = ramp(cy, box.top - pad * 1.5, box.top + 8);
-            const exit = ramp(cy, box.bottom - 8, box.bottom + pad * 1.5);
-            const opacity = 1 - 0.86 * enter * (1 - exit);
-            return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * 1.8, opacity };
+            return { first, last, x: x - c.x, y: cy - c.y, cy, scale, angle: bank * 1.8, opacity: 1 };
         }
         // On compact screens, clear the outgoing copy before crossing the gap.
         const u = g.narrow ? ramp(t, .32, .68) : ramp(t, .24, .76);
@@ -431,8 +426,7 @@
         const landing = ramp(p.last, .62, 1);
         const flying = Math.sin(Math.PI * (p.first + p.last)) ** 2;
         craft.style.transform = p.last === 1 ? 'none' : 'translate3d(' + p.x + 'px,' + p.y + 'px,0) rotate(' + p.angle + 'deg) scale(' + p.scale + ')';
-        if (g.stacked && p.last < 1) craft.style.opacity = p.opacity.toFixed(3);
-        else craft.style.removeProperty('opacity');
+        craft.style.removeProperty('opacity');
         craft.style.setProperty('--altitude', (42 + flying * 28 - landing * 107) + '%');
         craft.style.setProperty('--shade', .56 - flying * .35 + landing * .38);
         craft.style.setProperty('--spread', .88 + flying * .18 - landing * .04);

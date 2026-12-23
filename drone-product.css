@@ -45,6 +45,8 @@
     font-weight: 700;
 }
 .flight-back {
+    position: relative;
+    z-index: 5;
     margin-inline-start: calc(var(--frame-gutter-desktop) / 2);
     min-height: 44px;
     padding: 10px 20px;
@@ -131,12 +133,14 @@
     color: #6f914e;
     opacity: .23;
     mask-image: radial-gradient(ellipse, black 20%, transparent 71%);
+    pointer-events: none;
 }
 .launch::before {
     position: absolute;
     content: "";
     inset: -50% -10%;
     background: radial-gradient(ellipse, #e0eccb 0%, transparent 69%);
+    pointer-events: none;
 }
 .aircraft, .static-craft, .aircraft img, .flight-points {
     position: absolute;
@@ -575,7 +579,7 @@
     .field-landscape { padding-top: 2%; }
     .flight .flight-copy {
         position: relative;
-        z-index: 3;
+        z-index: 1;
         max-width: 100%;
         margin: 0;
     }
