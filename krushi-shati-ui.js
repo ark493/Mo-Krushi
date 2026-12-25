@@ -50,6 +50,7 @@
             weather: 'Would You Like Help With Anything Else Related To Farming?',
             soil: 'Would You Like To Know More About Soil Health Or Soil Testing?',
             schemes: 'Would You Like To Explore Other Farmer Assistance Schemes?',
+            agriStats: 'Would You Like To Check Another District Or Compare Statistics?',
             products: 'Which Product Detail Would You Like To Explore?',
             droneBack: 'Welcome Back! Would You Like To Explore The Drone’s Parts Or Field Applications?',
             deviceBack: 'Welcome Back! Would You Like Help With The Device Or Its Example Readings?',
@@ -73,6 +74,7 @@
             weather: 'ଚାଷ ସମ୍ପର୍କରେ ଆଉ କିଛି ସାହାଯ୍ୟ ଚାହାନ୍ତି କି?',
             soil: 'ମାଟିର ସ୍ୱାସ୍ଥ୍ୟ ବା ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଆଉ କିଛି ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
             schemes: 'ଚାଷୀଙ୍କ ପାଇଁ ଅନ୍ୟ ସହାୟତା ଯୋଜନା ବିଷୟରେ ଜାଣିବାକୁ ଚାହାନ୍ତି କି?',
+            agriStats: 'ଆପଣ ଅନ୍ୟ ଜିଲ୍ଲାର ପରିସଂଖ୍ୟାନ ଦେଖିବେ କିମ୍ବା ତୁଳନା କରିବେ କି?',
             products: 'ଉତ୍ପାଦ ବିଷୟରେ ଆଉ କଣ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?',
             droneBack: 'ପୁଣି ସ୍ୱାଗତ! ଡ୍ରୋନ୍‌ର ଅଂଶ ବା କ୍ଷେତରେ ଏହାର ବ୍ୟବହାର ବିଷୟରେ ଜାଣିବେ କି?',
             deviceBack: 'ପୁଣି ସ୍ୱାଗତ! ଯନ୍ତ୍ର ବା ନମୁନା ମାପ ବିଷୟରେ ଜାଣିବେ କି?',
@@ -97,6 +99,7 @@
         if (['clarify','prompt'].includes(last.type)) return null;
         if (last.matchedId==='ks-products') return null;
         if (last.context?.topic==='products') return 'products';
+        if (last.context?.topic==='agri-stats') return 'agriStats';
         const page = last.link?.split('#')[0];
         return ({
             'crop-advisory.html':'crop', 'weather-updates.html':'weather',
@@ -565,6 +568,7 @@
             if (engine) return engine;
             const files = {
                 knowledge:'krushi-shati-knowledge', districtStats:'odisha-district-statistics',
+                agriStats:'odisha-fpo-statistics',
                 rainfallData:'odisha-rainfall', schemesData:'government-schemes',
                 history:'odisha-district-history', monthly:'odisha-district-monthly-rainfall',
                 soil:'soil-health-guidance', calendar:'odisha-crop-calendar', varieties:'odisha-crop-varieties',

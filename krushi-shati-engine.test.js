@@ -5,6 +5,7 @@ const assert = require('node:assert/strict');
 const api = require('./krushi-shati-engine');
 const files = {
     knowledge:'krushi-shati-knowledge', districtStats:'odisha-district-statistics',
+    agriStats:'odisha-fpo-statistics',
     rainfallData:'odisha-rainfall', schemesData:'government-schemes',
     history:'odisha-district-history', monthly:'odisha-district-monthly-rainfall',
     soil:'soil-health-guidance', calendar:'odisha-crop-calendar', varieties:'odisha-crop-varieties',
@@ -146,7 +147,7 @@ test('Month And Year Follow The District Comparison',()=>{
 for (const lang of ['en','or']) {
     test('V3 Menu Coverage '+lang,()=>{
         const main=api.menu('main',lang);
-        assert.equal(main.choices.length,11);
+        assert.equal(main.choices.length,12);
         assert.equal(api.menu('unknown',lang),null);
         for (const [topic] of main.choices) {
             const menu=api.menu(topic,lang);
@@ -428,4 +429,219 @@ test('V4 Product routes resume once with contextual choices, Ask Another and End
         other.resetContext();
         assert.equal(other.getLanguage(),null);
     }
+});
+
+// ==========================================
+// V5 AGRICULTURAL STATISTICS TESTS
+// ==========================================
+const toOdia = n => String(Math.round(n).toLocaleString('en-IN')).replace(/\d/g, d => String.fromCharCode(0x0B66 + Number(d)));
+const toEn = n => Math.round(n).toLocaleString('en-IN');
+
+test('V5 Shared dataset structure matches all 30 districts with no stale beneficiaries fallback',()=>{
+    assert.equal(Object.keys(data.agriStats.districts).length,30);
+    assert.equal(data.agriStats.statewide.districts,30);
+    assert.equal(data.agriStats.statewide.members,359341);
+    assert.equal(data.agriStats.statewide.blocks,312);
+    const sumMembers=Object.values(data.agriStats.districts).reduce((s,d)=>s+d.members,0);
+    assert.equal(sumMembers,data.agriStats.statewide.members);
+    // Zero hardcoded external source names/URLs shown in chatbot responses.
+    const e=create();
+    e.selectLanguage('en');
+    const r=e.ask('Show overall Odisha statistics');
+    assert.doesNotMatch(r.text,/fpoodisha|https?:\/\/|portal|nic\.in|citation|source:/i);
+});
+
+test('V5 Statewide statistics EN, OR, Roman Odia, and published block count (312 not 333)',()=>{
+    const sw=data.agriStats.statewide;
+    const eEn=create();
+    eEn.selectLanguage('en');
+    for(const q of ['How many farmer members are there in Odisha?','How many blocks are covered?','Show overall Odisha statistics.']){
+        const r=eEn.ask(q);
+        assert.equal(r.matchedId,'dataset-agri-stats-odisha',q);
+        assert.equal(r.link,'home.html#odisha-map',q);
+        assert.match(r.text,/membership|member/i,q);
+        assert.match(r.text,/not the total farmer population/i,q);
+        assert.match(r.text,/not .*Mo Krushi registered users/i,q);
+        assert.doesNotMatch(r.text,/333/,q);
+    }
+    assert(eEn.ask('Show overall Odisha statistics').text.includes(toEn(sw.members)));
+    assert(eEn.ask('Show overall Odisha statistics').text.includes(toEn(sw.districts)));
+    assert(eEn.ask('Show overall Odisha statistics').text.includes(toEn(sw.blocks)));
+
+    const eOr=create();
+    eOr.selectLanguage('or');
+    for(const q of [
+        'ଓଡ଼ିଶାରେ ମୋଟ କେତେ ଚାଷୀ ସଦସ୍ୟ ଅଛନ୍ତି?',
+        'ଓଡ଼ିଶାରେ କେତେ ବ୍ଲକ୍ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି?',
+        'ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ।',
+        'Odisha re mota kete chasi sadasya achhanti?',
+        'Odisha samudaya parisankhyana dekhao'
+    ]){
+        const r=eOr.ask(q);
+        assert.equal(r.matchedId,'dataset-agri-stats-odisha',q);
+        assert.match(r.text,/ଚାଷୀ ସଦସ୍ୟ/,q);
+        assert.match(r.text,/ଜନସଂଖ୍ୟା/,q);
+        assert.match(r.text,/ପଞ୍ଜୀକୃତ ବ୍ୟବହାରକାରୀ/,q);
+        assert.doesNotMatch(r.text,/୩୩୩|333/,q);
+    }
+    const ovOr=eOr.ask('ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ।').text;
+    assert(ovOr.includes(toOdia(sw.members)));
+    assert(ovOr.includes(toOdia(sw.districts)));
+    assert(ovOr.includes(toOdia(sw.blocks)));
+});
+
+test('V5 All 30 districts answer membership, blocks, coverage, and overall statistics in EN and OR',()=>{
+    const entries=Object.entries(data.agriStats.districts);
+    assert.equal(entries.length,30);
+    for(const [id,rec] of entries){
+        const eEn=create();
+        eEn.selectLanguage('en');
+        const ovEn=eEn.ask(`Show me ${rec.nameEn} district statistics.`);
+        assert.equal(ovEn.matchedId,'dataset-agri-stats-'+id,id);
+        assert(ovEn.text.includes(toEn(rec.members)),`${id} EN members`);
+        assert(ovEn.text.includes(toEn(rec.blocks)),`${id} EN blocks`);
+        const memEn=eEn.ask(`How many farmer members are in ${rec.nameEn}?`);
+        assert(memEn.text.includes(toEn(rec.members)),`${id} EN member query`);
+        const blkEn=eEn.ask(`How many blocks are covered in ${rec.nameEn}?`);
+        assert(blkEn.text.includes(toEn(rec.blocks)),`${id} EN block query`);
+        const covEn=eEn.ask(`Is ${rec.nameEn} district covered?`);
+        assert.match(covEn.text,/^Yes,/);
+
+        const eOr=create();
+        eOr.selectLanguage('or');
+        const ovOr=eOr.ask(`${rec.nameOr} ଜିଲ୍ଲାର ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ`);
+        assert.equal(ovOr.matchedId,'dataset-agri-stats-'+id,`${id} OR`);
+        assert(ovOr.text.includes(rec.nameOr),`${id} OR name`);
+        assert(ovOr.text.includes(toOdia(rec.members)),`${id} OR members`);
+        assert(ovOr.text.includes(toOdia(rec.blocks)),`${id} OR blocks`);
+    }
+});
+
+test('V5 Spelling variations, Roman Odia, mixed EN/OR, and Odia Angul variants',()=>{
+    const aliases={
+        'anugul':'angul','ଅନୁଗୋଳ':'angul','ଅନୁଗୁଳ':'angul','bolangir':'balangir',
+        'baleswar':'balasore','baudh':'boudh','debagarh':'deogarh','kendrapada':'kendrapara',
+        'keonjhar':'kendujhar','khurda':'khordha','jeypore':'koraput','jayapur':'koraput',
+        'nawarangpur':'nabarangpur','sonepur':'subarnapur','korput':'koraput','ganjm':'ganjam'
+    };
+    for(const [alias,expected] of Object.entries(aliases)){
+        const e=create();
+        e.selectLanguage('en');
+        const r=e.ask(`Tell me about ${alias} district`);
+        assert.equal(r.matchedId,'dataset-agri-stats-'+expected,alias);
+    }
+    const eMix=create();
+    eMix.selectLanguage('or');
+    const mix=eMix.ask('Koraput ଜିଲ୍ଲାରେ farmer members କେତେ?');
+    assert.equal(mix.matchedId,'dataset-agri-stats-koraput');
+    assert(mix.text.includes(toOdia(data.agriStats.districts.koraput.members)));
+    const ro=eMix.ask('Ganjam re kete block achhi?');
+    assert.equal(ro.matchedId,'dataset-agri-stats-ganjam');
+    assert(ro.text.includes(toOdia(data.agriStats.districts.ganjam.blocks)));
+});
+
+test('V5 Contextual follow-ups and switching to another district or statewide',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    const r1=e.ask('Tell me about Koraput.');
+    assert.equal(r1.matchedId,'dataset-agri-stats-koraput');
+    assert(r1.text.includes(toEn(data.agriStats.districts.koraput.members)));
+    const r2=e.ask('How many blocks?');
+    assert.equal(r2.matchedId,'dataset-agri-stats-koraput');
+    assert(r2.text.includes(toEn(data.agriStats.districts.koraput.blocks)));
+    const r3=e.ask('And Ganjam?');
+    assert.equal(r3.matchedId,'dataset-agri-stats-ganjam');
+    assert(r3.text.includes(toEn(data.agriStats.districts.ganjam.blocks)));
+    const r4=e.ask('How many farmer members?');
+    assert.equal(r4.matchedId,'dataset-agri-stats-ganjam');
+    assert(r4.text.includes(toEn(data.agriStats.districts.ganjam.members)));
+    // Independent language switch retains Koraput/Ganjam context.
+    e.selectLanguage('or');
+    const r5=e.ask('How many blocks?');
+    assert.equal(r5.matchedId,'dataset-agri-stats-ganjam');
+    assert(r5.text.includes(toOdia(data.agriStats.districts.ganjam.blocks)));
+    // Switching back to statewide clears district focus.
+    const r6=e.ask('Show overall Odisha statistics');
+    assert.equal(r6.matchedId,'dataset-agri-stats-odisha');
+    assert(r6.text.includes(toOdia(data.agriStats.statewide.blocks)));
+});
+
+test('V5 District comparisons, rankings (including ties), and exiting product mode',()=>{
+    const e=create();
+    e.selectLanguage('en');
+    // First enter product mode, then compare two districts — must compare districts, not products.
+    assert.equal(e.help('Tell me about the drone').matchedId,'ks-drone');
+    const cmp=e.help('Compare Koraput and Rayagada');
+    assert.equal(cmp.matchedId,'dataset-agri-stats-compare-koraput-rayagada');
+    assert(cmp.text.includes('29,504') && cmp.text.includes('11,271'));
+    assert(cmp.text.includes('18,233 more farmer members'));
+    assert(cmp.text.includes('3 more blocks'));
+
+    const hi=e.ask('Which district has the highest farmer membership?');
+    assert.equal(hi.matchedId,'dataset-agri-stats-max-members');
+    assert.match(hi.text,/Balangir.*32,795/);
+    const lo=e.ask('Which district has the lowest farmer membership?');
+    assert.equal(lo.matchedId,'dataset-agri-stats-min-members');
+    assert.match(lo.text,/Jagatsinghpur.*1,675/);
+    const mostBlk=e.ask('Which district has the most blocks covered?');
+    assert.match(mostBlk.text,/Mayurbhanj.*26/);
+    const fewBlk=e.ask('Which district has the fewest blocks covered?');
+    assert.match(fewBlk.text,/Boudh.*Deogarh|Deogarh.*Boudh/);
+    assert.match(fewBlk.text,/3 blocks/);
+
+    e.selectLanguage('or');
+    const cmpOr=e.ask('କୋରାପୁଟ ଏବଂ ରାୟଗଡ଼ା ତୁଳନା କରନ୍ତୁ');
+    assert.equal(cmpOr.matchedId,'dataset-agri-stats-compare-koraput-rayagada');
+    assert(cmpOr.text.includes('୨୯,୫୦୪') && cmpOr.text.includes('୧୧,୨୭୧'));
+});
+
+test('V5 Agricultural Statistics menu flows and missing data graceful handling',()=>{
+    for(const lang of ['en','or']){
+        const menu=api.menu('agri-stats',lang);
+        assert.equal(menu.choices.length,5);
+        assert.equal(menu.text,lang==='or'?'📊 କୃଷି ପରିସଂଖ୍ୟାନ':'📊 Agricultural Statistics');
+        const e=create();
+        e.selectLanguage(lang);
+        const promptDist=e.help(menu.choices[1][1],'stats-district');
+        assert.equal(promptDist.type,'clarify');
+        const kor=e.help(lang==='or'?'କୋରାପୁଟ':'Koraput');
+        assert.equal(kor.matchedId,'dataset-agri-stats-koraput');
+        const promptCmp=e.help(menu.choices[4][1],'stats-compare');
+        assert.equal(promptCmp.type,'clarify');
+        const first=e.help(lang==='or'?'କୋରାପୁଟ':'Koraput');
+        assert.equal(first.type,'clarify');
+        const done=e.help(lang==='or'?'ରାୟଗଡ଼ା':'Rayagada');
+        assert.equal(done.matchedId,'dataset-agri-stats-compare-koraput-rayagada');
+    }
+
+    // Missing dataset fails gracefully without fabricating figures.
+    const empty=api.createEngine({knowledge:data.knowledge,agriStats:null});
+    empty.selectLanguage('en');
+    assert.match(empty.ask('How many farmer members are there in Odisha?').text,/unavailable/i);
+    empty.selectLanguage('or');
+    assert.match(empty.ask('କୋରାପୁଟ ଜିଲ୍ଲାରେ କେତେ ଚାଷୀ ସଦସ୍ୟ ଅଛନ୍ତି?').text,/ଉପଲବ୍ଧ ନାହିଁ/);
+
+    // Partial missing district field reports Data Unavailable instead of fabricating.
+    const clone=JSON.parse(JSON.stringify(data.agriStats));
+    clone.districts.kendujhar.members=null;
+    const partial=api.createEngine({knowledge:data.knowledge,agriStats:clone});
+    partial.selectLanguage('en');
+    const kj=partial.ask('Show me Kendujhar district statistics');
+    assert.match(kj.text,/Data Unavailable/);
+    assert(kj.text.includes('14'));
+});
+
+test('V5 Dynamic synchronization reflects future updates to odisha-fpo-statistics.json',()=>{
+    const updated=JSON.parse(JSON.stringify(data.agriStats));
+    updated.statewide.members=401234;
+    updated.statewide.blocks=314;
+    updated.districts.koraput.members=50000;
+    const e=api.createEngine({knowledge:data.knowledge,agriStats:updated});
+    e.selectLanguage('en');
+    const ov=e.ask('Show overall Odisha statistics');
+    assert(ov.text.includes('4,01,234'));
+    assert(ov.text.includes('314'));
+    assert.match(e.ask('Which district has the highest farmer membership?').text,/Koraput.*50,000/);
+    e.selectLanguage('or');
+    assert(e.ask('ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ।').text.includes('୪,୦୧,୨୩୪'));
 });

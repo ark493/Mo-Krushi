@@ -1,0 +1,195 @@
+{
+  "provenance": {
+    "source": "Odisha FPO Portal snapshot (https://fpoodisha.nic.in/english)",
+    "mappingNote": "https://fpoodisha.nic.in/controller/landingPage.js maps district names to https://fpoodisha.nic.in/landRoute/getDetatilsFor<District>/ (totalFarmer*, totalBlocks*).",
+    "statewideBlockNote": "Use the published statewide card (312) independently of the district sum (333).",
+    "memberDefinition": "Farmer membership counts (not total farmer population and not Mo Krushi registered users)."
+  },
+  "statewide": {
+    "members": 359341,
+    "districts": 30,
+    "blocks": 312
+  },
+  "districts": {
+    "angul": {
+      "nameEn": "Angul",
+      "nameOr": "ଅନୁଗୋଳ",
+      "members": 8358,
+      "blocks": 8
+    },
+    "balangir": {
+      "nameEn": "Balangir",
+      "nameOr": "ବଲାଙ୍ଗୀର",
+      "members": 32795,
+      "blocks": 15
+    },
+    "balasore": {
+      "nameEn": "Balasore",
+      "nameOr": "ବାଲେଶ୍ୱର",
+      "members": 4133,
+      "blocks": 12
+    },
+    "bargarh": {
+      "nameEn": "Bargarh",
+      "nameOr": "ବରଗଡ଼",
+      "members": 12236,
+      "blocks": 12
+    },
+    "bhadrak": {
+      "nameEn": "Bhadrak",
+      "nameOr": "ଭଦ୍ରକ",
+      "members": 4837,
+      "blocks": 7
+    },
+    "boudh": {
+      "nameEn": "Boudh",
+      "nameOr": "ବୌଦ୍ଧ",
+      "members": 1829,
+      "blocks": 3
+    },
+    "cuttack": {
+      "nameEn": "Cuttack",
+      "nameOr": "କଟକ",
+      "members": 14854,
+      "blocks": 14
+    },
+    "deogarh": {
+      "nameEn": "Deogarh",
+      "nameOr": "ଦେବଗଡ଼",
+      "members": 3718,
+      "blocks": 3
+    },
+    "dhenkanal": {
+      "nameEn": "Dhenkanal",
+      "nameOr": "ଢେଙ୍କାନାଳ",
+      "members": 7545,
+      "blocks": 10
+    },
+    "gajapati": {
+      "nameEn": "Gajapati",
+      "nameOr": "ଗଜପତି",
+      "members": 7586,
+      "blocks": 8
+    },
+    "ganjam": {
+      "nameEn": "Ganjam",
+      "nameOr": "ଗଞ୍ଜାମ",
+      "members": 14239,
+      "blocks": 21
+    },
+    "jagatsinghpur": {
+      "nameEn": "Jagatsinghpur",
+      "nameOr": "ଜଗତସିଂହପୁର",
+      "members": 1675,
+      "blocks": 9
+    },
+    "jajpur": {
+      "nameEn": "Jajpur",
+      "nameOr": "ଯାଜପୁର",
+      "members": 6363,
+      "blocks": 10
+    },
+    "jharsuguda": {
+      "nameEn": "Jharsuguda",
+      "nameOr": "ଝାରସୁଗୁଡ଼ା",
+      "members": 7483,
+      "blocks": 6
+    },
+    "kalahandi": {
+      "nameEn": "Kalahandi",
+      "nameOr": "କଳାହାଣ୍ଡି",
+      "members": 20819,
+      "blocks": 15
+    },
+    "kandhamal": {
+      "nameEn": "Kandhamal",
+      "nameOr": "କନ୍ଧମାଳ",
+      "members": 13367,
+      "blocks": 14
+    },
+    "kendrapara": {
+      "nameEn": "Kendrapara",
+      "nameOr": "କେନ୍ଦ୍ରାପଡ଼ା",
+      "members": 7237,
+      "blocks": 9
+    },
+    "kendujhar": {
+      "nameEn": "Kendujhar",
+      "nameOr": "କେନ୍ଦୁଝର",
+      "members": 7671,
+      "blocks": 14
+    },
+    "khordha": {
+      "nameEn": "Khordha",
+      "nameOr": "ଖୋର୍ଦ୍ଧା",
+      "members": 14266,
+      "blocks": 10
+    },
+    "koraput": {
+      "nameEn": "Koraput",
+      "nameOr": "କୋରାପୁଟ",
+      "members": 29504,
+      "blocks": 16
+    },
+    "malkangiri": {
+      "nameEn": "Malkangiri",
+      "nameOr": "ମାଲକାନଗିରି",
+      "members": 10567,
+      "blocks": 7
+    },
+    "mayurbhanj": {
+      "nameEn": "Mayurbhanj",
+      "nameOr": "ମୟୂରଭଞ୍ଜ",
+      "members": 21651,
+      "blocks": 26
+    },
+    "nabarangpur": {
+      "nameEn": "Nabarangpur",
+      "nameOr": "ନବରଙ୍ଗପୁର",
+      "members": 13953,
+      "blocks": 11
+    },
+    "nayagarh": {
+      "nameEn": "Nayagarh",
+      "nameOr": "ନୟାଗଡ଼",
+      "members": 6453,
+      "blocks": 11
+    },
+    "nuapada": {
+      "nameEn": "Nuapada",
+      "nameOr": "ନୂଆପଡ଼ା",
+      "members": 12873,
+      "blocks": 5
+    },
+    "puri": {
+      "nameEn": "Puri",
+      "nameOr": "ପୁରୀ",
+      "members": 9644,
+      "blocks": 11
+    },
+    "rayagada": {
+      "nameEn": "Rayagada",
+      "nameOr": "ରାୟଗଡ଼ା",
+      "members": 11271,
+      "blocks": 13
+    },
+    "sambalpur": {
+      "nameEn": "Sambalpur",
+      "nameOr": "ସମ୍ବଲପୁର",
+      "members": 14300,
+      "blocks": 9
+    },
+    "subarnapur": {
+      "nameEn": "Subarnapur",
+      "nameOr": "ସୁବର୍ଣ୍ଣପୁର",
+      "members": 5514,
+      "blocks": 7
+    },
+    "sundargarh": {
+      "nameEn": "Sundargarh",
+      "nameOr": "ସୁନ୍ଦରଗଡ଼",
+      "members": 32600,
+      "blocks": 17
+    }
+  }
+}

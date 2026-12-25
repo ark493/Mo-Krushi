@@ -511,7 +511,7 @@
         <!-- Section 4: Odisha – Our Agricultural Focus -->
         <!-- ==========================================
      ODISHA INTERACTIVE DISTRICT MAP
-     Purpose: 3D raised-relief interactive 30-district map of Odisha with beneficiary counts.
+     Purpose: 3D raised-relief interactive 30-district map of Odisha with FPO statistics.
      Used in: home.html
 ========================================== -->
         <section class="odisha-map-section has-doodles" id="odisha-map">
@@ -523,7 +523,6 @@
                 <div class="section-header-center reveal">
                     <span class="section-kicker" data-or="ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର" data-en="Odisha District Map">ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର</span>
                     <h2 class="section-heading odisha-map-heading" data-accent-or="ପଞ୍ଜୀକୃତ" data-accent-en="Registered" data-or="ପଞ୍ଜୀକୃତ ଚାଷୀ" data-en="Registered Farmers">ପଞ୍ଜୀକୃତ ଚାଷୀ</h2>
-                    <p class="section-text" data-or="ଜିଲ୍ଲା ଅନୁଯାୟୀ ହିତାଧିକାରୀଙ୍କ ସଂଖ୍ୟା ଦେଖିବା ପାଇଁ ମାନଚିତ୍ରରେ ଯେକୌଣସି ଜିଲ୍ଲା ଉପରେ ମାଉସ୍ ନିଅନ୍ତୁ କିମ୍ବା କ୍ଲିକ୍ କରନ୍ତୁ।" data-en="Hover Or Tap Any Of Odisha's 30 Districts To View District-Wise Beneficiary Details.">ଜିଲ୍ଲା ଅନୁଯାୟୀ ହିତାଧିକାରୀଙ୍କ ସଂଖ୍ୟା ଦେଖିବା ପାଇଁ ମାନଚିତ୍ରରେ ଯେକୌଣସି ଜିଲ୍ଲା ଉପରେ ମାଉସ୍ ନିଅନ୍ତୁ କିମ୍ବା କ୍ଲିକ୍ କରନ୍ତୁ।</p>
                 </div>
 
                 <div class="odisha-map-stage">
@@ -596,10 +595,32 @@
                     </svg>
                     </div>
 
-                    <aside class="district-info-card" id="districtInfoCard" aria-live="polite">
-                        <h3 class="district-info-name" id="districtInfoName" data-or="ସମଗ୍ର ଓଡ଼ିଶା" data-en="All Odisha">ସମଗ୍ର ଓଡ଼ିଶା</h3>
-                        <p class="district-info-label" id="districtInfoLabel" data-or="ମୋଟ ହିତାଧିକାରୀ" data-en="Total Beneficiaries">ମୋଟ ହିତାଧିକାରୀ</p>
-                        <div class="district-info-value" id="districtInfoValue">୯୩,୯୮,୩୪୨</div>
+                    <aside class="odisha-map-panel" id="odishaMapPanel" aria-live="polite" aria-atomic="true">
+                        <h3 id="districtInfoName" data-en="Odisha" data-or="ଓଡ଼ିଶା">ଓଡ଼ିଶା</h3>
+                        <div class="odisha-fpo-stats">
+                            <div class="odisha-fpo-card">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M3 9h18L16 6l-2-3h-4L8 6zM8 9v2a4 4 0 0 0 8 0V9M4 21c0-3 3-5 5-5l3 3 3-3c2 0 5 2 5 5"/>
+                                </svg>
+                                <strong data-stat="members" data-en="3,59,341" data-or="୩,୫୯,୩୪୧">୩,୫୯,୩୪୧</strong>
+                                <span data-en="Total Farmer Members" data-or="ମୋଟ ଚାଷୀ ସଦସ୍ୟ">ମୋଟ ଚାଷୀ ସଦସ୍ୟ</span>
+                            </div>
+                            <div class="odisha-fpo-card">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                                <strong data-stat="districts" data-en="30" data-or="୩୦">୩୦</strong>
+                                <span id="districtCoverageLabel" data-en="Districts Covered" data-or="ଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା">ଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା</span>
+                            </div>
+                            <div class="odisha-fpo-card">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>
+                                </svg>
+                                <strong data-stat="blocks" data-en="312" data-or="୩୧୨">୩୧୨</strong>
+                                <span data-en="Blocks Covered" data-or="ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍">ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍</span>
+                            </div>
+                        </div>
                     </aside>
                 </div>
             </div>

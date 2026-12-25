@@ -897,45 +897,77 @@ function initFeatureGallery() {
 ========================================== */
 /**
  * Powers hover/click/keyboard selection and click-outside reset on the 30-district Odisha SVG map,
- * displaying the All Odisha total (93,98,342) by default and syncing with the Odia/EN toggle.
- * Called: DOMContentLoaded | Triggers: mouseenter, mouseleave, click, document click, keydown (Enter/Space)
- * Targets: #odishaDistrictSvg, .odisha-district-path, #districtInfoName, #districtInfoValue
+ * updating the same three FPO statistics for both statewide and district views.
  */
 function initOdishaDistrictMap() {
     const svg = document.getElementById('odishaDistrictSvg');
-    const nameEl = document.getElementById('districtInfoName');
-    const valueEl = document.getElementById('districtInfoValue');
+    const panel = document.getElementById('odishaMapPanel');
     const districts = Array.isArray(window.ODISHA_DISTRICTS) ? window.ODISHA_DISTRICTS : [];
-    const ALL_ODISHA_TOTAL = 9398342;
+    if (!svg || !panel || !districts.length) return;
 
-    if (!svg || !nameEl || !valueEl || !districts.length) return;
+    const nameEl = panel.querySelector('#districtInfoName');
+    const coverageLabel = panel.querySelector('#districtCoverageLabel');
+    const values = panel.querySelectorAll('[data-stat]');
+
+    // Loaded from the shared single-source-of-truth dataset (also used by Krushi-Shati).
+    let statewide = null;
+    let districtStats = null;
 
     const districtById = new Map(districts.map(d => [d.id, d]));
     const paths = svg.querySelectorAll('.odisha-district-path[data-district-id]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let selectedId = null;
     let hoveredId = null;
 
-    function getActiveLang() {
-        return document.documentElement.lang === 'en' ? 'en' : 'or';
-    }
+    function renderCard() {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'or';
+        const district = districtById.get(selectedId || hoveredId);
+        const unavailable = lang === 'en' ? 'Data Unavailable' : 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ';
 
-    function renderCard(districtId, lang) {
-        const activeLang = lang === 'en' ? 'en' : 'or';
-        const record = districtId ? districtById.get(districtId) : null;
+        nameEl.textContent = district
+            ? (lang === 'en' ? district.nameEn : district.nameOr)
+            : nameEl.dataset[lang];
+        coverageLabel.textContent = district
+            ? (lang === 'en' ? 'District Covered' : 'ଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା')
+            : coverageLabel.dataset[lang];
 
-        if (!record) {
-            nameEl.textContent = activeLang === 'en' ? 'All Odisha' : 'ସମଗ୍ର ଓଡ଼ିଶା';
-            valueEl.textContent = formatIndianNumber(ALL_ODISHA_TOTAL, activeLang);
+        // Keep initial HTML statewide values visible until the shared JSON loads or if loading fails.
+        if (!district && !statewide) {
+            values.forEach(el => {
+                el.classList.remove('is-unavailable');
+                const fallback = el.dataset[lang];
+                if (fallback && el.textContent !== fallback) el.textContent = fallback;
+            });
             return;
         }
 
-        nameEl.textContent = activeLang === 'en' ? record.nameEn : record.nameOr;
-        if (record.beneficiaries === null || record.beneficiaries === undefined) {
-            valueEl.textContent = activeLang === 'en' ? 'Data Unavailable' : 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ';
-        } else {
-            valueEl.textContent = formatIndianNumber(record.beneficiaries, activeLang);
-        }
+        const stats = district
+            ? { ...(districtStats?.[district.id] || {}), districts: 1 }
+            : statewide;
+
+        values.forEach(el => {
+            const number = stats[el.dataset.stat];
+            const available = Number.isInteger(number) && number >= 0;
+            const text = available ? formatIndianNumber(number, lang) : unavailable;
+            el.classList.toggle('is-unavailable', !available);
+            if (el.textContent === text) return;
+            el.textContent = text;
+            if (!reducedMotion.matches && el.animate) {
+                el.getAnimations().forEach(animation => animation.cancel());
+                el.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 160 });
+            }
+        });
     }
+
+    fetch('assets/data/odisha-fpo-statistics.json')
+        .then(res => (res.ok ? res.json() : null))
+        .then(payload => {
+            if (!payload?.statewide || !payload?.districts) return;
+            statewide = payload.statewide;
+            districtStats = payload.districts;
+            renderCard();
+        })
+        .catch(() => { /* Keep rendered HTML statewide values and show unavailable for districts if needed. */ });
 
     function syncPathClasses() {
         paths.forEach(path => {
@@ -948,30 +980,31 @@ function initOdishaDistrictMap() {
         selectedId = null;
         hoveredId = null;
         syncPathClasses();
-        renderCard(null, getActiveLang());
+        renderCard();
     }
 
-    window.updateOdishaMapLang = function (lang) {
-        renderCard(hoveredId || selectedId, lang);
-    };
+    window.updateOdishaMapLang = renderCard;
 
     paths.forEach(path => {
         const id = path.getAttribute('data-district-id');
 
         path.addEventListener('mouseenter', () => {
+            if (selectedId) return;
             hoveredId = id;
-            renderCard(hoveredId, getActiveLang());
+            renderCard();
         });
 
         path.addEventListener('mouseleave', () => {
+            if (hoveredId !== id) return;
             hoveredId = null;
-            renderCard(selectedId, getActiveLang());
+            renderCard();
         });
 
         function toggleSelect() {
+            hoveredId = null;
             selectedId = selectedId === id ? null : id;
             syncPathClasses();
-            renderCard(selectedId, getActiveLang());
+            renderCard();
         }
 
         path.addEventListener('click', toggleSelect);
@@ -984,12 +1017,12 @@ function initOdishaDistrictMap() {
     });
 
     document.addEventListener('click', (e) => {
-        if (selectedId && !e.target.closest('.odisha-district-path')) {
+        if (selectedId && !e.target.closest('.odisha-district-path, .lang-btn')) {
             resetSelection();
         }
     });
 
-    renderCard(null, getActiveLang());
+    renderCard();
 }
 
 /* ==========================================

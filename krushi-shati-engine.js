@@ -8,36 +8,36 @@
     'use strict';
 
     const DISTRICT_ALIASES = {
-        angul: ['angul', 'anugul', 'ଅନୁଗୁଳ'],
-        balangir: ['balangir', 'bolangir', 'ବଲାଙ୍ଗୀର'],
-        balasore: ['balasore', 'baleswar', 'ବାଲେଶ୍ୱର'],
-        bargarh: ['bargarh', 'ବରଗଡ଼'],
+        angul: ['angul', 'anugul', 'anugola', 'ଅନୁଗୋଳ', 'ଅନୁଗୁଳ'],
+        balangir: ['balangir', 'bolangir', 'ବଲାଙ୍ଗୀର', 'ବଲାଙ୍ଗିର'],
+        balasore: ['balasore', 'baleswar', 'balesore', 'ବାଲେଶ୍ୱର', 'ବାଲେଶ୍ଵର'],
+        bargarh: ['bargarh', 'baragarh', 'ବରଗଡ଼', 'ବରଗଡ'],
         bhadrak: ['bhadrak', 'ଭଦ୍ରକ'],
-        boudh: ['boudh', 'baudh', 'ବୌଦ୍ଧ'],
-        cuttack: ['cuttack', 'କଟକ'],
-        deogarh: ['deogarh', 'debagarh', 'ଦେବଗଡ଼'],
+        boudh: ['boudh', 'baudh', 'baud', 'ବୌଦ୍ଧ'],
+        cuttack: ['cuttack', 'katak', 'kataka', 'କଟକ'],
+        deogarh: ['deogarh', 'debagarh', 'devgarh', 'ଦେବଗଡ଼', 'ଦେବଗଡ'],
         dhenkanal: ['dhenkanal', 'ଢେଙ୍କାନାଳ'],
         gajapati: ['gajapati', 'ଗଜପତି'],
         ganjam: ['ganjam', 'ଗଞ୍ଜାମ'],
-        jagatsinghpur: ['jagatsinghpur', 'ଜଗତସିଂହପୁର'],
+        jagatsinghpur: ['jagatsinghpur', 'jagatsingpur', 'ଜଗତସିଂହପୁର'],
         jajpur: ['jajpur', 'ଯାଜପୁର'],
-        jharsuguda: ['jharsuguda', 'ଝାରସୁଗୁଡ଼ା'],
+        jharsuguda: ['jharsuguda', 'ଝାରସୁଗୁଡ଼ା', 'ଝାରସୁଗୁଡା'],
         kalahandi: ['kalahandi', 'କଳାହାଣ୍ଡି'],
-        kandhamal: ['kandhamal', 'କନ୍ଧମାଳ'],
-        kendrapara: ['kendrapara', 'କେନ୍ଦ୍ରାପଡ଼ା'],
+        kandhamal: ['kandhamal', 'phulbani', 'କନ୍ଧମାଳ'],
+        kendrapara: ['kendrapara', 'kendrapada', 'କେନ୍ଦ୍ରାପଡ଼ା', 'କେନ୍ଦ୍ରାପଡା'],
         kendujhar: ['kendujhar', 'keonjhar', 'କେନ୍ଦୁଝର'],
-        khordha: ['khordha', 'khurda', 'ଖୋର୍ଦ୍ଧା'],
+        khordha: ['khordha', 'khurda', 'ଖୋର୍ଦ୍ଧା', 'ଖୋର୍ଧା'],
         koraput: ['koraput', 'jayapur', 'jeypore', 'କୋରାପୁଟ', 'ଜୟପୁର'],
         malkangiri: ['malkangiri', 'ମାଲକାନଗିରି'],
-        mayurbhanj: ['mayurbhanj', 'ମୟୂରଭଞ୍ଜ'],
-        nabarangpur: ['nabarangpur', 'nawarangpur', 'ନବରଙ୍ଗପୁର'],
-        nayagarh: ['nayagarh', 'ନୟାଗଡ଼'],
-        nuapada: ['nuapada', 'ନୂଆପଡ଼ା'],
-        puri: ['puri', 'ପୁରୀ'],
-        rayagada: ['rayagada', 'ରାୟଗଡ଼ା'],
+        mayurbhanj: ['mayurbhanj', 'mayurbhanja', 'ମୟୂରଭଞ୍ଜ'],
+        nabarangpur: ['nabarangpur', 'nawarangpur', 'nawrangpur', 'nowrangpur', 'ନବରଙ୍ଗପୁର'],
+        nayagarh: ['nayagarh', 'ନୟାଗଡ଼', 'ନୟାଗଡ'],
+        nuapada: ['nuapada', 'nuapara', 'ନୂଆପଡ଼ା', 'ନୂଆପଡା'],
+        puri: ['puri', 'ପୁରୀ', 'ପୁରି'],
+        rayagada: ['rayagada', 'rayagadha', 'ରାୟଗଡ଼ା', 'ରାୟଗଡା'],
         sambalpur: ['sambalpur', 'ସମ୍ବଲପୁର'],
-        subarnapur: ['subarnapur', 'sonepur', 'ସୁବର୍ଣ୍ଣପୁର'],
-        sundargarh: ['sundargarh', 'ସୁନ୍ଦରଗଡ଼']
+        subarnapur: ['subarnapur', 'sonepur', 'sonpur', 'ସୁବର୍ଣ୍ଣପୁର'],
+        sundargarh: ['sundargarh', 'sundergarh', 'ସୁନ୍ଦରଗଡ଼', 'ସୁନ୍ଦରଗଡ']
     };
 
     const CROP_LABELS = {
@@ -78,6 +78,13 @@
             .replace(/\b(parikhya|pariksha|parikhsha)\b/g, 'parikshya')
             .replace(/\b(kemti|kemiti)\b/g, 'kemiti')
             .replace(/\b(kouthi|kouthire|kothi)\b/g, 'kouthi')
+            .replace(/\b(statistcs|statstics|statisics|stastics)\b/g, 'statistics')
+            .replace(/\b(membrs?|mebers?|membes?)\b/g, 'members')
+            .replace(/\b(bloks?|blcks?)\b/g, 'blocks')
+            .replace(/\b(korapoot|korput)\b/g, 'koraput')
+            .replace(/\b(ganjm)\b/g, 'ganjam')
+            .replace(/\b(raygada|rayagadha)\b/g, 'rayagada')
+            .replace(/\b(mayurbhanjh)\b/g, 'mayurbhanj')
             .replace(/[^\p{L}\p{M}\p{N}\s+-]/gu, ' ')
             .replace(/\s+/g, ' ')
             .trim();
@@ -132,7 +139,7 @@
     const routes = new Set([
         'product.html','drone-product.html','soil-product.html',
         'drone-product.html#explore-title','soil-product.html#soil-explore-title',
-        'home.html','about.html','features.html','contact.html','farming-data.html','news.html',
+        'home.html','home.html#odisha-map','about.html','features.html','contact.html','farming-data.html','news.html',
         'weather-updates.html','government-schemes.html','crop-advisory.html','soil-health-tips.html',
         'equipment-rental.html','pesticide-marketplace.html','crop-advisory.html#analysis',
         'crop-advisory.html#smart-picks','soil-health-tips.html#soil-test',
@@ -167,6 +174,7 @@
             action('https://www.google.com/maps/place/Software+Technology+Park+of+India+(STPI),+Jeypore/@18.8837177,82.5626579,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3aed005235860b:0x3226c86b491de4!8m2!3d18.8837177!4d82.5626579!16s%2Fg%2F11x6fbp4sr','Get Directions','ରାସ୍ତା ଦେଖନ୍ତୁ')
         ];
         if (reply.link==='farming-data.html') return [action(reply.link,'View District Information','ଜିଲ୍ଲାର ତଥ୍ୟ ଦେଖନ୍ତୁ')];
+        if (reply.link==='home.html#odisha-map') return [action(reply.link,'View Odisha District Map','ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର ଦେଖନ୍ତୁ')];
         if (reply.link==='weather-updates.html') return [action(reply.link,'Check Weather','ପାଣିପାଗ ଦେଖନ୍ତୁ')];
         if (reply.link==='government-schemes.html') return [action(reply.link,'Explore Schemes','ଯୋଜନା ଦେଖନ୍ତୁ')];
         if (id==='ks-legal-privacy-terms') return [
@@ -231,6 +239,12 @@
             ['irrigation','Irrigation Information','ଜଳସେଚନ ତଥ୍ୟ'],
             ['calendar','Seasonal Crop Calendar','ଋତୁଭିତ୍ତିକ ଫସଲ ପଞ୍ଜିକା'],
             ['area','Agricultural Land Information','ଚାଷ ଜମି ତଥ୍ୟ']]],
+        'agri-stats':['📊 Agricultural Statistics','📊 କୃଷି ପରିସଂଖ୍ୟାନ',[
+            ['stats-overall','Odisha Overall Statistics','ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ'],
+            ['stats-district','District-Wise Statistics','ଜିଲ୍ଲାଭିତ୍ତିକ ପରିସଂଖ୍ୟାନ'],
+            ['stats-members','Farmer Membership','ଚାଷୀ ସଦସ୍ୟ ସଂଖ୍ୟା'],
+            ['stats-blocks','Block Coverage','ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ସଂଖ୍ୟା'],
+            ['stats-compare','District Comparison','ଜିଲ୍ଲା ତୁଳନା']]],
         news:['📰 AgroToday News','📰 AgroToday ସମ୍ବାଦ',[
             ['agrotoday-news','About AgroToday','AgroToday ବିଷୟରେ'],
             ['article','Agricultural News','କୃଷି ସମ୍ବାଦ'],
@@ -283,11 +297,12 @@
         const knowledge = data?.knowledge || { records: [] };
         const records = Array.isArray(knowledge.records) ? knowledge.records.filter(r => r?.id && r.answerEn && r.answerOr) : [];
         const districtStats = data?.districtStats || null;
+        const agriStats = data?.agriStats && typeof data.agriStats === 'object' ? data.agriStats : null;
         const rainfallData = data?.rainfallData || null;
         const schemesData = data?.schemesData || null;
 
         const state = {
-            crop: null, season: null, year: null, month: -1, intent: null, lastTopicId: null,
+            crop: null, season: null, year: null, month: -1, intent: null, agriMetric: null, lastTopicId: null,
             lastCategory: null,
             lastDistrict: null,
             lastPageLink: null,
@@ -298,7 +313,7 @@
         function resetContext() {
             desk = {};
             chosen = null;
-            state.crop = state.season = state.intent = state.year = null;
+            state.crop = state.season = state.intent = state.year = state.agriMetric = null;
             state.month = -1;
             state.lastTopicId = null;
             state.lastCategory = null;
@@ -331,13 +346,257 @@
                 norm.startsWith('ଏହାର ଲିଙ୍କ');
         }
 
-        function detectDistrict(norm) {
+        function detectDistricts(norm) {
+            const hits = [];
             for (const [id, aliases] of Object.entries(DISTRICT_ALIASES)) {
+                let best = -1;
                 for (const alias of aliases) {
-                    const re = new RegExp('(^|\\s)' + normalizeText(alias).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(\\s|$)', 'i');
-                    if (re.test(norm) || (hasOdiaScript(alias) && norm.includes(normalizeText(alias)))) return id;
+                    const na = normalizeText(alias);
+                    if (!na) continue;
+                    if (hasOdiaScript(alias)) {
+                        const idx = norm.indexOf(na);
+                        if (idx >= 0 && (best < 0 || idx < best)) best = idx;
+                    } else {
+                        const re = new RegExp('(?:^|\\s)(' + na.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')(?=\\s|$)', 'i');
+                        const m = re.exec(norm);
+                        if (m && (best < 0 || m.index < best)) best = m.index;
+                    }
+                }
+                if (best >= 0) hits.push({ id, index: best });
+            }
+            return hits.sort((a, b) => a.index - b.index).map(h => h.id);
+        }
+
+        function detectDistrict(norm) {
+            return detectDistricts(norm)[0] || null;
+        }
+
+        const toOdiaDigits = str => String(str).replace(/\d/g, d => String.fromCharCode(0x0B66 + Number(d)));
+        const formatStatNum = (n, lang) => {
+            const grouped = Math.round(n).toLocaleString('en-IN');
+            return lang === 'or' ? toOdiaDigits(grouped) : grouped;
+        };
+        const isValidStat = n => Number.isInteger(n) && n >= 0;
+        const statDistrictName = (id, lang) => {
+            const rec = agriStats?.districts?.[id];
+            if (lang === 'or') return rec?.nameOr || DISTRICT_ALIASES[id]?.find(hasOdiaScript) || formatTitleCaseDistrict(id);
+            return rec?.nameEn || formatTitleCaseDistrict(id);
+        };
+        const membershipNote = lang => lang === 'or'
+            ? 'ସୂଚନା: ଏହି ସଂଖ୍ୟା ଚାଷୀ ସଦସ୍ୟ ପରିସଂଖ୍ୟାନକୁ ଦର୍ଶାଏ, ଏହା ମୋଟ ଚାଷୀ ଜନସଂଖ୍ୟା କିମ୍ବା ମୋ କୃଷିର ପଞ୍ଜୀକୃତ ବ୍ୟବହାରକାରୀଙ୍କ ସଂଖ୍ୟା ନୁହେଁ।'
+            : 'Note: These figures represent farmer membership statistics, not the total farmer population or Mo Krushi registered users.';
+        const statsUnavailable = lang => lang === 'or'
+            ? 'କୃଷି ପରିସଂଖ୍ୟାନ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'
+            : 'Agricultural statistics are currently unavailable. Please try again later.';
+
+        function makeAgriReply(matchedId, text, lang, districtId = null, metric = 'overview') {
+            state.intent = 'agri-stats';
+            state.agriMetric = metric;
+            if (districtId !== undefined) state.lastDistrict = districtId;
+            state.lastTopicId = matchedId;
+            state.lastCategory = 'agri-stats';
+            state.lastPageLink = 'home.html#odisha-map';
+            state.lastPageLabelEn = 'View Odisha District Map';
+            state.lastPageLabelOr = 'ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର ଦେଖନ୍ତୁ';
+            desk.topic = 'agri-stats';
+            if (districtId) desk.district = districtId;
+            return {
+                type: 'answer',
+                matchedId,
+                confidence: 0.96,
+                text,
+                link: 'home.html#odisha-map',
+                linkLabel: lang === 'or' ? state.lastPageLabelOr : state.lastPageLabelEn
+            };
+        }
+
+        function agriStatsStatewide(lang, metric = 'overview') {
+            const sw = agriStats?.statewide;
+            if (!sw) return makeAgriReply('dataset-agri-stats-odisha', statsUnavailable(lang), lang, null, metric);
+            const or = lang === 'or';
+            const unavail = or ? 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ' : 'Data Unavailable';
+            const val = v => (isValidStat(v) ? formatStatNum(v, lang) : unavail);
+            let body;
+            if (metric === 'members') {
+                body = or
+                    ? `ଓଡ଼ିଶାରେ ମୋଟ ଚାଷୀ ସଦସ୍ୟ\n\nମୋଟ ଚାଷୀ ସଦସ୍ୟ: ${val(sw.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ${val(sw.districts)}\n\n${membershipNote(lang)}`
+                    : `Odisha Farmer Membership\n\nTotal Farmer Members: ${val(sw.members)}\nDistricts Covered: ${val(sw.districts)}\n\n${membershipNote(lang)}`;
+            } else if (metric === 'blocks') {
+                body = or
+                    ? `ଓଡ଼ିଶାରେ ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍\n\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(sw.blocks)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ${val(sw.districts)}\n\n${membershipNote(lang)}`
+                    : `Odisha Block Coverage\n\nBlocks Covered: ${val(sw.blocks)}\nDistricts Covered: ${val(sw.districts)}\n\n${membershipNote(lang)}`;
+            } else {
+                body = or
+                    ? `ଓଡ଼ିଶାର କୃଷି ପରିସଂଖ୍ୟାନ\n\nମୋଟ ଚାଷୀ ସଦସ୍ୟ: ${val(sw.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ${val(sw.districts)}\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(sw.blocks)}\n\n${membershipNote(lang)}`
+                    : `Odisha Agricultural Statistics\n\nTotal Farmer Members: ${val(sw.members)}\nDistricts Covered: ${val(sw.districts)}\nBlocks Covered: ${val(sw.blocks)}\n\n${membershipNote(lang)}`;
+            }
+            return makeAgriReply('dataset-agri-stats-odisha', body, lang, null, metric);
+        }
+
+        function agriStatsDistrict(id, lang, metric = 'overview') {
+            const rec = agriStats?.districts?.[id];
+            const name = statDistrictName(id, lang);
+            if (!rec) return makeAgriReply('dataset-agri-stats-' + id, statsUnavailable(lang), lang, id, metric);
+            const or = lang === 'or';
+            const unavail = or ? 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ' : 'Data Unavailable';
+            const val = v => (isValidStat(v) ? formatStatNum(v, lang) : unavail);
+            let body;
+            if (metric === 'members') {
+                body = or
+                    ? `${name} ଜିଲ୍ଲାର ଚାଷୀ ସଦସ୍ୟ\n\nଚାଷୀ ସଦସ୍ୟ: ${val(rec.members)}\n\n${membershipNote(lang)}`
+                    : `${name} District Farmer Membership\n\nFarmer Members: ${val(rec.members)}\n\n${membershipNote(lang)}`;
+            } else if (metric === 'blocks') {
+                body = or
+                    ? `${name} ଜିଲ୍ଲାର ବ୍ଲକ୍ କଭରେଜ୍\n\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(rec.blocks)}\n\n${membershipNote(lang)}`
+                    : `${name} District Block Coverage\n\nBlocks Covered: ${val(rec.blocks)}\n\n${membershipNote(lang)}`;
+            } else if (metric === 'coverage') {
+                body = or
+                    ? `ହଁ, ${name} ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି।\n\nଚାଷୀ ସଦସ୍ୟ: ${val(rec.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ୧\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(rec.blocks)}\n\n${membershipNote(lang)}`
+                    : `Yes, ${name} district is covered.\n\nFarmer Members: ${val(rec.members)}\nDistricts Covered: 1\nBlocks Covered: ${val(rec.blocks)}\n\n${membershipNote(lang)}`;
+            } else {
+                body = or
+                    ? `${name} ଜିଲ୍ଲାର କୃଷି ପରିସଂଖ୍ୟାନ\n\nଚାଷୀ ସଦସ୍ୟ: ${val(rec.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ୧\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(rec.blocks)}\n\n${membershipNote(lang)}`
+                    : `${name} District Agricultural Statistics\n\nFarmer Members: ${val(rec.members)}\nDistricts Covered: 1\nBlocks Covered: ${val(rec.blocks)}\n\n${membershipNote(lang)}`;
+            }
+            return makeAgriReply('dataset-agri-stats-' + id, body, lang, id, metric);
+        }
+
+        function agriStatsCompare(idA, idB, lang) {
+            const or = lang === 'or';
+            if (idA === idB) return agriStatsDistrict(idA, lang, 'overview');
+            const a = agriStats?.districts?.[idA];
+            const b = agriStats?.districts?.[idB];
+            if (!a || !b) return makeAgriReply('dataset-agri-stats-compare', statsUnavailable(lang), lang, undefined, 'compare');
+            const nameA = statDistrictName(idA, lang);
+            const nameB = statDistrictName(idB, lang);
+            const unavail = or ? 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ' : 'Data Unavailable';
+            const val = v => (isValidStat(v) ? formatStatNum(v, lang) : unavail);
+            const lines = or
+                ? [
+                    `${nameA} ଏବଂ ${nameB} ଜିଲ୍ଲା ତୁଳନା`,
+                    '',
+                    `${nameA}: ଚାଷୀ ସଦସ୍ୟ ${val(a.members)} | ବ୍ଲକ୍ ${val(a.blocks)}`,
+                    `${nameB}: ଚାଷୀ ସଦସ୍ୟ ${val(b.members)} | ବ୍ଲକ୍ ${val(b.blocks)}`
+                ]
+                : [
+                    `${nameA} vs ${nameB} Agricultural Statistics`,
+                    '',
+                    `${nameA}: Farmer Members ${val(a.members)} | Blocks Covered ${val(a.blocks)}`,
+                    `${nameB}: Farmer Members ${val(b.members)} | Blocks Covered ${val(b.blocks)}`
+                ];
+            if (isValidStat(a.members) && isValidStat(b.members)) {
+                if (a.members === b.members) {
+                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଚାଷୀ ସଦସ୍ୟ ସଂଖ୍ୟା ସମାନ ଅଛି।' : 'Both districts have the same farmer membership.');
+                } else {
+                    const higher = a.members > b.members ? nameA : nameB;
+                    const diff = formatStatNum(Math.abs(a.members - b.members), lang);
+                    lines.push(or
+                        ? `${higher} ଜିଲ୍ଲାରେ ${diff} ଜଣ ଅଧିକ ଚାଷୀ ସଦସ୍ୟ ଅଛନ୍ତି।`
+                        : `${higher} has ${diff} more farmer members.`);
                 }
             }
+            if (isValidStat(a.blocks) && isValidStat(b.blocks)) {
+                if (a.blocks === b.blocks) {
+                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ସଂଖ୍ୟା ସମାନ ଅଛି।' : 'Both districts have the same number of blocks covered.');
+                } else {
+                    const higher = a.blocks > b.blocks ? nameA : nameB;
+                    const diff = formatStatNum(Math.abs(a.blocks - b.blocks), lang);
+                    lines.push(or
+                        ? `${higher} ଜିଲ୍ଲାରେ ${diff}ଟି ଅଧିକ ବ୍ଲକ୍ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି।`
+                        : `${higher} covers ${diff} more blocks.`);
+                }
+            }
+            lines.push('', membershipNote(lang));
+            return makeAgriReply(`dataset-agri-stats-compare-${idA}-${idB}`, lines.join('\n'), lang, idA, 'compare');
+        }
+
+        function agriStatsRank(field, direction, lang) {
+            const or = lang === 'or';
+            const entries = Object.entries(agriStats?.districts || {}).filter(([, rec]) => isValidStat(rec?.[field]));
+            if (!entries.length) return makeAgriReply('dataset-agri-stats-rank', statsUnavailable(lang), lang, undefined, field);
+            const target = direction === 'max'
+                ? Math.max(...entries.map(([, rec]) => rec[field]))
+                : Math.min(...entries.map(([, rec]) => rec[field]));
+            const winners = entries.filter(([, rec]) => rec[field] === target);
+            const winnerNames = winners.map(([id]) => statDistrictName(id, lang)).join(or ? ' ଏବଂ ' : ' and ');
+            const num = formatStatNum(target, lang);
+            const text = field === 'blocks'
+                ? (or
+                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num}ଟି ବ୍ଲକ୍)।\n\n${membershipNote(lang)}`
+                    : `District${winners.length > 1 ? 's' : ''} with the ${direction === 'max' ? 'most' : 'fewest'} blocks covered: ${winnerNames} (${num} blocks).\n\n${membershipNote(lang)}`)
+                : (or
+                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଚାଷୀ ସଦସ୍ୟ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num} ଜଣ ଚାଷୀ ସଦସ୍ୟ)।\n\n${membershipNote(lang)}`
+                    : `District${winners.length > 1 ? 's' : ''} with the ${direction === 'max' ? 'highest' : 'lowest'} farmer membership: ${winnerNames} (${num} farmer members).\n\n${membershipNote(lang)}`);
+            return makeAgriReply(`dataset-agri-stats-${direction}-${field}`, text, lang, winners[0][0], field);
+        }
+
+        function lookupAgriStats(norm, lang) {
+            if (!norm) return null;
+            // Never intercept contact/office/product/crop/weather/soil/scheme/land-area queries.
+            if (/\b(office|address|contact|whatsapp|phone|email|location|stpi|swiftrise|schemes?|pm[\s-]?kisan|cm[\s-]?kisan|kalia|pmfby|mission shakti|weather|forecast|rainfall|rain|barsha|barsa|soil|mati|mrutika|ph|mandi|market prices?|pests?|disease|pesticide|equipment|rental|news|agrotoday|net sown|gross cropped|irrigated area|cropping intensity|irrigation|water requirement|varieties|variety|calendar|sow|harvest|yield|productivity|cost|expense|profit|drone|sensor|probe|device)\b|ଠିକଣା|କାର୍ଯ୍ୟାଳୟ|ଯୋଗାଯୋଗ|ଫୋନ୍|ପାଣିପାଗ|ବର୍ଷା|ମାଟି|ମୃତ୍ତିକା|ଯୋଜନା|ମଣ୍ଡି|ପୋକ|ରୋଗ|କୀଟନାଶକ|ଯନ୍ତ୍ରପାତି|ସମ୍ବାଦ|ଜଳସେଚିତ|ଜଳସେଚନ|ନିଟ ବୁଣା|ମୋଟ ଫସଲ|ଫସଲ ସଘନତା|ଅମଳ|ଖର୍ଚ୍ଚ|ଲାଭ|କିସମ|ପଞ୍ଜିକା|ଡ୍ରୋନ|ପ୍ରୋବ/.test(norm)) {
+                return null;
+            }
+            if (entity(norm, cropAliases) || entity(norm, seasonAliases)) return null;
+
+            const found = detectDistricts(norm);
+            const hasOdisha = /\b(odisha|odisa|state|statewide|overall|total)\b|ଓଡ଼ିଶା|ଓଡିଶା|ସମୁଦାୟ|ମୋଟ/.test(norm);
+            const asksMembers = /\b(farmer members?|farmers? membership|members?|membership|how many farmers?)\b|ଚାଷୀ ସଦସ୍ୟ|କୃଷକ ସଦସ୍ୟ|ସଦସ୍ୟ|chasi sadasya|sadasya|kete chasi|kete sadasya/.test(norm);
+            const asksBlocks = /\b(blocks?|block coverage|bloks?)\b|ବ୍ଲକ|ବ୍ଲକ୍|kete blok|kete block/.test(norm);
+            const asksCoverage = /\b(covered|coverage|districts? covered)\b|ଅନ୍ତର୍ଭୁକ୍ତ|antarbhukta/.test(norm);
+            const asksStats = /\b(agricultural statistics|agri stats|statistics|stats|overall|statewide|summary|parisankhyana|samudaya)\b|ପରିସଂଖ୍ୟାନ|ସମୁଦାୟ/.test(norm);
+            const asksCompare = /\b(compare|comparison|versus|vs|difference|tulana|pharaka|parthakya)\b|ତୁଳନା|ପାର୍ଥକ୍ୟ/.test(norm);
+            const asksHighest = /\b(highest|maximum|max|most|largest|biggest|top|sarbadhika)\b|ସର୍ବାଧିକ|ସବୁଠୁ ଅଧିକ|ସବୁଠାରୁ ଅଧିକ|ଅଧିକତମ|sabuthu adhika/.test(norm);
+            const asksLowest = /\b(lowest|minimum|min|fewest|smallest|least|bottom|sarbanimna)\b|ସର୍ବନିମ୍ନ|ସବୁଠୁ କମ|ସବୁଠୁ କମ୍|ସବୁଠାରୁ କମ|ସବୁଠାରୁ କମ୍|ନ୍ୟୁନତମ|sabuthu kam/.test(norm);
+            const asksAbout = /\b(tell me about|show me|about|details?|info|information|bisayare|tathya|dekha|dekhao|kuhantu)\b|ବିଷୟରେ|ତଥ୍ୟ|ଦେଖାନ୍ତୁ|କୁହନ୍ତୁ/.test(norm);
+
+            // Comparisons between two districts (e.g., "Compare Koraput and Rayagada").
+            if (found.length >= 2) {
+                return agriStatsCompare(found[0], found[1], lang);
+            }
+            if (asksCompare && found.length === 1) {
+                const other = state.lastDistrict && state.lastDistrict !== found[0] ? state.lastDistrict : null;
+                if (other) return agriStatsCompare(found[0], other, lang);
+            }
+
+            // Highest / lowest rankings (members or blocks).
+            if (asksHighest || asksLowest) {
+                if (asksBlocks || asksMembers || hasOdisha || /\bdistricts?\b|ଜିଲ୍ଲା|jilla/.test(norm) || state.intent === 'agri-stats') {
+                    const field = asksBlocks && !asksMembers ? 'blocks' : 'members';
+                    return agriStatsRank(field, asksHighest ? 'max' : 'min', lang);
+                }
+            }
+
+            const explicitMetric = asksBlocks && !asksMembers ? 'blocks'
+                : asksMembers && !asksBlocks ? 'members'
+                : asksCoverage && !asksMembers && !asksBlocks && !asksStats ? 'coverage'
+                : (asksStats || (asksMembers && asksBlocks) || asksAbout) ? 'overview'
+                : null;
+
+            // Specific district query (never hijack bare crop-calendar queries like "Which crops in Koraput?").
+            if (found.length === 1 && !/\b(crops?|fasala?)\b|ଫସଲ/.test(norm)) {
+                if (explicitMetric) {
+                    return agriStatsDistrict(found[0], lang, explicitMetric);
+                }
+                if (state.intent === 'agri-stats' && norm.split(' ').length <= 4) {
+                    return agriStatsDistrict(found[0], lang, state.agriMetric || 'overview');
+                }
+            }
+
+            // Follow-up in retained district context (e.g., "Tell me about Koraput." -> "How many blocks?").
+            if (!found.length && state.intent === 'agri-stats' && state.lastDistrict && !hasOdisha) {
+                if (asksBlocks || asksMembers || asksCoverage || asksStats) {
+                    return agriStatsDistrict(state.lastDistrict, lang, explicitMetric || 'overview');
+                }
+            }
+
+            // Statewide queries (e.g., "How many farmer members are there in Odisha?", "How many blocks are covered?").
+            if (!found.length && (asksMembers || asksBlocks || (hasOdisha && (asksStats || asksCoverage)))) {
+                if (asksMembers && asksBlocks) return agriStatsStatewide(lang, 'overview');
+                if (asksMembers && !asksStats) return agriStatsStatewide(lang, 'members');
+                if (asksBlocks && !asksStats) return agriStatsStatewide(lang, 'blocks');
+                return agriStatsStatewide(lang, 'overview');
+            }
+
             return null;
         }
 
@@ -675,6 +934,7 @@
         function productIntent(norm) {
             const exact = questions.get(norm);
             if (exact) return exact.category==='products' ? exact.intent : null;
+            if (!droneName.test(norm) && !deviceName.test(norm) && !/\b(products?|produts?|prodcts?)\b|ଉତ୍ପାଦ(?!ନ)/.test(norm) && detectDistricts(norm).length >= 2) return null;
             if (/dosage|pesticide dose|how much (pesticide|fertili[sz]er)|କୀଟନାଶକ ମାତ୍ରା/.test(norm)) return null;
             if (/home ?page.*(slide|hero|button|banner|drone|product)|hero slide|first (hero )?slide|ପ୍ରଥମ ସ୍ଲାଇଡ|ମୁଖ୍ୟ ପୃଷ୍ଠା.*(ସ୍ଲାଇଡ|ବଟନ)/.test(norm)) return 'slides';
             if (/product.*(video|showcase|carousel)|ଉତ୍ପାଦ.*ଭିଡିଓ/.test(norm)) return 'showcase';
@@ -815,6 +1075,8 @@
             }
             const exact = questions.get(norm);
             if (exact) return formatRecordResponse(exact,lang,1);
+            const agriFact = lookupAgriStats(norm, lang);
+            if (agriFact) return agriFact;
             const schemeId = detectScheme(norm) || (state.lastTopicId?.startsWith('dataset-scheme-') &&
                 /eligib|documents|apply|ଯୋଗ୍ୟତା|ଦସ୍ତାବିଜ|ଆବେଦନ/.test(norm) ? state.lastTopicId.slice(15) : null);
             if (schemeId) {
@@ -926,7 +1188,8 @@
             }
             const crop = entity(norm,cropAliases);
             const season = entity(norm,seasonAliases);
-            const district = detectDistrict(norm);
+            const foundDistricts = detectDistricts(norm);
+            const district = foundDistricts[0] || null;
             const area = query.replace(/[୦-୯]/g,c=>String(c.charCodeAt(0)-0xB66))
                 .match(/^(?:\s*)(\d+(?:\.\d+)?)(?:\s*(?:acres?|ଏକର))?\s*$/i) ||
                 query.match(/(?:^|\s)(\d+(?:\.\d+)?)\s*acres?\b/i);
@@ -1004,6 +1267,35 @@
                 if (!current) return askFor(t('Which Soil Type Do You Have?','ଆପଣଙ୍କ ମାଟିର ପ୍ରକାର କଣ?'),
                     soilTypes.map(([id,v])=>['soil:'+id,t(v.nameEn,v.nameOr)]));
                 res=lookup(normalizeText(current[1].nameEn),lang,query);
+            } else if (choice==='stats-overall') {
+                desk.topic='agri-stats';
+                res=agriStatsStatewide(lang,'overview');
+            } else if (choice==='stats-members') {
+                desk.topic='agri-stats';
+                res=agriStatsStatewide(lang,'members');
+            } else if (choice==='stats-blocks') {
+                desk.topic='agri-stats';
+                res=agriStatsStatewide(lang,'blocks');
+            } else if (choice==='stats-district') {
+                desk.topic='agri-stats';
+                if (!district) return askFor(t('Which Odisha District?','ଓଡ଼ିଶାର କେଉଁ ଜିଲ୍ଲା?'));
+                res=agriStatsDistrict(district,lang,'overview');
+            } else if (choice==='stats-compare') {
+                desk.topic='agri-stats';
+                if (foundDistricts.length>=2) {
+                    desk.compareFirst=null;
+                    res=agriStatsCompare(foundDistricts[0],foundDistricts[1],lang);
+                } else if (foundDistricts.length===1 && desk.compareFirst && desk.compareFirst!==foundDistricts[0]) {
+                    const first=desk.compareFirst;
+                    desk.compareFirst=null;
+                    res=agriStatsCompare(first,foundDistricts[0],lang);
+                } else if (foundDistricts.length===1) {
+                    desk.compareFirst=foundDistricts[0];
+                    return askFor(t(`Which second Odisha district would you like to compare with ${statDistrictName(foundDistricts[0],lang)}?`,`${statDistrictName(foundDistricts[0],lang)} ସହିତ କେଉଁ ଦ୍ୱିତୀୟ ଓଡ଼ିଶା ଜିଲ୍ଲା ତୁଳନା କରିବେ?`));
+                } else {
+                    desk.compareFirst=null;
+                    return askFor(t('Which two Odisha districts would you like to compare? (e.g. Koraput and Rayagada)','କେଉଁ ଦୁଇଟି ଓଡ଼ିଶା ଜିଲ୍ଲା ତୁଳନା କରିବେ? (ଉଦାହରଣ: କୋରାପୁଟ ଏବଂ ରାୟଗଡ଼ା)'));
+                }
             } else if (['rain','history','area','district','irrigation'].includes(choice)) {
                 if (!desk.district) return askFor(t('Which Odisha District?','ଓଡ଼ିଶାର କେଉଁ ଜିଲ୍ଲା?'));
                 state.lastDistrict=desk.district;
@@ -1035,6 +1327,7 @@
                 desk.topic=({'crop-advisory':'crop','soil-health-tips':'soil','weather-updates':'weather',
                     'government-schemes':'schemes','farming-data':'data',news:'news',contact:'contact',
                     'pesticide-marketplace':'upcoming','equipment-rental':'upcoming',about:'contact'})[page] || null;
+                if (answer.link==='home.html#odisha-map') desk.topic='agri-stats';
                 if (category==='upcoming-services') desk.topic='upcoming';
                 if (answer.type==='clarify' && state.intent==='yield') {
                     desk.waiting='estimate';
@@ -1082,7 +1375,12 @@
                     tools:['Which Services Are Available?','କେଉଁ ସେବା ଉପଲବ୍ଧ?'],
                     'contact-team':['How Do I Contact Your Team?','କିପରି ଯୋଗାଯୋଗ କରିବି?'],
                     'office-address':['Where Is Your Office?','କାର୍ଯ୍ୟାଳୟ କେଉଁଠି?'],
-                    'whatsapp-support':['Can I Use WhatsApp?','ହ୍ୱାଟ୍ସଆପ୍ ବ୍ୟବହାର କରିପାରିବି କି?']
+                    'whatsapp-support':['Can I Use WhatsApp?','ହ୍ୱାଟ୍ସଆପ୍ ବ୍ୟବହାର କରିପାରିବି କି?'],
+                    'stats-overall':['Show Overall Odisha Statistics','ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ'],
+                    'stats-district':['Check District Statistics','ଜିଲ୍ଲାଭିତ୍ତିକ ପରିସଂଖ୍ୟାନ ଦେଖନ୍ତୁ'],
+                    'stats-members':['Total Farmer Members In Odisha','ଓଡ଼ିଶାରେ ମୋଟ ଚାଷୀ ସଦସ୍ୟ କେତେ?'],
+                    'stats-blocks':['How Many Blocks Are Covered?','କେତେ ବ୍ଲକ୍ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି?'],
+                    'stats-compare':['Compare Two Districts','ଦୁଇଟି ଜିଲ୍ଲା ତୁଳନା କରନ୍ତୁ']
                 };
                 res.choices=options.filter(([id])=>id!==choice && (choice || 'ks-'+id!==last.matchedId) &&
                     'dataset-scheme-'+id!==last.matchedId).slice(0,3)
@@ -1113,7 +1411,7 @@
             },
             resetContext,
             getContext: () => ({ ...state }),
-            _internals: { normalizeText, tokenize, levenshtein, detectDistrict }
+            _internals: { normalizeText, tokenize, levenshtein, detectDistrict, detectDistricts }
         };
     }
 
