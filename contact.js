@@ -43,7 +43,7 @@
             var lang = getActiveLang();
             statusEl.textContent = lang === 'en'
                 ? 'Thank You! Our Mo Krushi Team In Jayapur Will Get Back To You Shortly.'
-                : 'ଧନ୍ୟବାଦ! ଜୟପୁରରେ ଥିବା ମୋ କୃଷି ଦଳ ଶୀଘ୍ର ଆପଣଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରିବେ।';
+                : 'ଧନ୍ୟବାଦ! ଜୟପୁରରେ ଥିବା ମୋ କୃଷି ଦଳ ଶୀଘ୍ର ଆପଣଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରିବେ ।';
             statusEl.hidden = false;
             form.reset();
             syncPlaceholders(lang);

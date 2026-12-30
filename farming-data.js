@@ -67,7 +67,7 @@
         const names = tr(['Sowing','Germination','Growth','Maturity','Harvest'],['ବୁଣା','ଅଙ୍କୁରୋଦ୍ଗମ','ବୃଦ୍ଧି','ପରିପକ୍ୱତା','ଅମଳ']);
         return '<div class="fd-life">' + drawings.map((drawing,i) =>
             `<div><svg viewBox="0 0 96 76" aria-hidden="true"><circle cx="48" cy="38" r="34" fill="#edf2df"/>${i<4 ? soil : ''}${drawing}</svg>${names[i]}</div>`
-        ).join('') + '</div><small class="fd-center">' + tr('Illustrative Crop Stages • See Verified Windows Below','ଫସଲର ସାଧାରଣ ଅବସ୍ଥା • ଯାଞ୍ଚ ହୋଇଥିବା ସମୟ ତଳେ ଦେଖନ୍ତୁ') + '</small>';
+        ).join('') + '</div><small class="fd-center">' + tr('Illustrative Crop Stages • See Verified Windows Below','ଫସଲର ସାଧାରଣ ଅବସ୍ଥା • ଯାଞ୍ଚ ହୋଇଥିବା ସମୟ ତଳେ ଦେଖନ୍ତୁ ।') + '</small>';
     }
 
     function options(key, values, selected, label) {
@@ -126,7 +126,7 @@
         const conflict = selected.length > 1 && selected.every(r => !r[5]);
         el('life').innerHTML = lifecycle(plan.plant);
         el('windows').innerHTML = conflict ? note(tr('Different Windows Listed Under Til And Sesamum. Confirm Locally Before Sowing.',
-            'ରାଶି ପାଇଁ ଦୁଇଟି ଭିନ୍ନ ସମୟ ଦିଆଯାଇଛି। ବୁଣିବା ପୂର୍ବରୁ ସ୍ଥାନୀୟ ଭାବେ ଯାଞ୍ଚ କରନ୍ତୁ।')) : selected.map(cropWindows).join('') || note(district(plan.place) + ' · ' + crop(plan.plant) + ' — ' + calendarNA());
+            'ରାଶି ପାଇଁ ଦୁଇଟି ଭିନ୍ନ ସମୟ ଦିଆଯାଇଛି । ବୁଣିବା ପୂର୍ବରୁ ସ୍ଥାନୀୟ ଭାବେ ଯାଞ୍ଚ କରନ୍ତୁ ।')) : selected.map(cropWindows).join('') || note(district(plan.place) + ' · ' + crop(plan.plant) + ' — ' + calendarNA());
     }
 
     function renderState() {
@@ -297,7 +297,7 @@
             </div>
             <b>${value(irrigated,'ha')}</b><small>${acres(irrigated)}</small>
             <p>${tr('About '+rounded+' Out Of Every 100 Hectares Of Net Sown Land Are Irrigated.',
-                'ପ୍ରତି ୧୦୦ ହେକ୍ଟର ନିଟ୍ ବୁଣା ଜମିରୁ ପ୍ରାୟ '+rounded+' ହେକ୍ଟର ଜଳସେଚିତ।')}</p>
+                'ପ୍ରତି ୧୦୦ ହେକ୍ଟର ନିଟ୍ ବୁଣା ଜମିରୁ ପ୍ରାୟ '+rounded+' ହେକ୍ଟର ଜଳସେଚିତ ।')}</p>
         </article>`;
     }
 
@@ -317,7 +317,7 @@
             <div class="fd-area-labels">${[net,gross].map((n,i) => `<div><small>${names[i]}</small><b>${value(n,'ha')}</b><small>${acres(n)}</small></div>`).join('')}</div>
             <div class="fd-intensity">${label('intensity')} · ${num(intensity)}%</div>
             <p>${tr('Across Seasons, Total Cropped Area Is About '+ratio+' Times The Net Sown Area.',
-                'ସବୁ ଋତୁର ମୋଟ ଚାଷ କ୍ଷେତ୍ରଫଳ ନିଟ୍ ବୁଣା ଜମିର ପ୍ରାୟ '+ratio+' ଗୁଣ।')}</p>
+                'ସବୁ ଋତୁର ମୋଟ ଚାଷ କ୍ଷେତ୍ରଫଳ ନିଟ୍ ବୁଣା ଜମିର ପ୍ରାୟ '+ratio+' ଗୁଣ ।')}</p>
         </article>`;
     }
 
@@ -517,7 +517,7 @@
             console.error('Farming Data',error);
             const status = el('status');
             status.dataset.en = 'Agricultural Records Could Not Be Loaded. Please Reload The Page.';
-            status.dataset.or = 'କୃଷି ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ପୃଷ୍ଠା ପୁନଃ ଲୋଡ୍ କରନ୍ତୁ।';
+            status.dataset.or = 'କୃଷି ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ । ପୃଷ୍ଠା ପୁନଃ ଲୋଡ୍ କରନ୍ତୁ ।';
             status.textContent = status.dataset[document.documentElement.lang];
             el('plan').hidden = true;
             root.querySelector('.fd-statistics').hidden = true;

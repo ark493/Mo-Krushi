@@ -5021,3 +5021,15 @@ body strong.mk-brand {
 @keyframes release-buffer {
     to { visibility: hidden; pointer-events: none; }
 }
+
+/* Odia text layout, all pages */
+html[lang="or"] { text-wrap: pretty; }
+
+html[lang="or"] :is(h1, h2, h3, h4, li, .footer-addr-line) { text-wrap: balance; }
+
+/* Latin tracking and tight leading crowd Odia matras, conjuncts and the danda;
+   !important so one rule wins over every page stylesheet. */
+html[lang="or"] :is(h1, h2, h3) {
+    letter-spacing: 0 !important;
+    line-height: 1.4 !important;
+}

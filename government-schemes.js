@@ -76,7 +76,7 @@
             grid.hidden = true;
             grid.replaceChildren();
             emptyState.hidden = false;
-            statusEl.textContent = tr('0 Schemes Matched', '୦ଟି ଯୋଜନା ମିଳିଲା');
+            statusEl.textContent = tr('0 Schemes Matched', '୦ଟି ଯୋଜନା ମିଳିଲା ।');
             return;
         }
 
@@ -86,8 +86,8 @@
         grid.classList.toggle('gs-animate', animate);
 
         const countText = matched.length === schemes.length
-            ? tr(`Showing All ${matched.length} Verified Schemes`, `ସମସ୍ତ ${matched.length}ଟି ଯାଞ୍ଚକୃତ ଯୋଜନା ଦେଖାଯାଉଛି`)
-            : tr(`Showing ${matched.length} Of ${schemes.length} Schemes`, `${schemes.length}ଟି ମଧ୍ୟରୁ ${matched.length}ଟି ଯୋଜନା ଦେଖାଯାଉଛି`);
+            ? tr(`Showing All ${matched.length} Verified Schemes`, `ସମସ୍ତ ${matched.length}ଟି ଯାଞ୍ଚକୃତ ଯୋଜନା ଦେଖାଯାଉଛି ।`)
+            : tr(`Showing ${matched.length} Of ${schemes.length} Schemes`, `${schemes.length}ଟି ମଧ୍ୟରୁ ${matched.length}ଟି ଯୋଜନା ଦେଖାଯାଉଛି ।`);
         statusEl.textContent = countText;
 
         grid.innerHTML = matched.map(s => `
@@ -254,7 +254,7 @@
         .catch(() => {
             statusEl.textContent = tr(
                 'Could Not Load Government Schemes Data. Please Refresh And Try Again.',
-                'ସରକାରୀ ଯୋଜନା ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'
+                'ସରକାରୀ ଯୋଜନା ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ । ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ।'
             );
         });
 })();

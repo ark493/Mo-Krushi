@@ -863,8 +863,9 @@ html.hero-image-missing .about-page .about-hero-bg { background-image: url("asse
 }
 
 .about-page .about-cta .about-cta-text {
-    color: #000000;
-    text-shadow: none;
+    /* light green: dark greens vanish into the photo; keeps the title's shadow */
+    color: #c6f59b;
+    font-weight: 700;
     font-size: 1.04rem;
     line-height: 1.85;
     margin: 0 auto 30px;

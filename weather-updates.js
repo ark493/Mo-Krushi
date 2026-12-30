@@ -185,19 +185,19 @@
         const tips = [];
         const kind = condition(c.weather_code,c.is_day).kind;
         if (kind==='storm') tips.push(['storm','danger',tr('Thunderstorm','ବଜ୍ରପାତ'),
-            tr('Leave Open Fields. Shelter Inside A Solid Building.','ଖୋଲା ବିଲରୁ ବାହାରି ପକ୍କା ଘରେ ଆଶ୍ରୟ ନିଅନ୍ତୁ।')]);
+            tr('Leave Open Fields. Shelter Inside A Solid Building.','ଖୋଲା ବିଲରୁ ବାହାରି ପକ୍କା ଘରେ ଆଶ୍ରୟ ନିଅନ୍ତୁ ।')]);
         if (c.wind_speed_10m>16.09344) tips.push(['wind','caution',tr('Wind Caution','ପବନ ପାଇଁ ସତର୍କତା'),
-            tr('Avoid Spraying In Strong Winds. Check Wind At Field Level.','ଜୋର ପବନରେ ସିଞ୍ଚନ କରନ୍ତୁ ନାହିଁ। ବିଲରେ ପବନ ଯାଞ୍ଚ କରନ୍ତୁ।')]);
+            tr('Avoid Spraying In Strong Winds. Check Wind At Field Level.','ଜୋର ପବନରେ ସିଞ୍ଚନ କରନ୍ତୁ ନାହିଁ । ବିଲରେ ପବନ ଯାଞ୍ଚ କରନ୍ତୁ ।')]);
         if (c.temperature_2m>=40) tips.push(['thermometer','caution',tr('High Heat','ଅଧିକ ଗରମ'),
-            tr('Delay Heavy Work. Rest In Shade And Drink Water.','କଠିନ କାମ ପରେ କରନ୍ତୁ। ଛାଇରେ ବିଶ୍ରାମ ନିଅନ୍ତୁ ଓ ପାଣି ପିଅନ୍ତୁ।')]);
+            tr('Delay Heavy Work. Rest In Shade And Drink Water.','କଠିନ କାମ ପରେ କରନ୍ତୁ । ଛାଇରେ ବିଶ୍ରାମ ନିଅନ୍ତୁ ଓ ପାଣି ପିଅନ୍ତୁ ।')]);
         const raining = ['light','rain','heavy'].includes(kind);
         if (kind!=='storm' && (raining || hour?.chance>=60)) {
             tips.push(['rain','wet',raining?tr('Rain','ବର୍ଷା'):tr('Rain Likely','ବର୍ଷା ସମ୍ଭାବନା'),
-                kind==='heavy' ? tr('Check Drainage When Safe.','ନିରାପଦ ସମୟରେ ଜଳ ନିଷ୍କାସନ ଯାଞ୍ଚ କରନ୍ତୁ।') :
-                tr('Check Soil Moisture Before Irrigating.','ଜଳସେଚନ ପୂର୍ବରୁ ମାଟିର ଆର୍ଦ୍ରତା ଯାଞ୍ଚ କରନ୍ତୁ।')]);
+                kind==='heavy' ? tr('Check Drainage When Safe.','ନିରାପଦ ସମୟରେ ଜଳ ନିଷ୍କାସନ ଯାଞ୍ଚ କରନ୍ତୁ ।') :
+                tr('Check Soil Moisture Before Irrigating.','ଜଳସେଚନ ପୂର୍ବରୁ ମାଟିର ଆର୍ଦ୍ରତା ଯାଞ୍ଚ କରନ୍ତୁ ।')]);
         }
         if (!tips.length) tips.push(['plant','general',tr('Field Check','କ୍ଷେତ ଯାଞ୍ଚ'),
-            tr('Check Local Conditions Before Starting Fieldwork.','ଚାଷ କାମ ଆଗରୁ ସ୍ଥାନୀୟ ପାଣିପାଗ ଯାଞ୍ଚ କରନ୍ତୁ।')]);
+            tr('Check Local Conditions Before Starting Fieldwork.','ଚାଷ କାମ ଆଗରୁ ସ୍ଥାନୀୟ ପାଣିପାଗ ଯାଞ୍ଚ କରନ୍ତୁ ।')]);
         return tips;
     }
 
@@ -226,7 +226,7 @@
 
     function alerts(report,stale) {
         const list = stale ? [['plant','caution',tr('Outdated Data','ପୁରୁଣା ତଥ୍ୟ'),
-            tr('Refresh To Check Current Conditions.','ବର୍ତ୍ତମାନର ପାଣିପାଗ ପାଇଁ ତଥ୍ୟ ତାଜା କରନ୍ତୁ।')]] : suggestions(report);
+            tr('Refresh To Check Current Conditions.','ବର୍ତ୍ତମାନର ପାଣିପାଗ ପାଇଁ ତଥ୍ୟ ତାଜା କରନ୍ତୁ ।')]] : suggestions(report);
         return `<aside class="wx-alerts"><h3>${tr('Farming Alerts','ଚାଷ ପାଇଁ ସତର୍କତା')}</h3>
             <p>${tr('Automated Suggestions Only','କେବଳ ସ୍ୱୟଂଚାଳିତ ପରାମର୍ଶ')}</p>
             <ul>${list.map(([name,type,title,text])=>`<li class="wx-${type}">${icon(name)}<div><b>${title}</b><p>${text}</p></div></li>`).join('')}</ul>
@@ -274,13 +274,13 @@
         if (!active) {
             results.replaceChildren();
         } else if (!endpoint) {
-            status.innerHTML = illustration('cloud')+tr('Weather Service Requires Activation.','ପାଣିପାଗ ସେବା ସକ୍ରିୟ କରିବା ଆବଶ୍ୟକ।');
+            status.innerHTML = illustration('cloud')+tr('Weather Service Requires Activation.','ପାଣିପାଗ ସେବା ସକ୍ରିୟ କରିବା ଆବଶ୍ୟକ ।');
         } else if (request) {
             status.innerHTML = illustration('cloud')+(outdated ? tr('Outdated · Updating…','ପୁରୁଣା ତଥ୍ୟ · ତାଜା ହେଉଛି…') : tr('Updating Weather…','ପାଣିପାଗ ତଥ୍ୟ ଆସୁଛି…'));
         } else if (failed || outdated) {
             status.innerHTML = (report?'':illustration('cloud'))+
-                (report?tr('Outdated Forecast · Check Before Use','ପୁରୁଣା ପୂର୍ବାନୁମାନ · ବ୍ୟବହାର ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ'):
-                    tr('Weather Unavailable','ପାଣିପାଗ ତଥ୍ୟ ମିଳିଲା ନାହିଁ'))+
+                (report?tr('Outdated Forecast · Check Before Use','ପୁରୁଣା ପୂର୍ବାନୁମାନ · ବ୍ୟବହାର ପୂର୍ବରୁ ଯାଞ୍ଚ କରନ୍ତୁ ।'):
+                    tr('Weather Unavailable','ପାଣିପାଗ ତଥ୍ୟ ମିଳିଲା ନାହିଁ ।'))+
                 '<button type="button" data-retry>'+tr('Retry','ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ')+'</button>';
         }
         if (report) {

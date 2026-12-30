@@ -137,7 +137,7 @@
                         aria-describedby="ca-note-${key}" value="${r.rate??''}">
                 </label>
                 <small id="ca-note-${key}">${tr('Optional · Enter your actual per-acre cost to override the Scale of Finance reference estimate.',
-                    'ଇଚ୍ଛାଧୀନ · ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ ସନ୍ଦର୍ଭ ବଦଳରେ ନିଜର ଏକର ପିଛା ଖର୍ଚ୍ଚ ଲେଖିପାରିବେ।')}</small>
+                    'ଇଚ୍ଛାଧୀନ · ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ ସନ୍ଦର୍ଭ ବଦଳରେ ନିଜର ଏକର ପିଛା ଖର୍ଚ୍ଚ ଲେଖିପାରିବେ ।')}</small>
                 <small class="ca-invalid" role="alert"></small>
                 <p>${tr('Yield','ଅମଳ')} · ${valid(r.kgHa) ? format(r.kgHa,3)+' kg/ha × '+area+' ha' : missing}
                 · ${tr('Odisha Agriculture Statistics','ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ')} ${period}${valid(r.kgHa)?tr(' · Page ',' · ପୃଷ୍ଠା ')+format(r.page):''}</p>
@@ -147,13 +147,13 @@
                 ${r.priceType==='msp'?'<br>'+tr('Published GoI MSP / FRP (Statewide Reference, Not Live Price)',
                     'ଭାରତ ସରକାରଙ୍କ ପ୍ରକାଶିତ ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ (ରାଜ୍ୟସ୍ତରୀୟ ସନ୍ଦର୍ଭ, ସିଧାସଳଖ ବଜାର ଦର ନୁହେଁ)')+' · '+period:''}</p>
                 <p>${r.costType==='sof' ? tr('Reference Cost Estimate: OAS '+period+' Scale of Finance (₹/acre) — agricultural financing norm, not actual farm expenses.',
-                    'ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ ଆକଳନ: ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ '+period+' ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ (₹/ଏକର) — କୃଷି ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ।') : ''}</p>
+                    'ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ ଆକଳନ: ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ '+period+' ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ (₹/ଏକର) — କୃଷି ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ ।') : ''}</p>
                 <p>${tr('Profit = Expected Yield × Historical Reference Price − Cultivation Cost. Estimates are not guaranteed.',
-                    'ଲାଭ = ସମ୍ଭାବ୍ୟ ଅମଳ × ପୂର୍ବ ସନ୍ଦର୍ଭ ଦର − ଚାଷ ଖର୍ଚ୍ଚ। ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ।')}</p>
+                    'ଲାଭ = ସମ୍ଭାବ୍ୟ ଅମଳ × ପୂର୍ବ ସନ୍ଦର୍ଭ ଦର − ଚାଷ ଖର୍ଚ୍ଚ । ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ ।')}</p>
                 <p>${tr('Season Calendar · Odisha Crop Contingency Plan','ଋତୁ ପଞ୍ଜିକା · ଓଡ଼ିଶା ଫସଲ ଆପଦକାଳୀନ ଯୋଜନା')} ${calendar.edition}
                 · ${tr('Water Source','ଜଳ ଉତ୍ସ')}: ${tr(...sources[farm.source])}
                 · ${tr('Water source alone does not establish irrigation availability or crop risk.',
-                    'କେବଳ ଜଳ ଉତ୍ସରୁ ଜଳସେଚନ ଉପଲବ୍ଧତା କିମ୍ବା ଫସଲ ଝୁଙ୍କି ନିଶ୍ଚିତ ହୁଏ ନାହିଁ।')}</p>
+                    'କେବଳ ଜଳ ଉତ୍ସରୁ ଜଳସେଚନ ଉପଲବ୍ଧତା କିମ୍ବା ଫସଲ ଝୁଙ୍କି ନିଶ୍ଚିତ ହୁଏ ନାହିଁ ।')}</p>
             </div>
         </details>`;
     }
@@ -179,9 +179,9 @@
         const title = districtName(districts.find(d=>d.id===farm.district))+' · '+tr(...seasons[farm.season]);
         return `<h3>${title}</h3>` + (cards ?
             `<p class="ca-caption">${tr('Historical 2023–24 Data, Not Live Prices · Scale Of Finance Cost Reference','୨୦୨୩–୨୪ ପୂର୍ବ ତଥ୍ୟ, ସିଧାସଳଖ ବଜାର ଦର ନୁହେଁ · ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ')}<br>
-            ${tr('1 q = 100 kg · Estimates Are Not Guaranteed','୧ କ୍ୱିଣ୍ଟାଲ = ୧୦୦ କିଗ୍ରା · ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ')}</p>
+            ${tr('1 q = 100 kg · Estimates Are Not Guaranteed','୧ କ୍ୱିଣ୍ଟାଲ = ୧୦୦ କିଗ୍ରା · ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ ।')}</p>
             <div class="ca-cards">${cards}</div>` :
-            '<p>'+tr('No Local Calendar Match Among These Seven Crops.','ଏହି ସାତଟି ଫସଲ ମଧ୍ୟରୁ କୌଣସିଟି ସ୍ଥାନୀୟ ପଞ୍ଜିକାରେ ମେଳ ଖାଉନାହିଁ।')+'</p>');
+            '<p>'+tr('No Local Calendar Match Among These Seven Crops.','ଏହି ସାତଟି ଫସଲ ମଧ୍ୟରୁ କୌଣସିଟି ସ୍ଥାନୀୟ ପଞ୍ଜିକାରେ ମେଳ ଖାଉନାହିଁ ।')+'</p>');
     }
     function countUp() {
         const nodes = [...output.querySelectorAll('[data-number]')];
@@ -221,7 +221,7 @@
         const input = fields.sizeAcres;
         const badSize = input.validity.badInput || (input.value!=='' && !valid(farm.acres));
         input.setAttribute('aria-invalid',String(badSize));
-        byId('error').textContent = badSize ? tr('Enter An Acreage Greater Than Zero.','ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ।') : '';
+        byId('error').textContent = badSize ? tr('Enter An Acreage Greater Than Zero.','ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ ।') : '';
         byId('weather').innerHTML = svg((seasonsArt[farm.season]||'')+field);
         fields.otherSource.disabled = byId('other').hidden = farm.source!=='other';
         if (!farm.district || !farm.season || !farm.source || badSize || !valid(farm.acres) ||
@@ -271,7 +271,7 @@
         else expenses.delete(id);
         const bad = input.validity.badInput || (input.value!=='' && !valid(rate));
         input.setAttribute('aria-invalid',String(bad));
-        article.querySelector('.ca-invalid').textContent = bad ? tr('Enter A Positive Cost.','ଶୂନରୁ ଅଧିକ ଖର୍ଚ୍ଚ ଲେଖନ୍ତୁ।') : '';
+        article.querySelector('.ca-invalid').textContent = bad ? tr('Enter A Positive Cost.','ଶୂନରୁ ଅଧିକ ଖର୍ଚ୍ଚ ଲେଖନ୍ତୁ ।') : '';
         article.querySelector('dl').innerHTML = metrics(record(farm,key));
     });
     function mode(active) {
@@ -283,7 +283,7 @@
         byId('panel').setAttribute('aria-labelledby',tabs[Number(active)].id);
         byId('choice').hidden = fields.crop.disabled = !active;
         const intro = byId('intro').querySelector('h3');
-        intro.textContent = active ? tr('Choose A Crop And Enter Your Farm Details.','ଫସଲ ବାଛନ୍ତୁ ଓ ଜମିର ବିବରଣୀ ଦିଅନ୍ତୁ।') :
+        intro.textContent = active ? tr('Choose A Crop And Enter Your Farm Details.','ଫସଲ ବାଛନ୍ତୁ ଓ ଜମିର ବିବରଣୀ ଦିଅନ୍ତୁ ।') :
             intro.dataset[local() ? 'or' : 'en'];
     }
     const steppers = form.querySelectorAll('[data-step]');

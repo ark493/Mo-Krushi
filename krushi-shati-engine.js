@@ -149,7 +149,7 @@
     const safeRoute = url => routes.has(url);
     function languagePrompt(site) {
         return site === 'or' ? {
-            text:'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ। ଦୟାକରି ଆପଣଙ୍କ ପସନ୍ଦର ଭାଷା ବାଛନ୍ତୁ।',
+            text:'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ । ଦୟାକରି ଆପଣଙ୍କ ପସନ୍ଦର ଭାଷା ବାଛନ୍ତୁ ।',
             options:['or','en']
         } : {
             text:'Namaskar! I Am Krushi-Shati. Please Select Your Preferred Language.',
@@ -270,20 +270,20 @@
     function menu(id,lang) {
         const or = lang==='or';
         if (id==='main') return {
-            text:or?'ନିଶ୍ଚୟ! ତଳୁ ଏକ ବିଷୟ ବାଛନ୍ତୁ କିମ୍ବା ନିଜ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ। ମୁଁ ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ଏଠାରେ ଅଛି।':
+            text:or?'ନିଶ୍ଚୟ! ତଳୁ ଏକ ବିଷୟ ବାଛନ୍ତୁ କିମ୍ବା ନିଜ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ । ମୁଁ ଆପଣଙ୍କୁ ସାହାଯ୍ୟ କରିବାକୁ ଏଠାରେ ଅଛି ।':
                 'Of Course! Please Select A Topic Below Or Type Your Own Question. I Am Here To Help You.',
             choices:Object.entries(topics).map(([key,v])=>[key,v[or?1:0]])
         };
         if (!Object.hasOwn(topics,id)) return null;
         const result={text:topics[id][or?1:0],choices:topics[id][2].map(([key,en,od])=>[key,or?od:en])};
         if (id==='products') {
-            result.text=or?'ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ। କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?':
+            result.text=or?'ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ । କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?':
                 "Explore Mo Krushi's Agricultural Technology. Which Product Would You Like To Know About?";
             result.actions=[{link:'product.html',linkLabel:or?'ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ':'Explore All Products'},
                 {link:'contact.html',linkLabel:or?'ଆମ ଦଳ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ':'Contact Our Team'}];
         }
         if (id==='booking') {
-            result.text=or?'ଏହା କେବଳ ପୂର୍ବାବଲୋକନ। ବୁକିଂ ନିଶ୍ଚିତ ହୁଏନାହିଁ।':'This request form is a preview. It does not confirm a booking.';
+            result.text=or?'ଏହା କେବଳ ପୂର୍ବାବଲୋକନ । ବୁକିଂ ନିଶ୍ଚିତ ହୁଏନାହିଁ ।':'This request form is a preview. It does not confirm a booking.';
             result.actions=actionsFor({matchedId:'ks-soil-testing'},lang).slice(1);
         }
         return result;
@@ -383,10 +383,10 @@
             return rec?.nameEn || formatTitleCaseDistrict(id);
         };
         const membershipNote = lang => lang === 'or'
-            ? 'ସୂଚନା: ଏହି ସଂଖ୍ୟା ଚାଷୀ ସଦସ୍ୟ ପରିସଂଖ୍ୟାନକୁ ଦର୍ଶାଏ, ଏହା ମୋଟ ଚାଷୀ ଜନସଂଖ୍ୟା କିମ୍ବା ମୋ କୃଷିର ପଞ୍ଜୀକୃତ ବ୍ୟବହାରକାରୀଙ୍କ ସଂଖ୍ୟା ନୁହେଁ।'
+            ? 'ସୂଚନା: ଏହି ସଂଖ୍ୟା ଚାଷୀ ସଦସ୍ୟ ପରିସଂଖ୍ୟାନକୁ ଦର୍ଶାଏ, ଏହା ମୋଟ ଚାଷୀ ଜନସଂଖ୍ୟା କିମ୍ବା ମୋ କୃଷିର ପଞ୍ଜୀକୃତ ବ୍ୟବହାରକାରୀଙ୍କ ସଂଖ୍ୟା ନୁହେଁ ।'
             : 'Note: These figures represent farmer membership statistics, not the total farmer population or Mo Krushi registered users.';
         const statsUnavailable = lang => lang === 'or'
-            ? 'କୃଷି ପରିସଂଖ୍ୟାନ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ। ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'
+            ? 'କୃଷି ପରିସଂଖ୍ୟାନ ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ନାହିଁ । ଦୟାକରି ପରେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ।'
             : 'Agricultural statistics are currently unavailable. Please try again later.';
 
         function makeAgriReply(matchedId, text, lang, districtId = null, metric = 'overview') {
@@ -451,7 +451,7 @@
                     : `${name} District Block Coverage\n\nBlocks Covered: ${val(rec.blocks)}\n\n${membershipNote(lang)}`;
             } else if (metric === 'coverage') {
                 body = or
-                    ? `ହଁ, ${name} ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି।\n\nଚାଷୀ ସଦସ୍ୟ: ${val(rec.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ୧\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(rec.blocks)}\n\n${membershipNote(lang)}`
+                    ? `ହଁ, ${name} ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି ।\n\nଚାଷୀ ସଦସ୍ୟ: ${val(rec.members)}\nଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା: ୧\nଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍: ${val(rec.blocks)}\n\n${membershipNote(lang)}`
                     : `Yes, ${name} district is covered.\n\nFarmer Members: ${val(rec.members)}\nDistricts Covered: 1\nBlocks Covered: ${val(rec.blocks)}\n\n${membershipNote(lang)}`;
             } else {
                 body = or
@@ -486,23 +486,23 @@
                 ];
             if (isValidStat(a.members) && isValidStat(b.members)) {
                 if (a.members === b.members) {
-                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଚାଷୀ ସଦସ୍ୟ ସଂଖ୍ୟା ସମାନ ଅଛି।' : 'Both districts have the same farmer membership.');
+                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଚାଷୀ ସଦସ୍ୟ ସଂଖ୍ୟା ସମାନ ଅଛି ।' : 'Both districts have the same farmer membership.');
                 } else {
                     const higher = a.members > b.members ? nameA : nameB;
                     const diff = formatStatNum(Math.abs(a.members - b.members), lang);
                     lines.push(or
-                        ? `${higher} ଜିଲ୍ଲାରେ ${diff} ଜଣ ଅଧିକ ଚାଷୀ ସଦସ୍ୟ ଅଛନ୍ତି।`
+                        ? `${higher} ଜିଲ୍ଲାରେ ${diff} ଜଣ ଅଧିକ ଚାଷୀ ସଦସ୍ୟ ଅଛନ୍ତି ।`
                         : `${higher} has ${diff} more farmer members.`);
                 }
             }
             if (isValidStat(a.blocks) && isValidStat(b.blocks)) {
                 if (a.blocks === b.blocks) {
-                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ସଂଖ୍ୟା ସମାନ ଅଛି।' : 'Both districts have the same number of blocks covered.');
+                    lines.push(or ? 'ଦୁଇଟି ଜିଲ୍ଲାରେ ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ସଂଖ୍ୟା ସମାନ ଅଛି ।' : 'Both districts have the same number of blocks covered.');
                 } else {
                     const higher = a.blocks > b.blocks ? nameA : nameB;
                     const diff = formatStatNum(Math.abs(a.blocks - b.blocks), lang);
                     lines.push(or
-                        ? `${higher} ଜିଲ୍ଲାରେ ${diff}ଟି ଅଧିକ ବ୍ଲକ୍ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି।`
+                        ? `${higher} ଜିଲ୍ଲାରେ ${diff}ଟି ଅଧିକ ବ୍ଲକ୍ ଅନ୍ତର୍ଭୁକ୍ତ ଅଛି ।`
                         : `${higher} covers ${diff} more blocks.`);
                 }
             }
@@ -522,10 +522,10 @@
             const num = formatStatNum(target, lang);
             const text = field === 'blocks'
                 ? (or
-                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num}ଟି ବ୍ଲକ୍)।\n\n${membershipNote(lang)}`
+                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଅନ୍ତର୍ଭୁକ୍ତ ବ୍ଲକ୍ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num}ଟି ବ୍ଲକ୍) ।\n\n${membershipNote(lang)}`
                     : `District${winners.length > 1 ? 's' : ''} with the ${direction === 'max' ? 'most' : 'fewest'} blocks covered: ${winnerNames} (${num} blocks).\n\n${membershipNote(lang)}`)
                 : (or
-                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଚାଷୀ ସଦସ୍ୟ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num} ଜଣ ଚାଷୀ ସଦସ୍ୟ)।\n\n${membershipNote(lang)}`
+                    ? `${direction === 'max' ? 'ସର୍ବାଧିକ' : 'ସର୍ବନିମ୍ନ'} ଚାଷୀ ସଦସ୍ୟ ଥିବା ଜିଲ୍ଲା: ${winnerNames} (${num} ଜଣ ଚାଷୀ ସଦସ୍ୟ) ।\n\n${membershipNote(lang)}`
                     : `District${winners.length > 1 ? 's' : ''} with the ${direction === 'max' ? 'highest' : 'lowest'} farmer membership: ${winnerNames} (${num} farmer members).\n\n${membershipNote(lang)}`);
             return makeAgriReply(`dataset-agri-stats-${direction}-${field}`, text, lang, winners[0][0], field);
         }
@@ -624,7 +624,7 @@
             const benefits = lang === 'or' ? scheme.benefitsOr : scheme.benefitsEn;
             if (!name || !desc || !Array.isArray(benefits)) return null;
             const note = lang === 'or'
-                ? 'ସୂଚନା: ମୋ କୃଷି କେବଳ ସୂଚନା ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ପ୍ରଦାନ କରେ।'
+                ? 'ସୂଚନା: ମୋ କୃଷି କେବଳ ସୂଚନା ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ପ୍ରଦାନ କରେ ।'
                 : 'Note: Mo Krushi provides scheme details and official portal links for information only.';
             return {
                 type: 'answer',
@@ -701,7 +701,7 @@
                 const info = guide?.crops?.[crop];
                 const type = Object.entries(guide?.soilTypes || {}).find(([id,s]) => id!=='not_sure' &&
                     ((' '+norm+' ').includes(' '+id.replace('_',' ')+' ') || (s?.nameOr && norm.includes(normalizeText(s.nameOr)))))?.[1];
-                const result = msg => reply('dataset-soil-info',msg+' '+t('Explore Soil Testing For A Field Check.','ଜମି ଯାଞ୍ଚ ପାଇଁ ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଜାଣନ୍ତୁ।'),'soil-health-tips.html');
+                const result = msg => reply('dataset-soil-info',msg+' '+t('Explore Soil Testing For A Field Check.','ଜମି ଯାଞ୍ଚ ପାଇଁ ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଜାଣନ୍ତୁ ।'),'soil-health-tips.html');
                 if (type && Array.isArray(type.supportedCrops)) {
                     const names = type.supportedCrops.map(k=>guide.crops?.[k]?.['name'+field]).filter(Boolean);
                     return result(type['summary'+field]+'. '+t('Examples','ଉଦାହରଣ')+' · '+names.join(', '));
@@ -753,7 +753,7 @@
             state.month = month;
             state.year = year;
             state.intent = intent;
-            const unavailable = t('No Verified Record For That Selection.','ଏହି ଚୟନ ପାଇଁ ଯାଞ୍ଚ ହୋଇଥିବା ତଥ୍ୟ ନାହିଁ।');
+            const unavailable = t('No Verified Record For That Selection.','ଏହି ଚୟନ ପାଇଁ ଯାଞ୍ଚ ହୋଇଥିବା ତଥ୍ୟ ନାହିଁ ।');
             const askFor = text => ({type:'clarify',confidence:0.6,text});
             if (!key && ['water','variety','cost','yield'].includes(intent)) return askFor(t('Which Crop?','କେଉଁ ଫସଲ?'));
             const label = k => data?.calendar?.crops?.[k]?.[or?1:0] || CROP_LABELS[k]?.[lang] || (k==='ragi'?t('Ragi','ମାଣ୍ଡିଆ'):null);
@@ -772,7 +772,7 @@
                     });
                     if (stages.length) summary = t('Critical Water Stages, No Verified Seasonal Total','ଜଳର ମୁଖ୍ୟ ପର୍ଯ୍ୟାୟ, ଋତୁର ମୋଟ ପରିମାଣ ନାହିଁ')+' · '+stages.join(' · ');
                 }
-                const msg = summary || (intent==='water' && list.length ? t('Critical Stages Listed, No Verified Seasonal Water Total.','ଜଳସେଚନର ମୁଖ୍ୟ ପର୍ଯ୍ୟାୟ ଅଛି। ଋତୁ ପାଇଁ ମୋଟ ଜଳ ପରିମାଣ ମିଳିନାହିଁ।') : unavailable);
+                const msg = summary || (intent==='water' && list.length ? t('Critical Stages Listed, No Verified Seasonal Water Total.','ଜଳସେଚନର ମୁଖ୍ୟ ପର୍ଯ୍ୟାୟ ଅଛି । ଋତୁ ପାଇଁ ମୋଟ ଜଳ ପରିମାଣ ମିଳିନାହିଁ ।') : unavailable);
                 return reply('dataset-'+intent,label(key)+' · '+(table?.edition||'')+' · '+msg,'crop-advisory.html');
             }
             if (!id) return askFor(t('Which Odisha District?','ଓଡ଼ିଶାର କେଉଁ ଜିଲ୍ଲା?'));
@@ -799,7 +799,7 @@
                 const cost = data?.costs;
                 const rate = cost?.inrPerAcre?.[id]?.[key];
                 return reply('dataset-cost',describe(label(key)+' · '+(Number.isFinite(rate) && cost.unit==='INR/acre' && (!year||cost.year.startsWith(year)) ?
-                    cost.year+' · '+(hasArea ? t('Estimate','ଆକଳନ')+' ₹'+number(rate*acres)+' · ' : '')+'₹'+number(rate)+t(' Per Acre · Financing Benchmark, Not Actual Expenses.',' ପ୍ରତି ଏକର · ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ।') : unavailable)),'crop-advisory.html');
+                    cost.year+' · '+(hasArea ? t('Estimate','ଆକଳନ')+' ₹'+number(rate*acres)+' · ' : '')+'₹'+number(rate)+t(' Per Acre · Financing Benchmark, Not Actual Expenses.',' ପ୍ରତି ଏକର · ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ ।') : unavailable)),'crop-advisory.html');
             }
             const stats = districtStats?.districts?.[id];
             const entries = Array.isArray(stats?.crops) ? stats.crops.filter(Array.isArray) : [];
@@ -1040,7 +1040,7 @@
                     type: 'prompt',
                     confidence: 0,
                     text: lang === 'or'
-                        ? 'ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ। ମୁଁ ମୋ କୃଷିର ସେବା, ଫସଲ ପରାମର୍ଶ, ମାଟି ପରୀକ୍ଷା, ପାଣିପାଗ କିମ୍ବା ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି।'
+                        ? 'ଦୟାକରି ଆପଣଙ୍କ ପ୍ରଶ୍ନ ଲେଖନ୍ତୁ । ମୁଁ ମୋ କୃଷିର ସେବା, ଫସଲ ପରାମର୍ଶ, ମାଟି ପରୀକ୍ଷା, ପାଣିପାଗ କିମ୍ବା ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି ।'
                         : 'Please type a question. I can help you with Mo Krushi features, Crop Advisory, Soil Health Tips, Weather Updates, Government Schemes, and contact details.'
                 };
             }
@@ -1050,7 +1050,7 @@
                     type: 'greeting',
                     confidence: 1,
                     text: lang === 'or'
-                        ? 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଡିଜିଟାଲ୍ ସହାୟକ। ଆଜି ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି?'
+                        ? 'ନମସ୍କାର! ମୁଁ କୃଷି ସାଥୀ, ମୋ କୃଷିର ଡିଜିଟାଲ୍ ସହାୟକ । ଆଜି ଆପଣଙ୍କୁ କେଉଁ ବିଷୟରେ ସାହାଯ୍ୟ କରିପାରିବି?'
                         : 'Hello! I am Krushi-Shati, the Mo Krushi digital assistant. How can I help you today?',
                     quickReplies: lang === 'or'
                         ? ['ମୋ କୃଷି କଣ?', 'ଫସଲ ପରାମର୍ଶ', 'ମାଟି ପରୀକ୍ଷା', 'ସରକାରୀ ଯୋଜନା']
@@ -1063,7 +1063,7 @@
                     type: 'thanks',
                     confidence: 1,
                     text: lang === 'or'
-                        ? 'ଆପଣଙ୍କୁ ଧନ୍ୟବାଦ! ଆବଶ୍ୟକ ହେଲେ ଯେକୌଣସି ସମୟରେ ପଚାରନ୍ତୁ କିମ୍ବା +91 9438754108 ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।'
+                        ? 'ଆପଣଙ୍କୁ ଧନ୍ୟବାଦ! ଆବଶ୍ୟକ ହେଲେ ଯେକୌଣସି ସମୟରେ ପଚାରନ୍ତୁ କିମ୍ବା +91 9438754108 ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ ।'
                         : 'You are welcome! Feel free to ask anytime or reach our team at +91 9438754108.'
                 };
             }
@@ -1098,7 +1098,7 @@
                 if (prev) return formatRecordResponse(prev,lang,.9);
                 if (state.lastPageLink) return {type:'followup', matchedId:state.lastTopicId, confidence:.9,
                     link:state.lastPageLink,linkLabel:lang==='or'?'ପୃଷ୍ଠା ଖୋଲନ୍ତୁ':'Open Page',
-                    text:lang==='or'?'ଅଧିକ ତଥ୍ୟ ପାଇଁ ଏହି ପୃଷ୍ଠା ଦେଖନ୍ତୁ।':'Open This Page For More Details.'};
+                    text:lang==='or'?'ଅଧିକ ତଥ୍ୟ ପାଇଁ ଏହି ପୃଷ୍ଠା ଦେଖନ୍ତୁ ।':'Open This Page For More Details.'};
             }
 
             // Weighted knowledge search
@@ -1140,7 +1140,7 @@
                 type: 'fallback',
                 confidence: 0.1,
                 text: lang === 'or'
-                    ? 'ମୁଁ ଏହାର ସଠିକ୍ ଉତ୍ତର ମୋର ଜ୍ଞାନ ଭଣ୍ଡାରରେ ପାଇଲି ନାହିଁ। ଦୟାକରି ଆମର ସମସ୍ତ ସୁବିଧା ପୃଷ୍ଠା ଦେଖନ୍ତୁ କିମ୍ବା ସହାୟତା ପାଇଁ +91 9438754108 ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।'
+                    ? 'ମୁଁ ଏହାର ସଠିକ୍ ଉତ୍ତର ମୋର ଜ୍ଞାନ ଭଣ୍ଡାରରେ ପାଇଲି ନାହିଁ । ଦୟାକରି ଆମର ସମସ୍ତ ସୁବିଧା ପୃଷ୍ଠା ଦେଖନ୍ତୁ କିମ୍ବା ସହାୟତା ପାଇଁ +91 9438754108 ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ ।'
                     : 'I could not find verified information for that question in Mo Krushi’s knowledge base. Please explore our Features page or contact our support team at +91 9438754108.',
                 link: 'contact.html',
                 linkLabel: lang === 'or' ? 'ଯୋଗାଯୋଗ ପୃଷ୍ଠା ଦେଖନ୍ତୁ' : 'Contact Our Team',
@@ -1233,7 +1233,7 @@
             let res;
             if (choice==='estimate' && desk.crop && desk.district && (desk.season || desk.crop==='sugarcane') &&
                 /^[-+]?\d/.test(norm) && !explicitYear && !desk.acres) {
-                return askFor(t('Please Enter A Positive Area In Acres.','ଦୟାକରି ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ।'));
+                return askFor(t('Please Enter A Positive Area In Acres.','ଦୟାକରି ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ ।'));
             }
             if (choice==='crop-info') {
                 desk.topic='crop';
@@ -1304,19 +1304,19 @@
                 res=lookup(metric+(year?' '+year:''),lang,query);
             } else if (choice==='budget') {
                 res=known('expenses');
-                if (res) res.text+='\n'+t('Profit Is Estimated Revenue Minus Costs. Returns Are Not Guaranteed.','ଆୟରୁ ଖର୍ଚ୍ଚ କାଟିଲେ ଲାଭ ମିଳେ। ଲାଭ ନିଶ୍ଚିତ ନୁହେଁ।');
+                if (res) res.text+='\n'+t('Profit Is Estimated Revenue Minus Costs. Returns Are Not Guaranteed.','ଆୟରୁ ଖର୍ଚ୍ଚ କାଟିଲେ ଲାଭ ମିଳେ । ଲାଭ ନିଶ୍ଚିତ ନୁହେଁ ।');
             } else if (choice==='finance') {
                 res=known('government-schemes');
-                if (res) res.text=t('Explore PM-KISAN Or CM-KISAN For Financial Support. Check Eligibility Before Applying.','ଆର୍ଥିକ ସହାୟତା ପାଇଁ PM-KISAN ବା CM-KISAN ଦେଖନ୍ତୁ। ଆବେଦନ ପୂର୍ବରୁ ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ।');
+                if (res) res.text=t('Explore PM-KISAN Or CM-KISAN For Financial Support. Check Eligibility Before Applying.','ଆର୍ଥିକ ସହାୟତା ପାଇଁ PM-KISAN ବା CM-KISAN ଦେଖନ୍ତୁ । ଆବେଦନ ପୂର୍ବରୁ ଯୋଗ୍ୟତା ଯାଞ୍ଚ କରନ୍ତୁ ।');
             } else if (choice==='lab') {
                 res=known('office-address');
                 if (res) res.text=t('Agri-Tech & Digital Farming Lab','କୃଷି ପ୍ରଯୁକ୍ତି ଓ ଡିଜିଟାଲ୍ ଚାଷ ପ୍ରୟୋଗଶାଳା')+' · '+res.text;
             } else if (choice) {
                 const id=({forecast:'weather-updates',article:'agrotoday-news',read:'agrotoday-news'})[choice] || choice;
                 res=known(id) || handleSchemeDetail(id,lang);
-                if (res && choice==='article') res.text=t('The Featured Kharif Checklist Covers Field Preparation, Moisture And Nutrient Care For Paddy And Mandia.','ଧାନ ଓ ମାଣ୍ଡିଆ ପାଇଁ ଖରିଫ ତାଲିକାରେ ଜମି ପ୍ରସ୍ତୁତି, ଆର୍ଦ୍ରତା ଓ ପୋଷଣ ବିଷୟରେ ପଢ଼ନ୍ତୁ।');
-                if (res && choice==='read') res.text=t('Choose News In The Navigation Bar To Browse AgroToday Articles On Crops, Soil And Weather.','ଫସଲ, ମାଟି ଓ ପାଣିପାଗ ସମ୍ପର୍କିତ AgroToday ଲେଖା ପଢ଼ିବାକୁ ସମ୍ବାଦ ବାଛନ୍ତୁ।');
-                if (res && choice==='forecast') res.text=t('Select Your District To View The Five-Day Forecast For Its Headquarters When Weather Data Is Available.','ତଥ୍ୟ ଉପଲବ୍ଧ ଥିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବାକୁ ଜିଲ୍ଲା ବାଛନ୍ତୁ।');
+                if (res && choice==='article') res.text=t('The Featured Kharif Checklist Covers Field Preparation, Moisture And Nutrient Care For Paddy And Mandia.','ଧାନ ଓ ମାଣ୍ଡିଆ ପାଇଁ ଖରିଫ ତାଲିକାରେ ଜମି ପ୍ରସ୍ତୁତି, ଆର୍ଦ୍ରତା ଓ ପୋଷଣ ବିଷୟରେ ପଢ଼ନ୍ତୁ ।');
+                if (res && choice==='read') res.text=t('Choose News In The Navigation Bar To Browse AgroToday Articles On Crops, Soil And Weather.','ଫସଲ, ମାଟି ଓ ପାଣିପାଗ ସମ୍ପର୍କିତ AgroToday ଲେଖା ପଢ଼ିବାକୁ ସମ୍ବାଦ ବାଛନ୍ତୁ ।');
+                if (res && choice==='forecast') res.text=t('Select Your District To View The Five-Day Forecast For Its Headquarters When Weather Data Is Available.','ତଥ୍ୟ ଉପଲବ୍ଧ ଥିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବାକୁ ଜିଲ୍ଲା ବାଛନ୍ତୁ ।');
             }
             if (!res) {
                 res=this.ask(query,{lang});

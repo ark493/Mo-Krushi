@@ -130,7 +130,7 @@
                 ok: false,
                 message: tr(
                     'Enter A Valid Soil pH Between 0 And 14, Or Leave Blank.',
-                    '୦ ରୁ ୧୪ ମଧ୍ୟରେ ସଠିକ୍ ମାଟି pH ଲେଖନ୍ତୁ କିମ୍ବା ଖାଲି ଛାଡ଼ନ୍ତୁ।'
+                    '୦ ରୁ ୧୪ ମଧ୍ୟରେ ସଠିକ୍ ମାଟି pH ଲେଖନ୍ତୁ କିମ୍ବା ଖାଲି ଛାଡ଼ନ୍ତୁ ।'
                 )
             };
         }
@@ -156,7 +156,7 @@
             return {
                 crops: [],
                 messageEn: 'Soil Type Unknown — Soil Testing Is Recommended Before Selecting Suitable Crops.',
-                messageOr: 'ମାଟି ପ୍ରକାର ଅଜଣା — ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପୂର୍ବରୁ ମାଟି ପରୀକ୍ଷା କରାଇବାକୁ ପରାମର୍ଶ ଦିଆଯାଉଛି।'
+                messageOr: 'ମାଟି ପ୍ରକାର ଅଜଣା — ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପୂର୍ବରୁ ମାଟି ପରୀକ୍ଷା କରାଇବାକୁ ପରାମର୍ଶ ଦିଆଯାଉଛି ।'
             };
         }
         const bySoil = soilInfo.supportedCrops || [];
@@ -164,7 +164,7 @@
             return {
                 crops: bySoil.map(id => ({ id, ...data.crops[id] })),
                 messageEn: 'Showing General Soil-Type Matches. Confirm With A Soil pH Test.',
-                messageOr: 'ସାଧାରଣ ମାଟି ପ୍ରକାର ଆଧାରିତ ଫସଲ। pH ପରୀକ୍ଷା ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ।'
+                messageOr: 'ସାଧାରଣ ମାଟି ପ୍ରକାର ଆଧାରିତ ଫସଲ । pH ପରୀକ୍ଷା ଦ୍ୱାରା ନିଶ୍ଚିତ କରନ୍ତୁ ।'
             };
         }
         const matched = bySoil.filter(id => {
@@ -175,7 +175,7 @@
             return {
                 crops: [],
                 messageEn: 'Entered pH Lies Outside Standard Crop Ranges. Consult A Soil Laboratory Before Planting.',
-                messageOr: 'ଦିଆଯାଇଥିବା pH ସାଧାରଣ ଫସଲ ସୀମା ବାହାରେ ଅଛି। ଚାଷ ପୂର୍ବରୁ ପରୀକ୍ଷାଗାର ପରାମର୍ଶ ନିଅନ୍ତୁ।'
+                messageOr: 'ଦିଆଯାଇଥିବା pH ସାଧାରଣ ଫସଲ ସୀମା ବାହାରେ ଅଛି । ଚାଷ ପୂର୍ବରୁ ପରୀକ୍ଷାଗାର ପରାମର୍ଶ ନିଅନ୍ତୁ ।'
             };
         }
         return {
@@ -241,24 +241,24 @@
         if (inputs.ph !== null && inputs.ph < 5.5) {
             return {
                 en: 'Strongly Acidic Soils Often Limit Phosphorus Uptake. Test Under The Soil Health Card Scheme Before Applying Lime Or Fertilizers, And Combine With Compost.',
-                or: 'ଅତ୍ୟଧିକ ଅମ୍ଳୀୟ ମାଟିରେ ଫସଫରସ୍ ଗ୍ରହଣ କମିଯାଏ। ଚୂନ ବା ସାର ପ୍ରୟୋଗ ପୂର୍ବରୁ ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ପରୀକ୍ଷା କରାନ୍ତୁ ଏବଂ ଜୈବିକ ଖତ ମିଶାନ୍ତୁ।'
+                or: 'ଅତ୍ୟଧିକ ଅମ୍ଳୀୟ ମାଟିରେ ଫସଫରସ୍ ଗ୍ରହଣ କମିଯାଏ । ଚୂନ ବା ସାର ପ୍ରୟୋଗ ପୂର୍ବରୁ ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ପରୀକ୍ଷା କରାନ୍ତୁ ଏବଂ ଜୈବିକ ଖତ ମିଶାନ୍ତୁ ।'
             };
         }
         if (inputs.ph !== null && inputs.ph > 7.5) {
             return {
                 en: 'Alkaline Soils Can Reduce Micronutrient Availability. Obtain Soil Health Card Recommendations And Pair Balanced Fertilizers With Farmyard Manure.',
-                or: 'କ୍ଷାରୀୟ ମାଟିରେ ସୂକ୍ଷ୍ମ ପୋଷକ ତତ୍ତ୍ୱ କମିପାରେ। ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ପରାମର୍ଶ ଅନୁଯାୟୀ ସନ୍ତୁଳିତ ସାର ସହ ଗୋବର ଖତ ବ୍ୟବହାର କରନ୍ତୁ।'
+                or: 'କ୍ଷାରୀୟ ମାଟିରେ ସୂକ୍ଷ୍ମ ପୋଷକ ତତ୍ତ୍ୱ କମିପାରେ । ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ପରାମର୍ଶ ଅନୁଯାୟୀ ସନ୍ତୁଳିତ ସାର ସହ ଗୋବର ଖତ ବ୍ୟବହାର କରନ୍ତୁ ।'
             };
         }
         if (inputs.organic === 'low' || inputs.organic === 'not_sure') {
             return {
                 en: 'Integrate Well-Decomposed Farmyard Manure Or Vermicompost With Soil-Test-Based Fertilizer Schedules Rather Than Fixed Blanket Doses.',
-                or: 'ଆନୁମାନିକ ସାର ବଦଳରେ ମାଟି ପରୀକ୍ଷା ଆଧାରିତ ସାର ସହିତ ପଚା ଗୋବର ଖତ ବା ଜିଆଖତ ମିଶାଇ ପ୍ରୟୋଗ କରନ୍ତୁ।'
+                or: 'ଆନୁମାନିକ ସାର ବଦଳରେ ମାଟି ପରୀକ୍ଷା ଆଧାରିତ ସାର ସହିତ ପଚା ଗୋବର ଖତ ବା ଜିଆଖତ ମିଶାଇ ପ୍ରୟୋଗ କରନ୍ତୁ ।'
             };
         }
         return {
             en: 'Apply Integrated Nutrient Management Using Soil Health Card Test Results; Avoid Exact NPK Doses Without Crop-Specific Laboratory Reports.',
-            or: 'ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ରିପୋର୍ଟ ଅନୁଯାୟୀ ସମନ୍ୱିତ ପୋଷକ ତତ୍ତ୍ୱ ପ୍ରୟୋଗ କରନ୍ତୁ; ପରୀକ୍ଷାଗାର ତଥ୍ୟ ବିନା ନିର୍ଦ୍ଦିଷ୍ଟ NPK ମାତ୍ରା ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ।'
+            or: 'ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ରିପୋର୍ଟ ଅନୁଯାୟୀ ସମନ୍ୱିତ ପୋଷକ ତତ୍ତ୍ୱ ପ୍ରୟୋଗ କରନ୍ତୁ; ପରୀକ୍ଷାଗାର ତଥ୍ୟ ବିନା ନିର୍ଦ୍ଦିଷ୍ଟ NPK ମାତ୍ରା ବ୍ୟବହାର କରନ୍ତୁ ନାହିଁ ।'
         };
     }
 
@@ -266,24 +266,24 @@
         if (inputs.soilType === 'coastal_saline') {
             return {
                 en: 'Use Salt-Tolerant Kharif Varieties, Maintain Surface Drainage To Flush Salts, And Schedule Irrigation Carefully With Soil Moisture.',
-                or: 'ଲୁଣ-ସହନଶୀଳ ଖରିଫ କିସମ ବାଛନ୍ତୁ, ଲୁଣ ନିଷ୍କାସନ ପାଇଁ ନାଳ ବ୍ୟବସ୍ଥା ରଖନ୍ତୁ ଏବଂ ମାଟିର ଆର୍ଦ୍ରତା ଦେଖି ଜଳସେଚନ କରନ୍ତୁ।'
+                or: 'ଲୁଣ-ସହନଶୀଳ ଖରିଫ କିସମ ବାଛନ୍ତୁ, ଲୁଣ ନିଷ୍କାସନ ପାଇଁ ନାଳ ବ୍ୟବସ୍ଥା ରଖନ୍ତୁ ଏବଂ ମାଟିର ଆର୍ଦ୍ରତା ଦେଖି ଜଳସେଚନ କରନ୍ତୁ ।'
             };
         }
         if (inputs.irrigation === 'rainfed') {
             return {
                 en: 'Choose Seasonal Drought-Adapted Varieties, Retain Field Bunds And Organic Mulch To Conserve Monsoon Moisture Through Critical Growth Stages.',
-                or: 'ଋତୁ ଅନୁଯାୟୀ ମରୁଡ଼ି-ସହନଶୀଳ କିସମ ଚାଷ କରନ୍ତୁ ଏବଂ ହିଡ଼ ବନ୍ଧ ଓ ଆଚ୍ଛାଦନ (ମଲ୍ଚିଂ) ଦ୍ୱାରା ବର୍ଷା ଜଳ ସଂରକ୍ଷଣ କରନ୍ତୁ।'
+                or: 'ଋତୁ ଅନୁଯାୟୀ ମରୁଡ଼ି-ସହନଶୀଳ କିସମ ଚାଷ କରନ୍ତୁ ଏବଂ ହିଡ଼ ବନ୍ଧ ଓ ଆଚ୍ଛାଦନ (ମଲ୍ଚିଂ) ଦ୍ୱାରା ବର୍ଷା ଜଳ ସଂରକ୍ଷଣ କରନ୍ତୁ ।'
             };
         }
         if (inputs.soilType === 'black') {
             return {
                 en: 'Maintain Field Drainage During Heavy Rainfall And Avoid Tilling Waterlogged Clay Soil To Protect Root Aeration And Crop Stand.',
-                or: 'ପ୍ରବଳ ବର୍ଷା ସମୟରେ ଜଳ ନିଷ୍କାସନ ସୁନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ଅତ୍ୟଧିକ ଓଦା ଚିକିଟା ମାଟିରେ ହଳ ନକରି ଚେର ବାୟୁଚଳାଚଳ ରକ୍ଷା କରନ୍ତୁ।'
+                or: 'ପ୍ରବଳ ବର୍ଷା ସମୟରେ ଜଳ ନିଷ୍କାସନ ସୁନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ଅତ୍ୟଧିକ ଓଦା ଚିକିଟା ମାଟିରେ ହଳ ନକରି ଚେର ବାୟୁଚଳାଚଳ ରକ୍ଷା କରନ୍ତୁ ।'
             };
         }
         return {
             en: 'Align Sowing Timing With Seasonal Recommendations, Rotate Cereals With Pulses, And Schedule Irrigation Efficiently At Sensitive Crop Stages.',
-            or: 'ଋତୁକାଳୀନ ସମୟ ଅନୁସାରେ ବୁଣାବୁଣି କରନ୍ତୁ, ଧାନ-ଡାଲି ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ ଏବଂ ଜରୁରୀ ଅବସ୍ଥାରେ ସଠିକ୍ ଜଳସେଚନ ଦିଅନ୍ତୁ।'
+            or: 'ଋତୁକାଳୀନ ସମୟ ଅନୁସାରେ ବୁଣାବୁଣି କରନ୍ତୁ, ଧାନ-ଡାଲି ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ ଏବଂ ଜରୁରୀ ଅବସ୍ଥାରେ ସଠିକ୍ ଜଳସେଚନ ଦିଅନ୍ତୁ ।'
         };
     }
 
@@ -369,7 +369,7 @@
                         </div>
                     ` : ''}
                     ${cropResult.messageEn ? `<p class="sh-info-text">${tr(cropResult.messageEn, cropResult.messageOr)}</p>` : ''}
-                    <p class="sh-card-note">${tr('General Guidance Only · Suitability Also Depends On Nutrients, Drainage & Climate.', 'କେବଳ ସାଧାରଣ ପରାମର୍ଶ · ଉପଯୁକ୍ତତା ପୋଷକ ତତ୍ତ୍ୱ, ଜଳ ନିଷ୍କାସନ ଓ ପାଣିପାଗ ଉପରେ ନିର୍ଭର କରେ।')}</p>
+                    <p class="sh-card-note">${tr('General Guidance Only · Suitability Also Depends On Nutrients, Drainage & Climate.', 'କେବଳ ସାଧାରଣ ପରାମର୍ଶ · ଉପଯୁକ୍ତତା ପୋଷକ ତତ୍ତ୍ୱ, ଜଳ ନିଷ୍କାସନ ଓ ପାଣିପାଗ ଉପରେ ନିର୍ଭର କରେ ।')}</p>
                 </article>
 
                 <article class="sh-info-card">
@@ -395,7 +395,7 @@
                 <div class="sh-sources-content">
                     <p>${tr(
                         'Advisory Guidance Only — Does Not Measure Nitrogen, Phosphorus, Potassium, Moisture Percentage, Organic Carbon Percentage, Or Guaranteed Yield.',
-                        'କେବଳ ପରାମର୍ଶ ସୂଚନା — ଏହା ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍, ପଟାସ୍, ଆର୍ଦ୍ରତା ଶତକଡ଼ା ବା ନିଶ୍ଚିତ ଅମଳ ମାପ କରେ ନାହିଁ।'
+                        'କେବଳ ପରାମର୍ଶ ସୂଚନା — ଏହା ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍, ପଟାସ୍, ଆର୍ଦ୍ରତା ଶତକଡ଼ା ବା ନିଶ୍ଚିତ ଅମଳ ମାପ କରେ ନାହିଁ ।'
                     )}</p>
                     <ul>
                         ${data.sources.map(src => `
@@ -430,7 +430,7 @@
         if (!soilSelect.value || !organicSelect.value || !irrigationSelect.value || !phCheck.ok) {
             formError.textContent = tr(
                 'Please Select Soil Type, Organic Matter Level, And Irrigation Type (Soil pH Is Optional Between 0 And 14).',
-                'ଦୟାକରି ମାଟି ପ୍ରକାର, ଜୈବିକ ପଦାର୍ଥ ସ୍ତର ଓ ଜଳସେଚନ ପ୍ରକାର ବାଛନ୍ତୁ (pH ୦–୧୪ ଇଚ୍ଛାଧୀନ)।'
+                'ଦୟାକରି ମାଟି ପ୍ରକାର, ଜୈବିକ ପଦାର୍ଥ ସ୍ତର ଓ ଜଳସେଚନ ପ୍ରକାର ବାଛନ୍ତୁ (pH ୦–୧୪ ଇଚ୍ଛାଧୀନ) ।'
             );
             return;
         }
@@ -448,7 +448,7 @@
         } catch {
             formError.textContent = tr(
                 'Could Not Load Soil Guidance Data. Please Try Again.',
-                'ମାଟି ପରାମର୍ଶ ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ। ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।'
+                'ମାଟି ପରାମର୍ଶ ତଥ୍ୟ ଲୋଡ୍ ହୋଇପାରିଲା ନାହିଁ । ଦୟାକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ ।'
             );
         }
     }
@@ -496,7 +496,7 @@
         `;
 
         const emptyMsg = !filtered.length && q
-            ? `<li class="sh-combo-empty">${tr('No Listed Record Matched — Select Other Below.', 'ତାଲିକାରେ ମିଳିଲା ନାହିଁ — ତଳେ ଅନ୍ୟ ବାଛନ୍ତୁ।')}</li>`
+            ? `<li class="sh-combo-empty">${tr('No Listed Record Matched — Select Other Below.', 'ତାଲିକାରେ ମିଳିଲା ନାହିଁ — ତଳେ ଅନ୍ୟ ବାଛନ୍ତୁ ।')}</li>`
             : '';
 
         locList.innerHTML = itemsHtml + emptyMsg + otherHtml;
@@ -605,23 +605,23 @@
 
         if (nameInput.value.trim().length < 2) {
             nameInput.setAttribute('aria-invalid', 'true');
-            byId('sh-err-name').textContent = tr('Enter Your Full Name.', 'ଆପଣଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ନାମ ଲେଖନ୍ତୁ।');
+            byId('sh-err-name').textContent = tr('Enter Your Full Name.', 'ଆପଣଙ୍କ ସମ୍ପୂର୍ଣ୍ଣ ନାମ ଲେଖନ୍ତୁ ।');
             valid = false;
         }
 
         if (!districtSelect.value) {
             districtSelect.setAttribute('aria-invalid', 'true');
-            byId('sh-err-district').textContent = tr('Select Your District.', 'ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।');
+            byId('sh-err-district').textContent = tr('Select Your District.', 'ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ ।');
             valid = false;
         }
 
         if (!selectedLocation) {
             locSearchInput.setAttribute('aria-invalid', 'true');
-            byId('sh-err-location').textContent = tr('Select Your Village Or Town.', 'ଆପଣଙ୍କ ଗ୍ରାମ ବା ସହର ବାଛନ୍ତୁ।');
+            byId('sh-err-location').textContent = tr('Select Your Village Or Town.', 'ଆପଣଙ୍କ ଗ୍ରାମ ବା ସହର ବାଛନ୍ତୁ ।');
             valid = false;
         } else if (selectedLocation.mode === 'other' && locOtherInput.value.trim().length < 2) {
             locOtherInput.setAttribute('aria-invalid', 'true');
-            byId('sh-err-location').textContent = tr('Enter Your Village Or Town Name.', 'ଆପଣଙ୍କ ଗ୍ରାମ ବା ସହରର ନାମ ଲେଖନ୍ତୁ।');
+            byId('sh-err-location').textContent = tr('Enter Your Village Or Town Name.', 'ଆପଣଙ୍କ ଗ୍ରାମ ବା ସହରର ନାମ ଲେଖନ୍ତୁ ।');
             valid = false;
         }
 
@@ -630,7 +630,7 @@
             mobileInput.setAttribute('aria-invalid', 'true');
             byId('sh-err-mobile').textContent = tr(
                 'Enter A Valid 10-Digit Indian Mobile Number.',
-                'ଏକ ସଠିକ୍ ୧୦-ଅଙ୍କ ବିଶିଷ୍ଟ ଭାରତୀୟ ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ।'
+                'ଏକ ସଠିକ୍ ୧୦-ଅଙ୍କ ବିଶିଷ୍ଟ ଭାରତୀୟ ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ ।'
             );
             valid = false;
         }
@@ -697,7 +697,7 @@
         if (formError.textContent) {
             formError.textContent = tr(
                 'Please Select Soil Type, Organic Matter Level, And Irrigation Type (Soil pH Is Optional Between 0 And 14).',
-                'ଦୟାକରି ମାଟି ପ୍ରକାର, ଜୈବିକ ପଦାର୍ଥ ସ୍ତର ଓ ଜଳସେଚନ ପ୍ରକାର ବାଛନ୍ତୁ (pH ୦–୧୪ ଇଚ୍ଛାଧୀନ)।'
+                'ଦୟାକରି ମାଟି ପ୍ରକାର, ଜୈବିକ ପଦାର୍ଥ ସ୍ତର ଓ ଜଳସେଚନ ପ୍ରକାର ବାଛନ୍ତୁ (pH ୦–୧୪ ଇଚ୍ଛାଧୀନ) ।'
             );
         }
         if (lastAnalyzedInput && !resultsView.hidden && guidanceData) {
