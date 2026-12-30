@@ -3255,7 +3255,7 @@ html[lang="or"] .hero h1 {
     background: transparent;
     position: relative;
     z-index: 1;
-    padding-block: clamp(56px, 6vw, 92px);
+    padding-block: clamp(56px, 6vw, 92px) 0;
 }
 
 .odisha-map-section .section-header-center {
