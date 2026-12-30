@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        try {
+            if (localStorage.getItem('amaKrushiHomeLang') === 'en') document.documentElement.lang = 'en';
+        } catch { /* Keep the default Odia language when storage is unavailable. */ }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soil Health Tips | Mo Krushi</title>
+    <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
+    <link rel="apple-touch-icon" href="assets/images/logo.png" />
+    <meta name="description" content="ଆପଣଙ୍କ ମାଟିକୁ ଭଲଭାବେ ଜାଣନ୍ତୁ ଏବଂ ଫସଲ ଉତ୍ପାଦନ ବଢ଼ାନ୍ତୁ। ମାଟିର ପ୍ରକାର, pH, ଜୈବିକ ପଦାର୍ଥ ଓ ଜଳସେଚନ ଆଧାରରେ ଉପଯୁକ୍ତ ଫସଲ ଓ ମାଟି ଉନ୍ନତି ଟିପ୍ସ ପାଆନ୍ତୁ।">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" disabled data-site-fonts>
+    <link rel="preload" as="image" href="assets/images/soil-health-tips.jpg" onerror="document.documentElement.classList.add('hero-image-missing')">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="doodles.css">
+    <link rel="stylesheet" href="inner-hero.css">
+    <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="soil-health-tips.css">
+</head>
+<body class="inner-page inner-hero-page features-page feature-detail-page">
+    <!-- Page Buffering & Navigation Overlay (Mo Krushi Animation) -->
+    <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
+        <div class="buffer-orbit"></div>
+        <div class="buffer-orbit-inner"></div>
+        <div class="buffer-logo-circle" aria-hidden="true">
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ମୋ କୃଷି">
+            <strong class="buffer-name" lang="en">Mo Krushi</strong>
+            <strong class="buffer-name" lang="or">ମୋ କୃଷି</strong>
+        </div>
+        <div class="buffer-status" role="status">
+            <span lang="en">Loading...</span>
+            <span lang="or">ଲୋଡ୍ ହେଉଛି...</span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         TOP INFORMATION BAR
+         Purpose: Displays location, helpline, language switcher, and social links.
+         Used in: All pages
+    ========================================== -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <div class="top-contacts">
+                <a href="mailto:amakrushi15@gmail.com" class="top-meta-item">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                    <span>amakrushi15@gmail.com</span>
+                </a>
+                <a href="tel:+919438754108" class="top-meta-item">
+                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    <span>+91 9438754108</span>
+                </a>
+            </div>
+            <div class="top-message">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+                <span data-or="ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।" data-en="Smart Digital Agriculture Platform For Odisha's Farmers.">ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।</span>
+            </div>
+            <div class="top-meta">
+                <div class="lang-switcher" role="group" aria-label="Language Switcher">
+                    <button type="button" class="lang-btn active" id="langOr" data-lang="or">ଓଡ଼ିଆ</button>
+                    <button type="button" class="lang-btn" id="langEn" data-lang="en">EN</button>
+                </div>
+                <div class="top-legal">
+                    <a href="assets/documents/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" data-en="Privacy Policy" data-or="ଗୋପନୀୟତା ନୀତି">ଗୋପନୀୟତା ନୀତି</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="assets/documents/terms-and-conditions.pdf" target="_blank" rel="noopener noreferrer" data-en="Terms And Conditions" data-or="ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ">ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         MAIN HEADER & NAVIGATION
+    ========================================== -->
+    <header class="site-header" id="siteHeader">
+        <div class="header-inner">
+            <div class="header-brand-tab">
+                <a href="home.html" class="brand-lockup" aria-label="ମୋ କୃଷି — Mo Krushi"><img id="headerLogo" src="assets/images/logo.png" alt="Mo Krushi Logo" /><span class="brand-name" data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</span></a>
+            </div>
+
+            <div class="header-center">
+                <nav class="header-nav" aria-label="Primary Navigation">
+                    <ul class="nav-list">
+                        <li><a href="home.html" class="nav-link" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
+                        <li><a href="about.html" class="nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
+                        <li><a href="features.html" class="nav-link active" aria-current="page" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                        <li><a href="product.html" class="nav-link" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
+                        <li><a href="farming-data.html" class="nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
+                        <li><a href="news.html" class="nav-link" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                        <li><a href="contact.html" class="nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="header-cta-tab">
+                <a href="product.html" class="btn-explore-header" data-or="ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗" data-en="Explore Product ↗">ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗</a>
+            </div>
+
+            <div class="mobile-lang-row">
+                <div class="lang-switcher" role="group" aria-label="Mobile Language Switcher">
+                    <button type="button" class="lang-btn active" data-lang="or">ଓଡ଼ିଆ</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                </div>
+            </div>
+            <button type="button" class="hamburger-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobileDrawer">
+                <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+                <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <ul class="mobile-nav-list">
+                <li><a href="home.html" class="mobile-nav-link" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
+                <li><a href="about.html" class="mobile-nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
+                <li><a href="features.html" class="mobile-nav-link active" aria-current="page" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                <li><a href="product.html" class="mobile-nav-link" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
+                <li><a href="farming-data.html" class="mobile-nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
+                <li><a href="news.html" class="mobile-nav-link" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                <li><a href="contact.html" class="mobile-nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
+                <li><a href="product.html" class="mobile-cta-link" data-or="ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗" data-en="Explore Product ↗">ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         FEATURE HERO
+    ========================================== -->
+    <section class="inner-hero has-doodles" style="--inner-hero-bg: url('assets/images/soil-health-tips.jpg');">
+        <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-bl doodle-on-dark float-1" />
+        <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-wheat-dark doodle-flip float-2" />
+        <div class="inner-hero-bg" aria-hidden="true"></div>
+        <div class="inner-hero-inner">
+            <h1 class="inner-hero-title" data-or="ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ" data-en="Soil Health Tips">ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ</h1>
+            <p class="inner-hero-text" data-or="ସୁସ୍ଥ ମାଟି ହେଉଛି ଉତ୍ତମ ଫସଲ ଉତ୍ପାଦନର ମୂଳ ଆଧାର।" data-en="Healthy Soil Is The Foundation Of Successful Farming And Better Crop Production.">ସୁସ୍ଥ ମାଟି ହେଉଛି ଉତ୍ତମ ଫସଲ ଉତ୍ପାଦନର ମୂଳ ଆଧାର।</p>
+        </div>
+    </section>
+
+    <main class="features-main has-doodles">
+        <img src="assets/images/doodle-paddy.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-tl float-1" />
+        <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-tr doodle-flip float-2" />
+        <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-ml float-3" />
+        <img src="assets/images/doodle-corn.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-mr doodle-flip float-4" />
+        <img src="assets/images/doodle-wheat.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-invert doodle-bl float-2" />
+        <img src="assets/images/doodle-farmer.png" alt="" aria-hidden="true" loading="lazy" class="bg-doodle doodle-br doodle-flip float-1" />
+        <div class="container">
+            <nav class="feature-back" aria-label="Breadcrumb">
+                <a href="features.html" data-or="← ସମସ୍ତ ସୁବିଧା" data-en="← All Features">← ସମସ୍ତ ସୁବିଧା</a>
+            </nav>
+
+            <!-- ==========================================
+                 SOIL HEALTH TIPS TWO-COLUMN ADVISORY SECTION
+                 Left Panel (35%): Vertical Soil Information Form
+                 Right Panel (65%): Soil Analysis Results
+            ========================================== -->
+            <section class="sh" aria-labelledby="sh-title">
+                <header class="sh-header">
+                    <h2 id="sh-title" data-en="Understand Your Soil" data-or="ଆପଣଙ୍କ ମାଟିକୁ ବୁଝନ୍ତୁ">ଆପଣଙ୍କ ମାଟିକୁ ବୁଝନ୍ତୁ</h2>
+                    <p class="sh-subtitle" data-en="Know Your Soil Better And Improve Your Crop Productivity." data-or="ଆପଣଙ୍କ ମାଟିକୁ ଭଲଭାବେ ଜାଣନ୍ତୁ ଏବଂ ଫସଲ ଉତ୍ପାଦନ ବଢ଼ାନ୍ତୁ।">ଆପଣଙ୍କ ମାଟିକୁ ଭଲଭାବେ ଜାଣନ୍ତୁ ଏବଂ ଫସଲ ଉତ୍ପାଦନ ବଢ଼ାନ୍ତୁ।</p>
+                </header>
+
+                <div class="sh-layout">
+                    <!-- Left Panel (35%) -->
+                    <form id="sh-form" class="sh-form-card" novalidate>
+                        <div class="sh-form-fields">
+                            <div class="sh-field">
+                                <label for="sh-soil-type" data-en="Soil Type" data-or="ମାଟି ପ୍ରକାର">ମାଟି ପ୍ରକାର</label>
+                                <select id="sh-soil-type" name="soilType" required></select>
+                            </div>
+
+                            <div class="sh-field">
+                                <label for="sh-ph-input" data-en="Soil pH Level (Optional)" data-or="ମାଟିର pH ସ୍ତର (ଇଚ୍ଛାଧୀନ)">ମାଟିର pH ସ୍ତର (ଇଚ୍ଛାଧୀନ)</label>
+                                <input
+                                    id="sh-ph-input"
+                                    name="soilPh"
+                                    type="number"
+                                    min="0"
+                                    max="14"
+                                    step="0.1"
+                                    inputmode="decimal"
+                                    placeholder="e.g. 6.5 (Optional)"
+                                    aria-describedby="sh-ph-error"
+                                />
+                                <small id="sh-ph-error" class="sh-inline-error" role="alert"></small>
+                            </div>
+
+                            <div class="sh-field">
+                                <label for="sh-organic" data-en="Organic Matter Level" data-or="ଜୈବିକ ପଦାର୍ଥ ସ୍ତର">ଜୈବିକ ପଦାର୍ଥ ସ୍ତର</label>
+                                <select id="sh-organic" name="organic" required></select>
+                            </div>
+
+                            <div class="sh-field">
+                                <label for="sh-irrigation" data-en="Irrigation Type" data-or="ଜଳସେଚନ ପ୍ରକାର">ଜଳସେଚନ ପ୍ରକାର</label>
+                                <select id="sh-irrigation" name="irrigation" required></select>
+                            </div>
+                        </div>
+
+                        <p id="sh-form-error" class="sh-form-error" role="alert"></p>
+
+                        <div class="sh-actions">
+                            <button type="submit" id="sh-analyze-btn" class="sh-btn sh-btn--primary" data-en="Analyze Soil" data-or="ମାଟି ବିଶ୍ଳେଷଣ କରନ୍ତୁ">ମାଟି ବିଶ୍ଳେଷଣ କରନ୍ତୁ</button>
+                            <button type="button" id="sh-book-btn" class="sh-btn sh-btn--outline" data-en="Test Your Soil" data-or="ମାଟି ପରୀକ୍ଷା କରନ୍ତୁ">ମାଟି ପରୀକ୍ଷା କରନ୍ତୁ</button>
+                        </div>
+                    </form>
+
+                    <!-- Right Panel (65%) -->
+                    <div class="sh-right-panel">
+                        <!-- Initial State Before Analysis -->
+                        <div id="sh-initial-state" class="sh-initial-card">
+                            <div class="sh-initial-media">
+                                <img src="assets/images/soil-health-tips.jpg" width="1448" height="1086" alt="Agricultural Soil Examination" loading="lazy" decoding="async" />
+                            </div>
+                            <div class="sh-initial-caption">
+                                <h3 data-en="Enter Your Soil Details To View Recommendations." data-or="ପରାମର୍ଶ ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ମାଟି ବିବରଣୀ ଦିଅନ୍ତୁ।">ପରାମର୍ଶ ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ମାଟି ବିବରଣୀ ଦିଅନ୍ତୁ।</h3>
+                            </div>
+                        </div>
+
+                        <!-- Soil Analysis Results -->
+                        <div id="sh-results" class="sh-results" tabindex="-1" aria-live="polite" hidden></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ==========================================
+         COMPACT SOIL TESTING BOOKING MODAL (FRONTEND ONLY)
+         Purpose: 4-field booking request & mutual-exclusive confirmation preview
+    ========================================== -->
+    <div id="sh-modal" class="sh-modal" role="dialog" aria-modal="true" aria-labelledby="sh-modal-title" hidden>
+        <div class="sh-modal-backdrop" data-close-modal="true"></div>
+        <div class="sh-modal-dialog">
+            <button type="button" id="sh-modal-close" class="sh-modal-close" aria-label="Close Booking Modal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+
+            <!-- View 1: 4-Field Booking Form -->
+            <div id="sh-modal-form-view">
+                <h3 id="sh-modal-title" class="sh-modal-title" data-en="Booking For Soil Test" data-or="ମାଟି ପରୀକ୍ଷା ପାଇଁ ବୁକିଂ">ମାଟି ପରୀକ୍ଷା ପାଇଁ ବୁକିଂ</h3>
+
+                <form id="sh-booking-form" novalidate>
+                    <div class="sh-modal-field">
+                        <label for="sh-book-name"><span data-en="Full Name" data-or="ସମ୍ପୂର୍ଣ୍ଣ ନାମ">ସମ୍ପୂର୍ଣ୍ଣ ନାମ</span> <abbr title="Required">*</abbr></label>
+                        <input id="sh-book-name" name="fullName" type="text" autocomplete="name" maxlength="80" required />
+                        <small class="sh-inline-error" id="sh-err-name" role="alert"></small>
+                    </div>
+
+                    <div class="sh-modal-field">
+                        <label for="sh-book-district"><span data-en="District" data-or="ଜିଲ୍ଲା">ଜିଲ୍ଲା</span> <abbr title="Required">*</abbr></label>
+                        <select id="sh-book-district" name="district" required></select>
+                        <small class="sh-inline-error" id="sh-err-district" role="alert"></small>
+                    </div>
+
+                    <div class="sh-modal-field">
+                        <label for="sh-book-location-search"><span data-en="Village / Town" data-or="ଗ୍ରାମ / ସହର">ଗ୍ରାମ / ସହର</span> <abbr title="Required">*</abbr></label>
+                        <div class="sh-combo" id="sh-combo">
+                            <input
+                                id="sh-book-location-search"
+                                type="text"
+                                role="combobox"
+                                autocomplete="off"
+                                aria-expanded="false"
+                                aria-controls="sh-book-location-list"
+                                aria-autocomplete="list"
+                                placeholder="Select Village / Town"
+                                disabled
+                            />
+                            <svg class="sh-combo-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                            <ul id="sh-book-location-list" class="sh-combo-list" role="listbox" hidden></ul>
+                        </div>
+                        <div id="sh-book-other-wrap" class="sh-other-wrap" hidden>
+                            <input id="sh-book-other" name="otherLocation" type="text" maxlength="80" placeholder="Enter Village Or Town Name" disabled />
+                        </div>
+                        <small class="sh-inline-error" id="sh-err-location" role="alert"></small>
+                    </div>
+
+                    <div class="sh-modal-field">
+                        <label for="sh-book-mobile"><span data-en="Contact Number" data-or="ଯୋଗାଯୋଗ ନମ୍ବର">ଯୋଗାଯୋଗ ନମ୍ବର</span> <abbr title="Required">*</abbr></label>
+                        <div class="sh-phone-group">
+                            <span class="sh-phone-prefix" aria-hidden="true">+91</span>
+                            <input
+                                id="sh-book-mobile"
+                                name="mobile"
+                                type="tel"
+                                inputmode="numeric"
+                                autocomplete="tel-national"
+                                maxlength="10"
+                                pattern="[6-9][0-9]{9}"
+                                placeholder="10-Digit Mobile Number"
+                                required
+                            />
+                        </div>
+                        <small class="sh-inline-error" id="sh-err-mobile" role="alert"></small>
+                    </div>
+
+                    <button type="submit" id="sh-submit-booking" class="sh-btn sh-btn--primary sh-btn--full" data-en="Submit" data-or="ଦାଖଲ କରନ୍ତୁ">ଦାଖଲ କରନ୍ତୁ</button>
+                </form>
+            </div>
+
+            <!-- View 2: Frontend Confirmation Preview -->
+            <div id="sh-modal-preview-view" class="sh-modal-preview" hidden aria-hidden="true">
+                <svg class="sh-preview-svg" viewBox="0 0 360 220" fill="none" aria-hidden="true">
+                    <defs>
+                        <clipPath id="sh-prev-clip">
+                            <rect x="6" y="6" width="348" height="208" rx="18" />
+                        </clipPath>
+                        <linearGradient id="sh-prev-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#EAF2E7" />
+                            <stop offset="100%" stop-color="#F7F5EE" />
+                        </linearGradient>
+                    </defs>
+                    <g clip-path="url(#sh-prev-clip)">
+                        <rect x="6" y="6" width="348" height="208" fill="url(#sh-prev-sky)" />
+                        <!-- Background Field Terraces & Trees -->
+                        <path d="M6 144Q92 122 186 138T354 128V214H6Z" fill="#D4E2C8" />
+                        <path d="M6 164Q154 146 354 162V214H6Z" fill="#9BB67D" />
+                        <path d="M6 184Q180 175 354 184V214H6Z" fill="#7D5838" />
+                        <path d="M294 128V96M282 104Q294 86 306 104" stroke="#537A42" stroke-width="4" stroke-linecap="round" />
+                        <circle cx="294" cy="96" r="14" fill="#6D9754" />
+                        <circle cx="310" cy="103" r="11" fill="#5B8646" />
+
+                        <!-- Field Testing Table / Crate -->
+                        <rect x="138" y="140" width="84" height="44" rx="5" fill="#EDE4CF" stroke="#6E4E33" stroke-width="2" />
+                        <line x1="145" y1="140" x2="145" y2="184" stroke="#8C6747" stroke-width="3" />
+                        <line x1="215" y1="140" x2="215" y2="184" stroke="#8C6747" stroke-width="3" />
+
+                        <!-- Soil Testing Kit Case & Sample Container On Table -->
+                        <rect x="150" y="124" width="34" height="16" rx="3" fill="#1F3623" />
+                        <path d="M161 124V119H173V124" stroke="#1F3623" stroke-width="2.2" />
+                        <rect x="156" y="130" width="22" height="4" rx="1.5" fill="#F4A900" />
+                        <!-- Soil Sample Container -->
+                        <rect x="192" y="120" width="19" height="20" rx="3" fill="#FFFFFF" stroke="#4D5D4B" stroke-width="1.8" />
+                        <rect x="195" y="127" width="13" height="10" rx="1.5" fill="#6B4423" />
+                        <rect x="194" y="116" width="15" height="4" rx="1.5" fill="#B85D19" />
+
+                        <!-- Farmer (Left, Natural Proportions) -->
+                        <g stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Legs & Footwear -->
+                            <path d="M88 134L84 182M108 134L112 182" stroke="#4A5548" stroke-width="9" />
+                            <path d="M80 183H90M108 183H118" stroke="#3B2E24" stroke-width="4" />
+                            <!-- Dhoti / Trouser Top -->
+                            <path d="M81 124H115L117 148H79Z" fill="#EFE8D4" stroke="#B6AB8F" stroke-width="1.4" />
+                            <!-- Kurta & Shoulder Gamucha -->
+                            <path d="M80 76Q98 73 116 76L121 124H75Z" fill="#FFFDF7" stroke="#C5BDAA" stroke-width="1.4" />
+                            <path d="M84 76L104 122L112 119L95 75Z" fill="#B85D19" />
+                            <!-- Extended Arm Examining Sample -->
+                            <path d="M115 84L138 106L154 108" stroke="#A66544" stroke-width="7.5" />
+                            <path d="M79 84L70 112L80 120" stroke="#A66544" stroke-width="7" />
+                            <!-- Neck & Natural Head + Turban -->
+                            <rect x="93" y="65" width="9" height="12" rx="4" fill="#9E5E3E" />
+                            <ellipse cx="98" cy="54" rx="11" ry="13" fill="#A66544" />
+                            <path d="M86 50Q90 36 106 38Q114 40 111 50Z" fill="#C9732B" />
+                            <path d="M87 46Q99 41 110 46" stroke="#F4A900" stroke-width="3" />
+                            <circle cx="103" cy="53" r="1.4" fill="#2A241E" />
+                        </g>
+
+                        <!-- Agricultural Field Officer (Right, Natural Proportions) -->
+                        <g stroke-linecap="round" stroke-linejoin="round">
+                            <!-- Trousers & Boots -->
+                            <path d="M250 132L246 182M268 132L272 182" stroke="#2D3E31" stroke-width="9" />
+                            <path d="M240 183H250M268 183H278" stroke="#252422" stroke-width="4.5" />
+                            <!-- Field Vest Over Shirt -->
+                            <path d="M240 74Q259 71 278 74L282 132H236Z" fill="#5D7E52" />
+                            <path d="M251 74L259 94L267 74Z" fill="#FFFFFF" />
+                            <rect x="242" y="100" width="12" height="14" rx="2" fill="#46633D" />
+                            <rect x="264" y="100" width="12" height="14" rx="2" fill="#46633D" />
+                            <!-- Arm Holding Clipboard & Sample Bottle -->
+                            <path d="M240 82L222 104L211 108" stroke="#B07152" stroke-width="7.5" />
+                            <path d="M278 82L286 110L272 118" stroke="#B07152" stroke-width="7" />
+                            <!-- Clipboard -->
+                            <rect x="248" y="102" width="22" height="26" rx="3" fill="#FFFDF7" stroke="#6E4E33" stroke-width="1.8" />
+                            <line x1="252" y1="109" x2="266" y2="109" stroke="#9BB67D" stroke-width="2" />
+                            <line x1="252" y1="115" x2="264" y2="115" stroke="#9BB67D" stroke-width="2" />
+                            <!-- Neck & Natural Head -->
+                            <rect x="254" y="63" width="9" height="12" rx="4" fill="#A66748" />
+                            <ellipse cx="259" cy="52" rx="11" ry="13" fill="#B07152" />
+                            <path d="M248 49Q250 37 264 38Q271 41 270 49Q260 44 248 49Z" fill="#2A2623" />
+                            <circle cx="253" cy="51" r="1.4" fill="#2A241E" />
+                        </g>
+                    </g>
+                </svg>
+
+                <h3 class="sh-preview-title" data-en="Soil Test Request Preview" data-or="ମାଟି ପରୀକ୍ଷା ଅନୁରୋଧ ପୂର୍ବାବଲୋକନ">ମାଟି ପରୀକ୍ଷା ଅନୁରୋଧ ପୂର୍ବାବଲୋକନ</h3>
+                <p class="sh-preview-text" data-en="Our Team Will Contact You Once Online Booking Services Are Available." data-or="ଅନଲାଇନ୍ ବୁକିଂ ସେବା ଉପଲବ୍ଧ ହେଲେ ଆମ ଟିମ୍ ଆପଣଙ୍କ ସହ ଯୋଗାଯୋଗ କରିବ।">ଅନଲାଇନ୍ ବୁକିଂ ସେବା ଉପଲବ୍ଧ ହେଲେ ଆମ ଟିମ୍ ଆପଣଙ୍କ ସହ ଯୋଗାଯୋଗ କରିବ।</p>
+                <p class="sh-preview-note" data-en="Your Details Have Not Been Submitted Yet." data-or="ଆପଣଙ୍କ ବିବରଣୀ ଏପର୍ଯ୍ୟନ୍ତ ଦାଖଲ ହୋଇନାହିଁ।">ଆପଣଙ୍କ ବିବରଣୀ ଏପର୍ଯ୍ୟନ୍ତ ଦାଖଲ ହୋଇନାହିଁ।</p>
+
+                <button type="button" id="sh-modal-done" class="sh-btn sh-btn--primary sh-btn--full" data-en="Done" data-or="ସମ୍ପୂର୍ଣ୍ଣ ହେଲା">ସମ୍ପୂର୍ଣ୍ଣ ହେଲା</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer" id="footer">
+        <svg class="footer-botanical footer-botanical-left" viewBox="0 0 180 180" aria-hidden="true"><path d="M18 164C52 90 94 47 166 16M47 132C31 107 34 79 59 64c8 28 1 52-12 68ZM83 94c-3-28 12-49 40-57 1 28-13 48-40 57ZM111 61c4-24 22-38 45-39-3 22-19 37-45 39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <svg class="footer-botanical footer-botanical-right" viewBox="0 0 180 180" aria-hidden="true"><path d="M162 16C128 90 86 133 14 164M133 48c16 25 13 53-12 68-8-28-1-52 12-68ZM97 86c3 28-12 49-40 57-1-28 13-48 40-57ZM69 119c-4 24-22 38-45 39 3-22 19-37 45-39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <div class="container footer-grid">
+            <div class="footer-col footer-brand-col">
+                <a class="footer-brand-lockup" href="home.html" aria-label="ମୋ କୃଷି — Mo Krushi"><img loading="lazy" src="assets/images/logo.png" alt="ମୋ କୃଷି | Mo Krushi" class="footer-logo" id="footerLogo"><strong data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</strong></a>
+                <p class="footer-intro" data-or="ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।" data-en="Trusted Agricultural Knowledge, Data, And Digital Support In The Local Language For Odisha's Farmers.">ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।</p>
+                <form class="footer-subscribe" action="#footer" aria-label="Newsletter Subscription">
+                    <input type="email" placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-or-placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-en-placeholder="Enter Your Email" aria-label="Enter Your Email">
+                    <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z"></path><path d="m10.5 13.5 4-4"></path></svg></button>
+                </form>
+                <!-- Update YouTube & Instagram URLs once Mo Krushi channels are created -->
+                <div class="footer-social" aria-label="Social Media">
+                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
+                        </svg>
+                    </a>
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଉପଯୋଗୀ ଲିଙ୍କ୍" data-en="Useful Links">ଉପଯୋଗୀ ଲିଙ୍କ୍</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
+                    <li><a href="about.html" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
+                    <li><a href="features.html" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                    <li><a href="product.html" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
+                    <li><a href="farming-data.html" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
+                    <li><a href="news.html" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                    <li><a href="contact.html" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଆମର ସମ୍ବାଦ" data-en="Our News">ଆମର ସମ୍ବାଦ</h3>
+                <div class="footer-news-list">
+                    <a href="news.html" class="footer-news-item"><img loading="lazy" src="assets/images/hero-paddy.jpg" alt="Paddy Field"><span><time>10 December, 2026</time><strong data-or="ଧାନ ଚାଷ ପାଇଁ ଋତୁକାଳୀନ ପରାମର୍ଶ" data-en="Seasonal Guidance For Stronger Paddy Cultivation">ଧାନ ଚାଷ ପାଇଁ ଋତୁକାଳୀନ ପରାମର୍ଶ</strong></span></a>
+                    <a href="news.html" class="footer-news-item"><img loading="lazy" src="assets/images/intro-farmer.jpg" alt="Odisha Farmer"><span><time>04 December, 2026</time><strong data-or="ମାଣ୍ଡିଆ ଚାଷ ଓ ବଜାର ସୂଚନା" data-en="Mandia Cultivation And Market Updates">ମାଣ୍ଡିଆ ଚାଷ ଓ ବଜାର ସୂଚନା</strong></span></a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3 data-or="ଯୋଗାଯୋଗ କରନ୍ତୁ" data-en="Contact Us">ଯୋଗାଯୋଗ କରନ୍ତୁ</h3>
+                <div class="footer-contact-list">
+                    <a href="mailto:amakrushi15@gmail.com" class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+                        </span>
+                        <span><small>Email Us:</small><strong>amakrushi15@gmail.com</strong></span>
+                    </a>
+                    <div class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        </span>
+                        <span>
+                            <small data-or="ଠିକଣା:" data-en="Location:">ଠିକଣା:</small>
+                            <a href="https://www.google.com/maps/place/Software+Technology+Park+of+India+(STPI),+Jeypore/@18.8837177,82.5626579,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3aed005235860b:0x3226c86b491de4!8m2!3d18.8837177!4d82.5626579!16s%2Fg%2F11x6fbp4sr" target="_blank" rel="noopener noreferrer" class="footer-map-link" title="Open STPI Jayapur Location On Google Maps">
+                                <span class="footer-addr-line" data-or="ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪" data-en="Plot no 505/1597, Room No. 14">Plot no 505/1597, Room No. 14</span>
+                                <span class="footer-addr-line" data-or="ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର" data-en="Software Technology Park of India (STPI), Jayapur">Software Technology Park of India (STPI), Jayapur</span>
+                                <span class="footer-addr-line" data-or="କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩" data-en="Koraput, Odisha, 764003">Koraput, Odisha, 764003</span>
+                            </a>
+                        </span>
+                    </div>
+                    <a href="tel:+919438754108" class="footer-contact-item">
+                        <span class="footer-contact-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                        </span>
+                        <span><small>Phone:</small><strong>+91 9438754108</strong></span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-grid">
+                <div class="footer-copy-brand">
+                    <span class="footer-copy-year">© 2026</span>
+                    <img loading="lazy" src="assets/images/logo.png" alt="Mo Krushi" class="footer-copy-logo" />
+                    <span class="footer-copy-name" data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</span>
+                </div>
+                <p class="footer-copy-center"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Swiftrise Solution Pvt. Ltd.</a> All Rights Reserved.</p>
+                <div class="footer-credit">
+                    <span data-en="Developed By" data-or="ବିକାଶ କରିଛି">ବିକାଶ କରିଛି</span>
+                    <a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer" data-en="Swiftrise Solution Pvt. Ltd." data-or="ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍">ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="home.js" defer></script>
+    <script src="inner-hero.js" defer></script>
+    <script src="odisha-districts.js" defer></script>
+    <script src="soil-health-tips.js" defer></script>
+</body>
+</html>

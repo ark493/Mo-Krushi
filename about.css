@@ -862,8 +862,9 @@ html.hero-image-missing .about-page .about-hero-bg { background-image: url("asse
     margin-bottom: 16px;
 }
 
-.about-page .about-cta-text {
-    color: rgba(255, 255, 255, 0.9);
+.about-page .about-cta .about-cta-text {
+    color: #000000;
+    text-shadow: none;
     font-size: 1.04rem;
     line-height: 1.85;
     margin: 0 auto 30px;

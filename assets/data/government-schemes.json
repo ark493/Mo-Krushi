@@ -1,0 +1,317 @@
+{
+  "verificationDate": "2026-12-17",
+  "verificationDateEn": "17 December 2026",
+  "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬",
+  "schemes": [
+    {
+      "id": "pm-kisan",
+      "nameEn": "PM-KISAN (Pradhan Mantri Kisan Samman Nidhi)",
+      "nameOr": "ପିଏମ୍-କିଷାନ (ପ୍ରଧାନମନ୍ତ୍ରୀ କିଷାନ ସମ୍ମାନ ନିଧି)",
+      "searchTerms": "pm kisan samman nidhi central income support 6000",
+      "category": "financial",
+      "categoryEn": "Financial Assistance",
+      "categoryOr": "ଆର୍ଥିକ ସହାୟତା",
+      "statusEn": "Active Central Sector Scheme",
+      "statusOr": "ସକ୍ରିୟ କେନ୍ଦ୍ରୀୟ ଯୋଜନା",
+      "descriptionEn": "Central Government Income Support For Eligible Landholding Farmer Families Across India.",
+      "descriptionOr": "ଯୋଗ୍ୟ ଜମିମାଲିକ କୃଷକ ପରିବାରଙ୍କ ପାଇଁ କେନ୍ଦ୍ର ସରକାରଙ୍କ ବାର୍ଷିକ ଆର୍ଥିକ ସହାୟତା ଯୋଜନା।",
+      "benefitsEn": [
+        "₹6,000 Annual Income Support",
+        "Three Equal Installments Of ₹2,000",
+        "Direct Benefit Transfer To Bank Accounts"
+      ],
+      "benefitsOr": [
+        "ବାର୍ଷିକ ₹୬,୦୦୦ ଆର୍ଥିକ ସହାୟତା",
+        "ତିନୋଟି କିସ୍ତିରେ ₹୨,୦୦୦ ଲେଖାଏଁ",
+        "ବ୍ୟାଙ୍କ ଖାତାକୁ ସିଧାସଳଖ DBT ହସ୍ତାନ୍ତର"
+      ],
+      "eligibilityEn": [
+        "Landholding Farmer Families (Husband, Wife, And Minor Children) Owning Cultivable Land In State Land Records.",
+        "Mandatory e-KYC And Aadhaar-Seeded Bank Account Required To Receive Installments.",
+        "Higher-Income Exclusion Categories Apply (Institutional Landholders, Constitutional Post Holders, Present Or Former MPs And MLAs, Government Officers Except Group D/MTS, Pensioners Drawing ₹10,000 Or More Per Month, Income Tax Payers, And Registered Professionals)."
+      ],
+      "eligibilityOr": [
+        "ରାଜ୍ୟ ଜମି ରେକର୍ଡରେ ଚାଷଜମି ଥିବା କୃଷକ ପରିବାର (ସ୍ୱାମୀ, ସ୍ତ୍ରୀ ଓ ନାବାଳକ ସନ୍ତାନ) ଯୋଗ୍ୟ।",
+        "କିସ୍ତି ପାଇବା ପାଇଁ ବାଧ୍ୟତାମୂଳକ e-KYC ଏବଂ ଆଧାର-ଲିଙ୍କ୍ ବ୍ୟାଙ୍କ ଖାତା ଆବଶ୍ୟକ।",
+        "ଉଚ୍ଚ-ଆୟ ବର୍ଗ (ସଂସ୍ଥାଗତ ଜମିମାଲିକ, ସାମ୍ବିଧାନିକ ପଦାଧିକାରୀ, ସାଂସଦ/ବିଧାୟକ, ସରକାରୀ କର୍ମଚାରୀ — ଗ୍ରୁପ୍ D/MTS ବ୍ୟତୀତ, ₹୧୦,୦୦୦+ ମାସିକ ପେନସନଭୋଗୀ, ଆୟକରଦାତା ଓ ପଞ୍ଜୀକୃତ ପେସାଦାର) ଏଥିରୁ ବାଦ୍ ପଡ଼ନ୍ତି।"
+      ],
+      "documentsEn": [
+        "Aadhaar Card (With Mandatory e-KYC)",
+        "Land Ownership Records (RoR / Patta)",
+        "Aadhaar-Linked Bank Account Passbook",
+        "Mobile Number Linked With Aadhaar"
+      ],
+      "documentsOr": [
+        "ଆଧାର କାର୍ଡ (ବାଧ୍ୟତାମୂଳକ e-KYC ସହିତ)",
+        "ଜମି ମାଲିକାନା ଦସ୍ତାବିଜ (ପଟ୍ଟା / RoR)",
+        "ଆଧାର-ଲିଙ୍କ୍ ବ୍ୟାଙ୍କ ପାସବୁକ୍",
+        "ଆଧାର ସହିତ ସଂଯୁକ୍ତ ମୋବାଇଲ୍ ନମ୍ବର"
+      ],
+      "howToApplyEn": [
+        "Visit The Official PM-KISAN Portal Or Approach Your Nearest Common Service Centre (CSC) Or State Nodal Officer.",
+        "Complete New Farmer Registration And Verify Land Record Particulars.",
+        "Complete Mandatory e-KYC Online Via OTP Or Biometrically At A CSC."
+      ],
+      "howToApplyOr": [
+        "ସରକାରୀ PM-KISAN ପୋର୍ଟାଲ୍ ପରିଦର୍ଶନ କରନ୍ତୁ କିମ୍ବା ନିକଟସ୍ଥ କମନ୍ ସର୍ଭିସ୍ ସେଣ୍ଟର (CSC) ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+        "ନୂତନ କୃଷକ ପଞ୍ଜୀକରଣ କରି ଜମି ରେକର୍ଡ ତଥ୍ୟ ଯାଞ୍ଚ କରନ୍ତୁ।",
+        "OTP ମାଧ୍ୟମରେ ଅନଲାଇନ୍ କିମ୍ବା CSC ରେ ବାୟୋମେଟ୍ରିକ୍ e-KYC ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ।"
+      ],
+      "officialWebsite": "https://pmkisan.gov.in/",
+      "sourceNameEn": "PM-KISAN Official Portal & Press Information Bureau (PIB)",
+      "sourceNameOr": "ପିଏମ୍-କିଷାନ ସରକାରୀ ପୋର୍ଟାଲ୍ ଓ PIB",
+      "sourceUrl": "https://pmkisan.gov.in/",
+      "verificationDate": "2026-12-17",
+      "verificationDateEn": "17 December 2026",
+      "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬"
+    },
+    {
+      "id": "cm-kisan-odisha",
+      "nameEn": "CM-KISAN Yojana (Formerly KALIA)",
+      "nameOr": "ସିଏମ୍-କିଷାନ ଯୋଜନା (ପୂର୍ବରୁ କାଳିଆ)",
+      "searchTerms": "cm-kisan cm kisan kalia krushak assistance odisha state scheme 4000 12500",
+      "category": "financial",
+      "categoryEn": "Financial Assistance",
+      "categoryOr": "ଆର୍ଥିକ ସହାୟତା",
+      "statusEn": "Active State Scheme (Replaced KALIA)",
+      "statusOr": "ସକ୍ରିୟ ରାଜ୍ୟ ଯୋଜନା (କାଳିଆର ନୂତନ ରୂପ)",
+      "descriptionEn": "Government Of Odisha Income And Livelihood Assistance Replacing Earlier KALIA Yojana For Eligible Farmers And Landless Agricultural Households.",
+      "descriptionOr": "ଓଡ଼ିଶାର ଯୋଗ୍ୟ କ୍ଷୁଦ୍ର ଓ ନାମମାତ୍ର ଚାଷୀ ଏବଂ ଭୂମିହୀନ କୃଷି ପରିବାରଙ୍କ ପାଇଁ ପୂର୍ବତନ କାଳିଆ ଯୋଜନାର ସ୍ଥାନରେ ଲାଗୁ ରାଜ୍ୟ ସରକାରୀ ସହାୟତା ଯୋଜନା।",
+      "benefitsEn": [
+        "₹4,000 Annual Assistance For Eligible Farmers",
+        "Two ₹2,000 Installments (Akshaya Tritiya & Nuakhai)",
+        "₹12,500 Support For Landless Agricultural Households"
+      ],
+      "benefitsOr": [
+        "ଯୋଗ୍ୟ ଚାଷୀଙ୍କୁ ବାର୍ଷିକ ₹୪,୦୦୦ ସହାୟତା",
+        "ଅକ୍ଷୟ ତୃତୀୟା ଓ ନୂଆଖାଇରେ ₹୨,୦୦୦ ଲେଖାଏଁ ଦୁଇଟି କିସ୍ତି",
+        "ଭୂମିହୀନ କୃଷି ପରିବାରଙ୍କୁ ₹୧୨,୫୦୦ ଜୀବିକା ସହାୟତା"
+      ],
+      "eligibilityEn": [
+        "Small And Marginal Farmers Residing In Odisha Who Meet State Department Exclusion And Land Criteria.",
+        "Landless Agricultural Households Engaged In Allied Agricultural Livelihoods As Notified By Odisha Government.",
+        "Note: Earlier KALIA Yojana Was Restructured And Renamed As CM-KISAN Yojana In Odisha."
+      ],
+      "eligibilityOr": [
+        "ରାଜ୍ୟ ସରକାରଙ୍କ ମାନଦଣ୍ଡ ପୂରଣ କରୁଥିବା ଓଡ଼ିଶାର ଯୋଗ୍ୟ କ୍ଷୁଦ୍ର ଓ ନାମମାତ୍ର ଚାଷୀ।",
+        "କୃଷି ସମ୍ପର୍କିତ ଜୀବିକାରେ ନିୟୋଜିତ ଯୋଗ୍ୟ ଭୂମିହୀନ କୃଷି ପରିବାର।",
+        "ସୂଚନା: ପୂର୍ବତନ କାଳିଆ ଯୋଜନାକୁ ପୁନର୍ଗଠନ କରି ଓଡ଼ିଶାରେ ସିଏମ୍-କିଷାନ ଯୋଜନା ନାମରେ ନାମିତ କରାଯାଇଛି।"
+      ],
+      "documentsEn": [
+        "Aadhaar Card",
+        "Aadhaar-Seeded Bank Account Passbook",
+        "Land Records / Ration Card As Applicable",
+        "Registered Mobile Number For Status Verification"
+      ],
+      "documentsOr": [
+        "ଆଧାର କାର୍ଡ",
+        "ଆଧାର-ଲିଙ୍କ୍ ବ୍ୟାଙ୍କ ଖାତା ପାସବୁକ୍",
+        "ଜମି ରେକର୍ଡ / ରାସନ୍ କାର୍ଡ (ପ୍ରଯୁଜ୍ୟ ଅନୁସାରେ)",
+        "ତଥ୍ୟ ଯାଞ୍ଚ ପାଇଁ ପଞ୍ଜୀକୃତ ମୋବାଇଲ୍ ନମ୍ବର"
+      ],
+      "howToApplyEn": [
+        "Visit The Official CM-KISAN Odisha Portal To Check Beneficiary Lists And Application Options.",
+        "Submit e-KYC Or Grievance Updates Through The Portal Or Nearest Gram Panchayat / Krushi Kendra.",
+        "Contact The Odisha Krushi Samrudhi Toll-Free Helpline 155333 For Assistance."
+      ],
+      "howToApplyOr": [
+        "ହିତାଧିକାରୀ ତାଲିକା ଓ ଆବେଦନ ସୂଚନା ପାଇଁ CM-KISAN ଓଡ଼ିଶା ସରକାରୀ ପୋର୍ଟାଲ୍ ଦେଖନ୍ତୁ।",
+        "ପୋର୍ଟାଲ୍ କିମ୍ବା ନିକଟସ୍ଥ ଗ୍ରାମ ପଞ୍ଚାୟତ / କୃଷି କେନ୍ଦ୍ରରେ e-KYC ଓ ଅଭିଯୋଗ ସଂଶୋଧନ କରନ୍ତୁ।",
+        "ସହାୟତା ପାଇଁ ଓଡ଼ିଶା କୃଷି ସମୃଦ୍ଧି ଟୋଲ୍-ଫ୍ରି ହେଲ୍ପଲାଇନ୍ ୧୫୫୩୩୩ ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।"
+      ],
+      "officialWebsite": "https://cmkisan.odisha.gov.in/",
+      "sourceNameEn": "CM-KISAN Odisha & Department Of Agriculture, Odisha",
+      "sourceNameOr": "ସିଏମ୍-କିଷାନ ଓଡ଼ିଶା ଓ ଓଡ଼ିଶା କୃଷି ବିଭାଗ",
+      "sourceUrl": "https://cmkisan.odisha.gov.in/",
+      "verificationDate": "2026-12-17",
+      "verificationDateEn": "17 December 2026",
+      "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬"
+    },
+    {
+      "id": "pmfby",
+      "nameEn": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
+      "nameOr": "ପ୍ରଧାନମନ୍ତ୍ରୀ ଫସଲ ବୀମା ଯୋଜନା (PMFBY)",
+      "searchTerms": "pmfby pradhan mantri fasal bima yojana crop insurance premium",
+      "category": "insurance",
+      "categoryEn": "Insurance",
+      "categoryOr": "ଫସଲ ବୀମା",
+      "statusEn": "Active Crop Insurance Scheme",
+      "statusOr": "ସକ୍ରିୟ ଫସଲ ବୀମା ଯୋଜନା",
+      "descriptionEn": "Voluntary Crop Insurance Scheme Supporting Farmers Against Covered Natural Crop Losses In Notified Areas.",
+      "descriptionOr": "ଅଧିସୂଚିତ ଅଞ୍ଚଳରେ ପ୍ରାକୃତିକ ବିପର୍ଯ୍ୟୟ ଜନିତ ଫସଲ କ୍ଷତିରୁ ଚାଷୀଙ୍କୁ ଆର୍ଥିକ ସୁରକ୍ଷା ଦେଉଥିବା ସ୍ୱେଚ୍ଛାକୃତ ବୀମା ଯୋଜନା।",
+      "benefitsEn": [
+        "Coverage For Covered Crop Losses",
+        "Farmer Premium Capped At 2% Kharif / 1.5% Rabi",
+        "5% Cap For Annual Commercial & Horticulture Crops"
+      ],
+      "benefitsOr": [
+        "ନିର୍ଦ୍ଧାରିତ ପ୍ରାକୃତିକ କ୍ଷତି ପାଇଁ ବୀମା ସୁରକ୍ଷା",
+        "ଚାଷୀ ପ୍ରିମିୟମ୍ ଖରିଫ ୨% ଓ ରବି ୧.୫% ମଧ୍ୟରେ ସୀମିତ",
+        "ବାର୍ଷିକ ବାଣିଜ୍ୟିକ ଓ ଉଦ୍ୟାନ ଫସଲ ପାଇଁ ୫% ସୀମା"
+      ],
+      "eligibilityEn": [
+        "All Farmers Including Sharecroppers And Tenant Farmers Cultivating Notified Crops In Notified Areas.",
+        "Enrollment Is Voluntary For Both Loanee And Non-Loanee Farmers.",
+        "Claim Eligibility And Settlement Follow Official Policy Cut-Off Dates And Yield/Loss Assessment Guidelines."
+      ],
+      "eligibilityOr": [
+        "ଅଧିସୂଚିତ ଅଞ୍ଚଳରେ ଅଧିସୂଚିତ ଫସଲ ଚାଷ କରୁଥିବା ସମସ୍ତ ଚାଷୀ (ଭାଗଚାଷୀ ଓ ଲିଜ୍ ଚାଷୀଙ୍କ ସମେତ) ଯୋଗ୍ୟ।",
+        "ଋଣ ନେଇଥିବା ଏବଂ ଋଣ ନନେଇଥିବା ଉଭୟ ଚାଷୀଙ୍କ ପାଇଁ ପଞ୍ଜୀକରଣ ସ୍ୱେଚ୍ଛାକୃତ।",
+        "କ୍ଷତିପୂରଣ ମଞ୍ଜୁରୀ ସରକାରୀ ନିୟମ, ସମୟସୀମା ଓ ଫସଲ କ୍ଷତି ମୂଲ୍ୟାଙ୍କନ ଉପରେ ନିର୍ଭର କରେ।"
+      ],
+      "documentsEn": [
+        "Aadhaar Card",
+        "Land Records (RoR / Patta) Or Valid Tenancy Agreement",
+        "Bank Account Passbook (Account & IFSC)",
+        "Sowing Declaration / Certificate & Photograph"
+      ],
+      "documentsOr": [
+        "ଆଧାର କାର୍ଡ",
+        "ଜମି ରେକର୍ଡ (ପଟ୍ଟା / RoR) କିମ୍ବା ବୈଧ ଭାଗଚାଷ ଚୁକ୍ତି",
+        "ବ୍ୟାଙ୍କ ଖାତା ପାସବୁକ୍ (ଖାତା ନମ୍ବର ଓ IFSC)",
+        "ବୁଣା ଘୋଷଣାପତ୍ର / ପ୍ରମାଣପତ୍ର ଓ ଫଟୋ"
+      ],
+      "howToApplyEn": [
+        "Apply Within Seasonal Cut-Off Dates Through The Official PMFBY Portal.",
+        "Farmers Can Also Enroll Via Empanelled Bank Branches, PACS, Or Common Service Centres (CSCs).",
+        "Check Odisha District Crop Notifications And Calculated Premium Before Enrolling."
+      ],
+      "howToApplyOr": [
+        "ଋତୁକାଳୀନ ଶେଷ ତାରିଖ ପୂର୍ବରୁ PMFBY ସରକାରୀ ପୋର୍ଟାଲ୍ ମାଧ୍ୟମରେ ଆବେଦନ କରନ୍ତୁ।",
+        "ନିକଟସ୍ଥ ବ୍ୟାଙ୍କ ଶାଖା, PACS କିମ୍ବା କମନ୍ ସର୍ଭିସ୍ ସେଣ୍ଟର (CSC) ଦ୍ୱାରା ମଧ୍ୟ ପଞ୍ଜୀକରଣ କରିପାରିବେ।",
+        "ପଞ୍ଜୀକରଣ ପୂର୍ବରୁ ଓଡ଼ିଶାର ଜିଲ୍ଲାୱାରୀ ଅଧିସୂଚିତ ଫସଲ ଓ ପ୍ରିମିୟମ୍ ହାର ଯାଞ୍ଚ କରନ୍ତୁ।"
+      ],
+      "officialWebsite": "https://pmfby.gov.in/",
+      "sourceNameEn": "National Crop Insurance Portal (PMFBY)",
+      "sourceNameOr": "ଜାତୀୟ ଫସଲ ବୀମା ପୋର୍ଟାଲ୍ (PMFBY)",
+      "sourceUrl": "https://pmfby.gov.in/",
+      "verificationDate": "2026-12-17",
+      "verificationDateEn": "17 December 2026",
+      "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬"
+    },
+    {
+      "id": "odisha-farm-mechanization",
+      "nameEn": "Odisha Farm Mechanization Subsidy Scheme (FM-DBT)",
+      "nameOr": "ଓଡ଼ିଶା କୃଷି ଯାନ୍ତ୍ରିକୀକରଣ ସବସିଡି ଯୋଜନା (FM-DBT)",
+      "searchTerms": "farm mechanization equipment machinery tractor tiller subsidy fmdbt sugam smam odisha",
+      "category": "equipment",
+      "categoryEn": "Equipment",
+      "categoryOr": "କୃଷି ଯନ୍ତ୍ରପାତି",
+      "statusEn": "Active State DBT Machinery Scheme",
+      "statusOr": "ସକ୍ରିୟ ରାଜ୍ୟ DBT ଯନ୍ତ୍ରପାତି ଯୋଜନା",
+      "descriptionEn": "Government Of Odisha Direct Benefit Transfer Financial Assistance For Eligible Agricultural Machinery, Implements, And Pumpsets.",
+      "descriptionOr": "ଯୋଗ୍ୟ କୃଷି ଯନ୍ତ୍ରପାତି, ଉପକରଣ ଓ ପମ୍ପସେଟ୍ କ୍ରୟ ପାଇଁ ଓଡ଼ିଶା ସରକାରଙ୍କ ସିଧାସଳଖ DBT ଆର୍ଥିକ ସହାୟତା ଯୋଜନା।",
+      "benefitsEn": [
+        "DBT Subsidy On Approved Farm Machinery",
+        "Supports Implements, Tillers & Pumpsets",
+        "Rates Vary By Machine, Category & Targets"
+      ],
+      "benefitsOr": [
+        "ଅନୁମୋଦିତ କୃଷି ଯନ୍ତ୍ରପାତିରେ DBT ସବସିଡି",
+        "ଟ୍ରାକ୍ଟର ଉପକରଣ, ପାୱାର ଟିଲର ଓ ପମ୍ପସେଟ୍ ସାମିଲ",
+        "ଯନ୍ତ୍ରପାତି, ବର୍ଗ ଓ ଜିଲ୍ଲା ଲକ୍ଷ୍ୟ ଅନୁସାରେ ସବସିଡି ହାର"
+      ],
+      "eligibilityEn": [
+        "Farmers Registered With Valid Identity And Land Particulars In Odisha Within Notified District/Sub-Division Target Windows.",
+        "Equipment Must Be Listed Under State Level Technical Committee (SLTC) Approved Models Purchased From Authorized Dealers.",
+        "Subsidy Percentages Differ By Machine Type, Farmer Category, And Active Scheme Guidelines."
+      ],
+      "eligibilityOr": [
+        "ଅଧିସୂଚିତ ଜିଲ୍ଲା/ଉପଖଣ୍ଡ ଲକ୍ଷ୍ୟ ସମୟସୀମା ମଧ୍ୟରେ ବୈଧ ପରିଚୟ ଓ ଜମି ତଥ୍ୟ ଥିବା ଓଡ଼ିଶାର ଚାଷୀ।",
+        "SLTC ଦ୍ୱାରା ଅନୁମୋଦିତ ମଡେଲ୍ ଏବଂ ପଞ୍ଜୀକୃତ ଡିଲରଙ୍କଠାରୁ କ୍ରୟ ଆବଶ୍ୟକ।",
+        "ସବସିଡି ପ୍ରତିଶତ ଯନ୍ତ୍ରପାତି ପ୍ରକାର, ଚାଷୀ ବର୍ଗ ଓ ଯୋଜନା ନିୟମ ଅନୁସାରେ ଭିନ୍ନ ହୋଇଥାଏ।"
+      ],
+      "documentsEn": [
+        "Aadhaar Card Linked With Bank Account",
+        "Land Ownership / Farmer Registration Particulars",
+        "Active Mobile Number For OTP & Tracking",
+        "Bank Passbook For Direct Benefit Transfer"
+      ],
+      "documentsOr": [
+        "ବ୍ୟାଙ୍କ ଖାତା ସହ ସଂଯୁକ୍ତ ଆଧାର କାର୍ଡ",
+        "ଜମି ମାଲିକାନା / କୃଷକ ପଞ୍ଜୀକରଣ ବିବରଣୀ",
+        "OTP ଓ ଷ୍ଟାଟସ୍ ଯାଞ୍ଚ ପାଇଁ ସକ୍ରିୟ ମୋବାଇଲ୍ ନମ୍ବର",
+        "DBT ସବସିଡି ପାଇଁ ବ୍ୟାଙ୍କ ପାସବୁକ୍"
+      ],
+      "howToApplyEn": [
+        "Check Booking Windows And District Targets On The Odisha Farm Machinery DBT Portal (FM-DBT) Or Go-Sugam.",
+        "Log In Under Farmer Login And Submit An Online Booking For The Selected Machinery Category.",
+        "Purchase From An Authorized Dealer Only After Official Permit Generation On The Portal."
+      ],
+      "howToApplyOr": [
+        "ଓଡ଼ିଶା ଫାର୍ମ ମେସିନାରୀ DBT ପୋର୍ଟାଲ୍ (FM-DBT) ବା ଗୋ-ସୁଗମ ପୋର୍ଟାଲ୍‌ରେ ବୁକିଂ ତାରିଖ ଓ ଜିଲ୍ଲା ଲକ୍ଷ୍ୟ ଦେଖନ୍ତୁ।",
+        "Farmer Login ମାଧ୍ୟମରେ ଲଗ୍-ଇନ୍ କରି ଆବଶ୍ୟକ ଯନ୍ତ୍ରପାତି ପାଇଁ ଅନଲାଇନ୍ ବୁକିଂ କରନ୍ତୁ।",
+        "ପୋର୍ଟାଲ୍‌ରୁ ଅଫିସିଆଲ୍ ପରମିଟ୍ ମିଳିବା ପରେ ହିଁ ଅନୁମୋଦିତ ଡିଲରଙ୍କଠାରୁ ଯନ୍ତ୍ରପାତି କିଣନ୍ତୁ।"
+      ],
+      "officialWebsite": "https://fmdbt.agriodisha.nic.in/",
+      "sourceNameEn": "Odisha Farm Machinery DBT Portal & Go-Sugam",
+      "sourceNameOr": "ଓଡ଼ିଶା କୃଷି ଯନ୍ତ୍ରପାତି DBT ପୋର୍ଟାଲ୍ ଓ ଗୋ-ସୁଗମ",
+      "sourceUrl": "https://agri.odisha.gov.in/",
+      "verificationDate": "2026-12-17",
+      "verificationDateEn": "17 December 2026",
+      "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬"
+    },
+    {
+      "id": "mission-shakti",
+      "nameEn": "Mission Shakti (Women SHGs)",
+      "nameOr": "ମିଶନ ଶକ୍ତି (ମହିଳା ସ୍ୱୟଂ ସହାୟକ ଗୋଷ୍ଠୀ)",
+      "searchTerms": "mission shakti women farmers self help group shg livelihood odisha",
+      "category": "women",
+      "categoryEn": "Women Farmers",
+      "categoryOr": "ମହିଳା ଚାଷୀ",
+      "statusEn": "Active State Women Livelihood Program",
+      "statusOr": "ସକ୍ରିୟ ରାଜ୍ୟ ମହିଳା ଜୀବିକା କାର୍ଯ୍ୟକ୍ରମ",
+      "descriptionEn": "Government Of Odisha Initiative Supporting Eligible Women Self-Help Groups (WSHGs) Engaged In Agriculture, Allied Livelihoods, And Enterprises.",
+      "descriptionOr": "କୃଷି, ଆନୁଷଙ୍ଗିକ ଜୀବିକା ଓ ଗ୍ରାମୀଣ ଉଦ୍ୟୋଗରେ ନିୟୋଜିତ ଓଡ଼ିଶାର ଯୋଗ୍ୟ ମହିଳା ସ୍ୱୟଂ ସହାୟକ ଗୋଷ୍ଠୀ (WSHG) ମାନଙ୍କ ପାଇଁ ସହାୟତା କାର୍ଯ୍ୟକ୍ରମ।",
+      "benefitsEn": [
+        "Bank-SHG Credit Linkage With Interest Subvention",
+        "Skill Training & Agricultural Value-Chain Support",
+        "Market Linkages Through Rural Marts & Exhibitions"
+      ],
+      "benefitsOr": [
+        "ସୁଧ ରିହାତି ସହିତ ବ୍ୟାଙ୍କ-SHG ଋଣ ସଂଯୋଗ",
+        "ଦକ୍ଷତା ବିକାଶ ଓ କୃଷି ମୂଲ୍ୟ-ଶୃଙ୍ଖଳା ସହାୟତା",
+        "ଗ୍ରାମୀଣ ବଜାର ଓ ପ୍ରଦର୍ଶନୀ ମାଧ୍ୟମରେ ବିକ୍ରୟ ସୁଯୋଗ"
+      ],
+      "eligibilityEn": [
+        "Intended Primarily For Active Women Self-Help Groups (WSHGs) Registered And Verified Under Mission Shakti Odisha.",
+        "Individual Benefits Are Channeled Through Eligible SHG Membership Rather Than Automatically For All Individual Women Farmers.",
+        "Specific Grants, Credit Limits, And Agri-Allied Projects Follow District Block-Level Program Guidelines."
+      ],
+      "eligibilityOr": [
+        "ଏହା ମୁଖ୍ୟତଃ ମିଶନ ଶକ୍ତି ଓଡ଼ିଶା ଅଧୀନରେ ପଞ୍ଜୀକୃତ ଓ ସକ୍ରିୟ ମହିଳା ସ୍ୱୟଂ ସହାୟକ ଗୋଷ୍ଠୀ (WSHG) ମାନଙ୍କ ପାଇଁ ଉଦ୍ଦିଷ୍ଟ।",
+        "ସୁବିଧାଗୁଡ଼ିକ ଯୋଗ୍ୟ SHG ସଦସ୍ୟତା ମାଧ୍ୟମରେ ମିଳିଥାଏ; ସମସ୍ତ ବ୍ୟକ୍ତିଗତ ମହିଳା ଚାଷୀଙ୍କୁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ମିଳେ ନାହିଁ।",
+        "ଅନୁଦାନ, ଋଣ ସୀମା ଓ କୃଷି ପ୍ରକଳ୍ପ ବ୍ଲକ୍/ଜିଲ୍ଲା ସ୍ତରୀୟ ନିୟମ ଅନୁସାରେ ପ୍ରଦାନ କରାଯାଏ।"
+      ],
+      "documentsEn": [
+        "Registered Women SHG Group Identification & Resolution",
+        "SHG Bank Account Details",
+        "Member Aadhaar & KYC Records As Required By Bank / Block Office",
+        "Livelihood Or Agri-Enterprise Activity Proposal (Where Applicable)"
+      ],
+      "documentsOr": [
+        "ପଞ୍ଜୀକୃତ ମହିଳା SHG ଗୋଷ୍ଠୀ ପରିଚୟ ଓ ପ୍ରସ୍ତାବନା",
+        "SHG ବ୍ୟାଙ୍କ ଖାତା ବିବରଣୀ",
+        "ବ୍ୟାଙ୍କ / ବ୍ଲକ୍ କାର୍ଯ୍ୟାଳୟ ନିୟମ ଅନୁଯାୟୀ ସଦସ୍ୟାଙ୍କ ଆଧାର ଓ KYC",
+        "ଜୀବିକା ବା କୃଷି ଉଦ୍ୟୋଗ ପ୍ରକଳ୍ପ ପ୍ରସ୍ତାବ (ଯେଉଁଠି ପ୍ରଯୁଜ୍ୟ)"
+      ],
+      "howToApplyEn": [
+        "Coordinate Through Your Active Women SHG Or Gram Panchayat / Block Mission Shakti Federation.",
+        "Visit The Official Mission Shakti Portal For District Office Contacts And Active Guidelines.",
+        "Submit Project Or Credit-Linkage Requests Through Block-Level Mission Shakti Coordinators."
+      ],
+      "howToApplyOr": [
+        "ଆପଣଙ୍କ ସକ୍ରିୟ ମହିଳା SHG କିମ୍ବା ଗ୍ରାମ ପଞ୍ଚାୟତ / ବ୍ଲକ୍ ମିଶନ ଶକ୍ତି ମହାସଂଘ ମାଧ୍ୟମରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+        "ଜିଲ୍ଲା କାର୍ଯ୍ୟାଳୟ ସୂଚନା ଓ ନିୟମାବଳୀ ପାଇଁ ମିଶନ ଶକ୍ତି ସରକାରୀ ପୋର୍ଟାଲ୍ ଦେଖନ୍ତୁ।",
+        "ବ୍ଲକ୍ ସ୍ତରୀୟ ମିଶନ ଶକ୍ତି ସଂଯୋଜକଙ୍କ ଜରିଆରେ ଋଣ ବା ପ୍ରକଳ୍ପ ଅନୁରୋଧ ଦାଖଲ କରନ୍ତୁ।"
+      ],
+      "officialWebsite": "https://missionshakti.odisha.gov.in/",
+      "sourceNameEn": "Department Of Mission Shakti, Government Of Odisha",
+      "sourceNameOr": "ମିଶନ ଶକ୍ତି ବିଭାଗ, ଓଡ଼ିଶା ସରକାର",
+      "sourceUrl": "https://missionshakti.odisha.gov.in/",
+      "verificationDate": "2026-12-17",
+      "verificationDateEn": "17 December 2026",
+      "verificationDateOr": "୧୭ ଡିସେମ୍ବର ୨୦୨୬"
+    }
+  ]
+}

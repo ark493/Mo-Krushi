@@ -1,0 +1,2747 @@
+{
+  "version": "4.0.0",
+  "assistantNameEn": "Krushi-Shati",
+  "assistantNameOr": "କୃଷି ସାଥୀ",
+  "verificationDate": "2026-12-17",
+  "categories": [
+    "platform",
+    "company",
+    "crop-advisory",
+    "weather",
+    "soil-health",
+    "schemes",
+    "farming-data",
+    "agricultural-statistics",
+    "news",
+    "upcoming-services",
+    "contact",
+    "legal",
+    "navigation",
+    "products"
+  ],
+  "records": [
+    {
+      "id": "ks-platform-overview",
+      "category": "platform",
+      "questionEn": "What Is Mo Krushi?",
+      "answerEn": "Mo Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news. Explore the Mo Krushi Drone and soil testing device under Product.",
+      "questionOr": "ମୋ କୃଷି କଣ?",
+      "answerOr": "ମୋ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ। ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ। ଉତ୍ପାଦ ବିଭାଗରେ ମୋ କୃଷି ଡ୍ରୋନ୍ ଓ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ।",
+      "variations": [
+        "What is Mo Krushi",
+        "Tell me about Mo Krushi",
+        "How does Mo Krushi help farmers",
+        "What services does Mo Krushi offer",
+        "Mo Krushi platform overview",
+        "ମୋ କୃଷି ବିଷୟରେ କୁହନ୍ତୁ",
+        "ମୋ କୃଷି କଣ କରେ",
+        "ଚାଷୀଙ୍କ ପାଇଁ ମୋ କୃଷିରେ କଣ ସୁବିଧା ଅଛି",
+        "What Services Do You Provide?",
+        "କି କି ସେବା ଅଛି?",
+        "show me your services",
+        "what services are available",
+        "your services",
+        "ଆପଣ କଣ ସେବା ଦିଅନ୍ତି"
+      ],
+      "romanOdia": [
+        "Mo Krushi kana",
+        "Mo Krushi bisayare kuhantu",
+        "chasi pain Mo Krushi kana kare",
+        "Mo Krushi re kana subidha achhi",
+        "tume kana seba dia"
+      ],
+      "keywords": [
+        "Mo Krushi",
+        "platform",
+        "odisha",
+        "farmers",
+        "digital agriculture",
+        "overview",
+        "ମୋ କୃଷି",
+        "ପ୍ଲାଟଫର୍ମ"
+      ],
+      "pageLink": "home.html",
+      "pageLabelEn": "Go To Home",
+      "pageLabelOr": "ମୁଖ୍ୟ ପୃଷ୍ଠା ଦେଖନ୍ତୁ",
+      "sourceFile": "home.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-company-swiftrise",
+      "category": "company",
+      "questionEn": "Who Operates Mo Krushi?",
+      "answerEn": "Mo Krushi is operated by Swiftrise Solution Pvt. Ltd., based at Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003, India.",
+      "questionOr": "ମୋ କୃଷି କିଏ ପରିଚାଳନା କରେ?",
+      "answerOr": "ମୋ କୃଷି ପ୍ଲାଟଫର୍ମକୁ Swiftrise Solution Pvt. Ltd. ପରିଚାଳନା କରେ, ଯାହାର କାର୍ଯ୍ୟାଳୟ STPI, ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା (୭୬୪୦୦୩) ରେ ଅବସ୍ଥିତ।",
+      "variations": [
+        "Who operates Mo Krushi",
+        "Who built Mo Krushi",
+        "Who owns Mo Krushi",
+        "Tell me about Swiftrise Solution Pvt Ltd",
+        "Which company runs Mo Krushi",
+        "ମୋ କୃଷିର କମ୍ପାନୀ କିଏ",
+        "ମୋ କୃଷି କିଏ ତିଆରି କରିଛି"
+      ],
+      "romanOdia": [
+        "Mo Krushi kie chalauchhi",
+        "Mo Krushi ra company kie",
+        "swiftrise solution bisayare kuhantu"
+      ],
+      "keywords": [
+        "swiftrise",
+        "company",
+        "operator",
+        "owner",
+        "who runs",
+        "about",
+        "ପରିଚାଳନା",
+        "କମ୍ପାନୀ"
+      ],
+      "pageLink": "about.html",
+      "pageLabelEn": "About Us",
+      "pageLabelOr": "ଆମ ବିଷୟରେ",
+      "sourceFile": "about.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-mission-vision",
+      "category": "company",
+      "questionEn": "What Is Mo Krushi's Mission And Vision?",
+      "answerEn": "Our mission is to bring reliable, timely, and easy-to-understand agricultural knowledge to every farmer in Odisha so they can make informed decisions, improve crop productivity, and increase family income.",
+      "questionOr": "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ ଏବଂ ଦୃଷ୍ଟିଭଙ୍ଗୀ କଣ?",
+      "answerOr": "ଆମର ଲକ୍ଷ୍ୟ ହେଉଛି ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା — ଯାହାଫଳରେ ସେମାନେ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଏବଂ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ।",
+      "variations": [
+        "What is Mo Krushi mission",
+        "Why was Mo Krushi created",
+        "Goal of Mo Krushi",
+        "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ କଣ",
+        "ମୋ କୃଷିର ଉଦ୍ଦେଶ୍ୟ କଣ"
+      ],
+      "romanOdia": [
+        "Mo Krushi ra lakshya kana",
+        "Mo Krushi kana pain tiari hoichhi",
+        "uddeshya kana"
+      ],
+      "keywords": [
+        "mission",
+        "vision",
+        "goal",
+        "purpose",
+        "empower",
+        "ଲକ୍ଷ୍ୟ",
+        "ଉଦ୍ଦେଶ୍ୟ"
+      ],
+      "pageLink": "about.html",
+      "pageLabelEn": "Read About Us",
+      "pageLabelOr": "ଆମ ବିଷୟରେ ପଢ଼ନ୍ତୁ",
+      "sourceFile": "about.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-crop-advisory",
+      "category": "crop-advisory",
+      "questionEn": "What Is Crop Advisory And How Does It Work?",
+      "answerEn": "Open Plan Your Crop. Smart Picks Shows Calendar Matches. Analysis Checks One Selected Crop. Complete District, Season, Water Source And Acres To See Available Estimates.",
+      "questionOr": "ଫସଲ ପରାମର୍ଶ କଣ ଏବଂ ଏହା କିପରି କାମ କରେ?",
+      "answerOr": "ଫସଲ ଯୋଜନାରେ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଏକର ଦିଅନ୍ତୁ। ସ୍ମାର୍ଟ ପିକ୍ସରେ ପଞ୍ଜିକା ସହ ମେଳ ଖାଉଥିବା ଫସଲ ଓ ବିଶ୍ଳେଷଣରେ ଗୋଟିଏ ଫସଲର ଆକଳନ ଦେଖନ୍ତୁ।",
+      "variations": [
+        "How does Crop Advisory work",
+        "What is Crop Advisory",
+        "Crop recommendation tool",
+        "ଫସଲ ପରାମର୍ଶ କିପରି ବ୍ୟବହାର କରିବି",
+        "How Do I Use Crop Advisory?",
+        "ଫସଲ ପରାମର୍ଶ କିପରି ବ୍ୟବହାର କରିବି?"
+      ],
+      "romanOdia": [
+        "fasala paramarsha kemiti kama kare",
+        "kouthi fasala paramarsha miliba",
+        "keun fasala chasa karibi",
+        "crop advisory kemiti chalibi"
+      ],
+      "keywords": [
+        "crop advisory",
+        "recommendation",
+        "smart picks",
+        "crop analysis",
+        "ଫସଲ ପରାମର୍ଶ",
+        "ଚାଷ"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ",
+      "sourceFile": "crop-advisory.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-smart-picks",
+      "category": "crop-advisory",
+      "questionEn": "How Do I Use Smart Picks?",
+      "answerEn": "Select Your District, Season, Water Source And Acres In Smart Picks. Results Appear Automatically For Calendar Matches. Check Local Soil And Water Before Choosing.",
+      "questionOr": "ସ୍ମାର୍ଟ ପିକ୍ସ (Smart Picks) କିପରି ବ୍ୟବହାର କରିବି?",
+      "answerOr": "ସ୍ମାର୍ଟ ପିକ୍ସରେ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଏକର ଦିଅନ୍ତୁ। ପଞ୍ଜିକା ଅନୁସାରେ ଫସଲ ଦେଖାଯିବ। ବାଛିବା ପୂର୍ବରୁ ମାଟି ଓ ପାଣି ଯାଞ୍ଚ କରନ୍ତୁ।",
+      "variations": [
+        "How do I use Smart Picks",
+        "How does Smart Picks work",
+        "Smart Picks guide",
+        "Smart Picks in Crop Advisory",
+        "ସ୍ମାର୍ଟ ପିକ୍ସ କିପରି ଚଲାଇବି",
+        "Which Crop Should I Grow?",
+        "କେଉଁ ଫସଲ ଚାଷ କରିବି?"
+      ],
+      "romanOdia": [
+        "smart picks kemiti use karibi",
+        "smart picks kana",
+        "dhana chasa kemiti karibi"
+      ],
+      "keywords": [
+        "smart picks",
+        "picks",
+        "eligible crops",
+        "water source",
+        "canal",
+        "pump",
+        "ସ୍ମାର୍ଟ ପିକ୍ସ"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Try Smart Picks",
+      "pageLabelOr": "ସ୍ମାର୍ଟ ପିକ୍ସ ଦେଖନ୍ତୁ",
+      "sourceFile": "crop-advisory.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-crop-analysis",
+      "category": "crop-advisory",
+      "questionEn": "What Is Crop Analysis And How Do I Calculate Crop Profit?",
+      "answerEn": "Choose Analysis And Select Crop Along With Your Farm Details. Review Historical Yield, Estimated Cost And Profit. Missing Records Can Leave Estimates Blank.",
+      "questionOr": "ଫସଲ ବିଶ୍ଳେଷଣ କଣ ଏବଂ ଫସଲ ଲାଭ କିପରି ହିସାବ କରାଯାଏ?",
+      "answerOr": "ବିଶ୍ଳେଷଣରେ ଜମିର ବିବରଣୀ ସହ ଫସଲ ବାଛନ୍ତୁ। ପୂର୍ବ ତଥ୍ୟ ଆଧାରରେ ଅମଳ, ଖର୍ଚ୍ଚ ଓ ଲାଭ ଦେଖନ୍ତୁ। ତଥ୍ୟ ନଥିଲେ ଆକଳନ ମିଳିବ ନାହିଁ।",
+      "variations": [
+        "How do I calculate crop profit",
+        "How is crop profit calculated",
+        "What is Crop Analysis",
+        "Cultivation cost and profit estimator",
+        "ଫସଲ ଲାଭ କିପରି ହିସାବ କରିବି",
+        "ଚାଷ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ",
+        "Open Crop Analysis",
+        "ଫସଲ ବିଶ୍ଳେଷଣ"
+      ],
+      "romanOdia": [
+        "fasala labha kemiti hisaba karibi",
+        "chasa kharcha aau labha kemiti janibi",
+        "crop analysis kana",
+        "fasal bislesana"
+      ],
+      "keywords": [
+        "crop analysis",
+        "profit",
+        "calculate",
+        "cost",
+        "revenue",
+        "msp",
+        "scale of finance",
+        "ଲାଭ",
+        "ଖର୍ଚ୍ଚ"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Analysis",
+      "pageLabelOr": "ଫସଲ ବିଶ୍ଳେଷଣ ଖୋଲନ୍ତୁ",
+      "sourceFile": "crop-advisory.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-supported-crops",
+      "category": "crop-advisory",
+      "questionEn": "Which Crops Are Supported In Crop Advisory?",
+      "answerEn": "Crop Advisory currently supports 7 major crops: Paddy, Green Gram, Groundnut, Sugarcane, Tomato, Cotton, and Maize. Additionally, the Farming Data Crop Calendar lists 45+ seasonal crops across Odisha districts.",
+      "questionOr": "ଫସଲ ପରାମର୍ଶରେ କେଉଁ କେଉଁ ଫସଲ ଉପଲବ୍ଧ ଅଛି?",
+      "answerOr": "ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ବର୍ତ୍ତମାନ ୭ଟି ମୁଖ୍ୟ ଫସଲ ଅଛି: ଧାନ, ମୁଗ, ଚିନାବାଦାମ, ଆଖୁ, ବିଲାତି ବାଇଗଣ, କପା ଏବଂ ମକା। ଏହାଛଡ଼ା ଚାଷ ତଥ୍ୟର ଫସଲ ପଞ୍ଜିକାରେ ୪୫ରୁ ଅଧିକ ଫସଲର ସୂଚନା ରହିଛି।",
+      "variations": [
+        "Which crops are supported",
+        "What crops are in Crop Advisory",
+        "Supported crops list",
+        "Can I check paddy or tomato",
+        "କେଉଁ ଫସଲ ସମର୍ଥିତ ଅଛି",
+        "କେଉଁ କେଉଁ ଫସଲ ବିଷୟରେ ସୂଚନା ଅଛି"
+      ],
+      "romanOdia": [
+        "keun keun fasala achhi",
+        "supported crops kana kana",
+        "dhana muga chinabadam achhi ki"
+      ],
+      "keywords": [
+        "crops",
+        "paddy",
+        "green gram",
+        "groundnut",
+        "sugarcane",
+        "tomato",
+        "cotton",
+        "maize",
+        "ଧାନ",
+        "ମୁଗ",
+        "ମକା"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "View Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "crop-advisory.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-seasons",
+      "category": "farming-data",
+      "questionEn": "Which Agricultural Seasons Are Covered?",
+      "answerEn": "Mo Krushi covers Odisha's three main agricultural seasons: Kharif (monsoon), Rabi (winter), and Zaid / Summer (ଗ୍ରୀଷ୍ମ).",
+      "questionOr": "କେଉଁ କେଉଁ ଚାଷ ଋତୁ ଏଥିରେ ଅନ୍ତର୍ଭୁକ୍ତ?",
+      "answerOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ତିନୋଟି ମୁଖ୍ୟ ଚାଷ ଋତୁ ଅନ୍ତର୍ଭୁକ୍ତ: ଖରିଫ (ବର୍ଷା), ରବି (ଶୀତ) ଏବଂ ଗ୍ରୀଷ୍ମ / ଜାୟଦ।",
+      "variations": [
+        "What farming seasons are supported",
+        "Agricultural seasons in Odisha",
+        "Kharif Rabi Zaid",
+        "କେଉଁ ଋତୁ ଅଛି",
+        "ଖରିଫ ରବି ଗ୍ରୀଷ୍ମ"
+      ],
+      "romanOdia": [
+        "keun rutu achhi",
+        "kharif rabi grishma",
+        "chasa rutu kana kana"
+      ],
+      "keywords": [
+        "season",
+        "kharif",
+        "rabi",
+        "zaid",
+        "summer",
+        "ଋତୁ",
+        "ଖରିଫ",
+        "ରବି",
+        "ଗ୍ରୀଷ୍ମ"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ",
+      "sourceFile": "crop-advisory.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-weather-updates",
+      "category": "weather",
+      "questionEn": "What Information Does Weather Updates Provide?",
+      "answerEn": "Choose A District In Weather Updates For Headquarters Estimates And A Five-Day Forecast When The Feed Is Available. This Chat Has No Live Readings.",
+      "questionOr": "ପାଣିପାଗ ସୂଚନା ପୃଷ୍ଠାରେ କଣ ମିଳେ?",
+      "answerOr": "ପାଣିପାଗ ପୃଷ୍ଠାରେ ଜିଲ୍ଲା ବାଛନ୍ତୁ। ତଥ୍ୟ ମିଳିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଣିପାଗ ଓ ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବେ। ଚାଟ୍‌ରେ ସଦ୍ୟ ତଥ୍ୟ ନାହିଁ।",
+      "variations": [
+        "How do I check weather updates",
+        "Does Mo Krushi have live weather",
+        "What is today's weather",
+        "Odisha rainfall data",
+        "ପାଣିପାଗ କିପରି ଦେଖିବି",
+        "ଆଜିର ପାଣିପାଗ କଣ ଅଛି",
+        "ବର୍ଷା ତଥ୍ୟ",
+        "Check Weather",
+        "ଆଜିର ପାଣିପାଗ"
+      ],
+      "romanOdia": [
+        "panipaga kemiti dekhibi",
+        "ajira panipaga kana",
+        "barsha tathya achhi ki",
+        "aji panipaga"
+      ],
+      "keywords": [
+        "weather",
+        "rain",
+        "rainfall",
+        "forecast",
+        "temperature",
+        "ପାଣିପାଗ",
+        "ବର୍ଷା"
+      ],
+      "pageLink": "weather-updates.html",
+      "pageLabelEn": "Open Weather Updates",
+      "pageLabelOr": "ପାଣିପାଗ ସୂଚନା ଦେଖନ୍ତୁ",
+      "sourceFile": "weather-updates.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-soil-health-tips",
+      "category": "soil-health",
+      "questionEn": "What Soil Types Are Covered In Soil Health Tips?",
+      "answerEn": "Choose Alluvial, Red, Laterite, Black, Mixed, Coastal Saline Or Not Sure. Add Organic Matter And Irrigation Type, Then Select Analyze Soil. Explore Soil Testing For A Field Check.",
+      "questionOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସରେ କେଉଁ କେଉଁ ମାଟି ପ୍ରକାର ଅଛି?",
+      "answerOr": "ପଟୁ, ଲାଲ୍, ଲାଟେରାଇଟ୍, କଳା, ମିଶ୍ରିତ, ଉପକୂଳ ଲୁଣି ମାଟି ବା ଜଣା ନାହିଁ ବାଛନ୍ତୁ। ଜୈବ ପଦାର୍ଥ ଓ ଜଳସେଚନ ପ୍ରକାର ଦେଇ ବିଶ୍ଳେଷଣ କରନ୍ତୁ। ମାଟି ପରୀକ୍ଷା ସେବା ମଧ୍ୟ ଦେଖନ୍ତୁ।",
+      "variations": [
+        "How does Soil Health Tips work",
+        "Which soil types are supported",
+        "Soil improvement tips",
+        "Soil fertilizer guidance",
+        "ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ କିପରି ଦେଖିବି",
+        "କେଉଁ କେଉଁ ମାଟି ବିଷୟରେ ସୂଚନା ଅଛି",
+        "Tell Me About Soil Health",
+        "ମାଟି ସ୍ୱାସ୍ଥ୍ୟ"
+      ],
+      "romanOdia": [
+        "mati swasthya tips kemiti dekhibi",
+        "keun mati bisayare achhi",
+        "mati pain kana karibi",
+        "mati swasthya"
+      ],
+      "keywords": [
+        "soil",
+        "soil health",
+        "alluvial",
+        "red",
+        "laterite",
+        "black",
+        "saline",
+        "ମାଟି",
+        "ମୃତ୍ତିକା"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ",
+      "sourceFile": "soil-health-guidance.json",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-soil-ph-optional",
+      "category": "soil-health",
+      "questionEn": "Is Soil pH Required To Analyze Soil?",
+      "answerEn": "Soil pH Is Optional. Enter A Known Value From 0 To 14 Or Leave It Blank. Select Soil Type, Organic Matter And Irrigation Type. Soil Testing Can Help Check pH.",
+      "questionOr": "ମାଟି ବିଶ୍ଳେଷଣ ପାଇଁ Soil pH ଦେବା ବାଧ୍ୟତାମୂଳକ କି?",
+      "answerOr": "ମାଟିର pH ଇଚ୍ଛାଧୀନ। ୦ରୁ ୧୪ ମଧ୍ୟରେ ଜଣା ମୂଲ୍ୟ ଦିଅନ୍ତୁ ବା ଖାଲି ରଖନ୍ତୁ। ମାଟି ପ୍ରକାର, ଜୈବ ପଦାର୍ଥ ଓ ଜଳସେଚନ ବାଛନ୍ତୁ। ମାଟି ପରୀକ୍ଷାରୁ pH ଜଣାପଡ଼େ।",
+      "variations": [
+        "Is soil pH required",
+        "Do I need soil pH",
+        "What if I don't know my soil pH",
+        "Soil pH optional",
+        "ମାଟି pH ଦରକାର କି",
+        "ଯଦି pH ଜଣା ନାହିଁ ତେବେ କଣ କରିବି",
+        "Is Soil pH Compulsory?",
+        "ମାଟିର pH ବାଧ୍ୟତାମୂଳକ କି?"
+      ],
+      "romanOdia": [
+        "soil ph darkar ki",
+        "mati ph na janile chaliba ki",
+        "ph nihati darkar ki"
+      ],
+      "keywords": [
+        "ph",
+        "optional",
+        "required",
+        "soil ph",
+        "ବିଶ୍ଳେଷଣ"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Analyze Soil",
+      "pageLabelOr": "ମାଟି ବିଶ୍ଳେଷଣ କରନ୍ତୁ",
+      "sourceFile": "soil-health-tips.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-soil-testing",
+      "category": "soil-health",
+      "questionEn": "How Do I Test My Soil?",
+      "answerEn": "Book A Soil Test Opens A Preview Only. Enter Name, District, Village Or Town And Phone. Submit Shows A Preview. Nothing Is Sent And No Appointment Is Confirmed. Call +91 9438754108 For Assistance.",
+      "questionOr": "ମୁଁ ମୋର ମାଟି ପରୀକ୍ଷା କିପରି କରିବି?",
+      "answerOr": "ମାଟି ପରୀକ୍ଷା ଫର୍ମ କେବଳ ପୂର୍ବାବଲୋକନ ପାଇଁ। ନାମ, ଜିଲ୍ଲା, ଗାଁ ବା ସହର ଓ ଫୋନ୍ ଦେଇ ସବମିଟ୍ କଲେ ନମୁନା ଦେଖାଯାଏ। ଅନୁରୋଧ ପଠାଯାଏ ନାହିଁ କି ବୁକିଂ ନିଶ୍ଚିତ ହୁଏ ନାହିଁ। ସହାୟତା ପାଇଁ +91 9438754108 ରେ ଫୋନ୍ କରନ୍ତୁ।",
+      "variations": [
+        "How do I test my soil",
+        "Can I book a soil test online",
+        "Soil test booking",
+        "Arrange a soil test",
+        "ମାଟି ପରୀକ୍ଷା କିପରି କରିବି",
+        "ଅନଲାଇନ୍ ମାଟି ପରୀକ୍ଷା ବୁକିଂ ଅଛି କି",
+        "How Do I Book A Soil Test?",
+        "ମାଟି ପରୀକ୍ଷା କିପରି କରିବି?",
+        "Do You Provide Soil Testing?",
+        "Soil Testing",
+        "ମାଟି ପରୀକ୍ଷା"
+      ],
+      "romanOdia": [
+        "mati parikshya kemiti karibi",
+        "soil test booking achhi ki",
+        "mati test karibaku heba",
+        "mati parikhya kemiti karibi",
+        "soil testing booking kemiti karibi",
+        "mati test kemiti karibi"
+      ],
+      "keywords": [
+        "soil test",
+        "booking",
+        "test your soil",
+        "lab",
+        "ମାଟି ପରୀକ୍ଷା",
+        "ବୁକିଂ"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Go To Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ପୃଷ୍ଠାକୁ ଯାଆନ୍ତୁ",
+      "sourceFile": "soil-health-tips.html",
+      "verificationDate": "2026-12-17",
+      "availability": "partial"
+    },
+    {
+      "id": "ks-government-schemes",
+      "category": "schemes",
+      "questionEn": "Which Government Schemes Are Listed On Mo Krushi?",
+      "answerEn": "The Government Schemes directory lists 5 verified farmer schemes across Financial Support, Crop Insurance, Farm Equipment, and Women SHGs: PM-KISAN, CM-KISAN Yojana (formerly KALIA), Pradhan Mantri Fasal Bima Yojana (PMFBY), Odisha Farm Mechanization Subsidy Scheme (FM-DBT), and Mission Shakti. Note: Mo Krushi provides scheme details and official portal links for information only—it does not process applications.",
+      "questionOr": "ମୋ କୃଷିରେ କେଉଁ କେଉଁ ସରକାରୀ ଯୋଜନା ବିଷୟରେ ସୂଚନା ଅଛି?",
+      "answerOr": "ସରକାରୀ ଯୋଜନା ପୃଷ୍ଠାରେ ୫ଟି ପ୍ରମୁଖ ଯୋଜନାର ସୂଚନା ରହିଛି: ପିଏମ୍-କିଷାନ (PM-KISAN), ସିଏମ୍-କିଷାନ ଯୋଜନା (ପୂର୍ବରୁ କାଳିଆ), ପ୍ରଧାନମନ୍ତ୍ରୀ ଫସଲ ବୀମା ଯୋଜନା (PMFBY), ଓଡ଼ିଶା କୃଷି ଯାନ୍ତ୍ରିକୀକରଣ ସବସିଡି ଯୋଜନା (FM-DBT) ଏବଂ ମିଶନ ଶକ୍ତି। ସୂଚନା: ମୋ କୃଷି କେବଳ ଯୋଜନା ବିବରଣୀ ଓ ଅଫିସିଆଲ୍ ୱେବସାଇଟ୍ ଲିଙ୍କ୍ ଦିଏ, ଆବେଦନ ଗ୍ରହଣ କରେ ନାହିଁ।",
+      "variations": [
+        "What government schemes are available",
+        "Tell me about PM KISAN and CM KISAN",
+        "PMFBY crop insurance info",
+        "Farm mechanization subsidy",
+        "Mission Shakti scheme",
+        "ସରକାରୀ ଯୋଜନା କଣ କଣ ଅଛି",
+        "କାଳିଆ ବା ସିଏମ୍ କିଷାନ ଯୋଜନା"
+      ],
+      "romanOdia": [
+        "sarkari yojana kana kana achhi",
+        "cm kisan pm kisan bisayare kuhantu",
+        "fasal bima yojana"
+      ],
+      "keywords": [
+        "scheme",
+        "schemes",
+        "pm-kisan",
+        "cm-kisan",
+        "kalia",
+        "pmfby",
+        "mission shakti",
+        "subsidy",
+        "ଯୋଜନା",
+        "ସରକାରୀ"
+      ],
+      "pageLink": "government-schemes.html",
+      "pageLabelEn": "Browse Government Schemes",
+      "pageLabelOr": "ସରକାରୀ ଯୋଜନା ଦେଖନ୍ତୁ",
+      "sourceFile": "assets/data/government-schemes.json",
+      "verificationDate": "2026-12-17",
+      "availability": "informational"
+    },
+    {
+      "id": "ks-farming-data",
+      "category": "farming-data",
+      "questionEn": "What Is Inside Farming Data?",
+      "answerEn": "Use The Seasonal Crop Calendar Or Select A District And Year For Historical Rainfall, Irrigation And Cultivated Area.",
+      "questionOr": "ଚାଷ ତଥ୍ୟ (Farming Data) ପୃଷ୍ଠାରେ କଣ କଣ ଅଛି?",
+      "answerOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ ବା ଜିଲ୍ଲା ଓ ବର୍ଷ ବାଛି ପୂର୍ବ ବର୍ଷା, ଜଳସେଚନ ଓ ଚାଷ ଜମି ତଥ୍ୟ ଦେଖନ୍ତୁ।",
+      "variations": [
+        "What is on the Farming Data page",
+        "Odisha agricultural statistics",
+        "Crop calendar and varieties",
+        "Where can I see crop water requirements",
+        "ଚାଷ ତଥ୍ୟରେ କଣ ଅଛି",
+        "ଫସଲ ପଞ୍ଜିକା କେଉଁଠି ଅଛି",
+        "Show Farming Data",
+        "ଚାଷ ତଥ୍ୟ"
+      ],
+      "romanOdia": [
+        "chasa tathya re kana achhi",
+        "farming data kana",
+        "fasala panjika dekhibi",
+        "chasa tathya"
+      ],
+      "keywords": [
+        "farming data",
+        "statistics",
+        "crop calendar",
+        "varieties",
+        "water requirements",
+        "ଚାଷ ତଥ୍ୟ",
+        "ପରିସଂଖ୍ୟାନ"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "Explore Farming Data",
+      "pageLabelOr": "ଚାଷ ତଥ୍ୟ ଦେଖନ୍ତୁ",
+      "sourceFile": "farming-data.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-districts-odisha",
+      "category": "farming-data",
+      "questionEn": "Does Mo Krushi Cover All 30 Districts Of Odisha?",
+      "answerEn": "Yes! Mo Krushi covers all 30 districts of Odisha: Angul, Balangir, Balasore, Bargarh, Bhadrak, Boudh, Cuttack, Deogarh, Dhenkanal, Gajapati, Ganjam, Jagatsinghpur, Jajpur, Jharsuguda, Kalahandi, Kandhamal, Kendrapara, Kendujhar (Keonjhar), Khordha, Koraput, Malkangiri, Mayurbhanj, Nabarangpur, Nayagarh, Nuapada, Puri, Rayagada, Sambalpur, Subarnapur, and Sundargarh.",
+      "questionOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା ଅନ୍ତର୍ଭୁକ୍ତ କି?",
+      "answerOr": "ହଁ! ମୋ କୃଷିରେ ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ଟି ଜିଲ୍ଲା (ଅନୁଗୁଳ, ବଲାଙ୍ଗୀର, ବାଲେଶ୍ୱର, ବରଗଡ଼, ଭଦ୍ରକ, ବୌଦ୍ଧ, କଟକ, ଦେବଗଡ଼, ଢେଙ୍କାନାଳ, ଗଜପତି, ଗଞ୍ଜାମ, ଜଗତସିଂହପୁର, ଯାଜପୁର, ଝାରସୁଗୁଡ଼ା, କଳାହାଣ୍ଡି, କନ୍ଧମାଳ, କେନ୍ଦ୍ରାପଡ଼ା, କେନ୍ଦୁଝର, ଖୋର୍ଦ୍ଧା, କୋରାପୁଟ, ମାଲକାନଗିରି, ମୟୂରଭଞ୍ଜ, ନବରଙ୍ଗପୁର, ନୟାଗଡ଼, ନୂଆପଡ଼ା, ପୁରୀ, ରାୟଗଡ଼ା, ସମ୍ବଲପୁର, ସୁବର୍ଣ୍ଣପୁର ଓ ସୁନ୍ଦରଗଡ଼) ଅନ୍ତର୍ଭୁକ୍ତ।",
+      "variations": [
+        "Which districts are supported",
+        "Does it support all 30 districts of Odisha",
+        "Is my district included",
+        "Odisha district map",
+        "କେତେଟି ଜିଲ୍ଲା ଅଛି",
+        "ସମସ୍ତ ୩୦ ଜିଲ୍ଲା ଅଛି କି"
+      ],
+      "romanOdia": [
+        "odisha ra sabu jilla achhi ki",
+        "keteti jilla achhi",
+        "mo jilla achhi ki"
+      ],
+      "keywords": [
+        "district",
+        "districts",
+        "30 districts",
+        "odisha map",
+        "koraput",
+        "cuttack",
+        "puri",
+        "ଜିଲ୍ଲା",
+        "୩୦"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Odisha District Map",
+      "pageLabelOr": "ଓଡ଼ିଶା ଜିଲ୍ଲା ମାନଚିତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "odisha-districts.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-agrotoday-news",
+      "category": "news",
+      "questionEn": "What Is AgroToday On The News Page?",
+      "answerEn": "Open News For AgroToday. Read The Available Article On Paddy And Mandia Cultivation.",
+      "questionOr": "ସମ୍ବାଦ ପୃଷ୍ଠାରେ ଥିବା AgroToday କଣ?",
+      "answerOr": "AgroToday ପାଇଁ ସମ୍ବାଦ ଖୋଲନ୍ତୁ। ଧାନ ଓ ମାଣ୍ଡିଆ ଚାଷ ବିଷୟରେ ଲେଖା ପଢ଼ନ୍ତୁ।",
+      "variations": [
+        "What is AgroToday",
+        "Where can I read agriculture news",
+        "Odisha farming news",
+        "AgroToday କଣ",
+        "କୃଷି ଖବର କେଉଁଠି ପଢ଼ିବି",
+        "Read News",
+        "News",
+        "ସମ୍ବାଦ",
+        "କୃଷି ଖବର"
+      ],
+      "romanOdia": [
+        "agrotoday kana",
+        "krushi khabara kouthi padhibi",
+        "chasa khabara"
+      ],
+      "keywords": [
+        "agrotoday",
+        "news",
+        "updates",
+        "ଖବର"
+      ],
+      "pageLink": "news.html",
+      "pageLabelEn": "News",
+      "pageLabelOr": "ସମ୍ବାଦ",
+      "sourceFile": "news.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-pesticide-marketplace",
+      "category": "upcoming-services",
+      "questionEn": "Is Pesticide Marketplace Available Now?",
+      "answerEn": "Pesticide Marketplace is currently under development (Coming Soon) and is not yet active for ordering or browsing products. Also, Krushi-Shati does not prescribe pesticide dosages.",
+      "questionOr": "କୀଟନାଶକ ବଜାର (Pesticide Marketplace) ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ଅଛି କି?",
+      "answerOr": "କୀଟନାଶକ ବଜାର ବର୍ତ୍ତମାନ ନିର୍ମାଣାଧୀନ (Coming Soon) ଅଛି ଏବଂ ଏବେ କିଣାବିକା ପାଇଁ ଉପଲବ୍ଧ ନୁହେଁ। କୃଷି ସାଥୀ କୌଣସି କୀଟନାଶକ ମାତ୍ରା ପରାମର୍ଶ ଦିଏ ନାହିଁ।",
+      "variations": [
+        "Is Pesticide Marketplace available",
+        "Can I buy pesticides on Mo Krushi",
+        "When will Pesticide Marketplace launch",
+        "କୀଟନାଶକ ବଜାର ଖୋଲିଛି କି",
+        "କୀଟନାଶକ କିଣିପାରିବି କି"
+      ],
+      "romanOdia": [
+        "pesticide marketplace achhi ki",
+        "kitanashaka kiniparibi ki"
+      ],
+      "keywords": [
+        "pesticide",
+        "marketplace",
+        "coming soon",
+        "buy",
+        "କୀଟନାଶକ",
+        "ବଜାର"
+      ],
+      "pageLink": "pesticide-marketplace.html",
+      "pageLabelEn": "View Pesticide Marketplace",
+      "pageLabelOr": "କୀଟନାଶକ ବଜାର ଦେଖନ୍ତୁ",
+      "sourceFile": "pesticide-marketplace.html",
+      "verificationDate": "2026-12-17",
+      "availability": "coming_soon"
+    },
+    {
+      "id": "ks-equipment-rental",
+      "category": "upcoming-services",
+      "questionEn": "Is Equipment Rental Available?",
+      "answerEn": "Equipment Rental is currently under development (Coming Soon) and is not yet available for booking tractors or farm machinery online.",
+      "questionOr": "ଯନ୍ତ୍ରପାତି ଭଡ଼ା (Equipment Rental) ସେବା ବର୍ତ୍ତମାନ ଉପଲବ୍ଧ ଅଛି କି?",
+      "answerOr": "କୃଷି ଯନ୍ତ୍ରପାତି ଭଡ଼ା ସେବା ବର୍ତ୍ତମାନ ନିର୍ମାଣାଧୀନ (Coming Soon) ଅଛି ଏବଂ ଏବେ ଅନଲାଇନ୍‌ରେ ଯନ୍ତ୍ରପାତି ବୁକ୍ କରିହେବ ନାହିଁ।",
+      "variations": [
+        "Is Equipment Rental available",
+        "Can I rent a tractor or farm machine",
+        "Equipment Rental status",
+        "ଯନ୍ତ୍ରପାତି ଭଡ଼ା ମିଳୁଛି କି",
+        "ଟ୍ରାକ୍ଟର ଭଡ଼ା ନେଇପାରିବି କି"
+      ],
+      "romanOdia": [
+        "equipment rental achhi ki",
+        "jantrapati bhada miluchhi ki",
+        "tractor bhada"
+      ],
+      "keywords": [
+        "equipment",
+        "rental",
+        "tractor",
+        "machinery",
+        "coming soon",
+        "ଯନ୍ତ୍ରପାତି",
+        "ଭଡ଼ା"
+      ],
+      "pageLink": "equipment-rental.html",
+      "pageLabelEn": "View Equipment Rental",
+      "pageLabelOr": "ଯନ୍ତ୍ରପାତି ଭଡ଼ା ଦେଖନ୍ତୁ",
+      "sourceFile": "equipment-rental.html",
+      "verificationDate": "2026-12-17",
+      "availability": "coming_soon"
+    },
+    {
+      "id": "ks-market-prices",
+      "category": "upcoming-services",
+      "questionEn": "Are Market & Mandi Prices Available?",
+      "answerEn": "Market & Mandi Prices is not currently offered as a standalone feature on Mo Krushi. However, Crop Advisory uses verified 2023–24 district Farm Harvest Prices and MSP as reference values for cost-and-return calculations.",
+      "questionOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର (Market & Mandi Prices) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
+      "answerOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ। ତଥାପି, ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ ପାଇଁ ୨୦୨୩–୨୪ ବର୍ଷର ପ୍ରାମାଣିକ Farm Harvest Price ଓ MSP ସନ୍ଦର୍ଭ ତଥ୍ୟ ବ୍ୟବହୃତ ହୁଏ।",
+      "variations": [
+        "Is Market Prices available",
+        "Market and Mandi Prices",
+        "Today's mandi price",
+        "Live mandi rates in Odisha",
+        "ଆଜିର ମଣ୍ଡି ଦର କେତେ",
+        "ମଣ୍ଡି ଦର ଉପଲବ୍ଧ ଅଛି କି",
+        "ମାଣ୍ଡି ଓ ବଜାର ଦର"
+      ],
+      "romanOdia": [
+        "mandi dara kete",
+        "ajira market price kana",
+        "mandi rate achhi ki"
+      ],
+      "keywords": [
+        "market prices",
+        "market price",
+        "mandi",
+        "mandi rate",
+        "ମଣ୍ଡି ଦର",
+        "ବଜାର ଦର"
+      ],
+      "pageLink": null,
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ",
+      "sourceFile": "crop-advisory.js",
+      "verificationDate": "2026-12-17",
+      "availability": "unavailable"
+    },
+    {
+      "id": "ks-pest-disease-help",
+      "category": "upcoming-services",
+      "questionEn": "Is Pest & Disease Help Available?",
+      "answerEn": "Pest & Disease Help is not currently offered as a standalone feature on Mo Krushi, and Krushi-Shati does not prescribe pesticide dosages or disease treatments. You can explore our available tools on the Features page or contact our team for general platform support.",
+      "questionOr": "ପୋକ ଓ ରୋଗ ସହାୟତା (Pest & Disease Help) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
+      "answerOr": "ପୋକ ଓ ରୋଗ ସହାୟତା ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ, ଏବଂ କୃଷି ସାଥୀ କୌଣସି କୀଟନାଶକ ମାତ୍ରା କିମ୍ବା ରୋଗ ଚିକିତ୍ସା ପରାମର୍ଶ ଦିଏ ନାହିଁ। ଆପଣ ଉପଲବ୍ଧ ସୁବିଧା ପୃଷ୍ଠା ଦେଖିପାରିବେ କିମ୍ବା ସାଧାରଣ ସହାୟତା ପାଇଁ ଆମ ଦଳ ସହ ଯୋଗାଯୋଗ କରିପାରିବେ।",
+      "variations": [
+        "Is Pest and Disease Help available",
+        "Pest & Disease Help",
+        "Crop disease identification",
+        "Pest treatment guidance",
+        "ପୋକ ଓ ରୋଗ ସହାୟତା ଅଛି କି",
+        "ରୋଗ ଓ ପୋକ ଚିହ୍ନଟ"
+      ],
+      "romanOdia": [
+        "poka o roga sahayata achhi ki",
+        "fasala roga chihnat"
+      ],
+      "keywords": [
+        "pest",
+        "disease",
+        "pest and disease",
+        "symptom",
+        "treatment",
+        "ପୋକ",
+        "ରୋଗ"
+      ],
+      "pageLink": null,
+      "pageLabelEn": "Explore Available Features",
+      "pageLabelOr": "ଉପଲବ୍ଧ ସୁବିଧା ଦେଖନ୍ତୁ",
+      "sourceFile": "features.html",
+      "verificationDate": "2026-12-17",
+      "availability": "unavailable"
+    },
+    {
+      "id": "ks-office-address",
+      "category": "contact",
+      "questionEn": "Where Is Your Office Located?",
+      "answerEn": "Our office is located at: Plot no 505/1597, Room No. 14, Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003. Office hours are Monday to Saturday, 09:00 AM – 06:00 PM IST.",
+      "questionOr": "ଆପଣଙ୍କ କାର୍ଯ୍ୟାଳୟ କେଉଁଠାରେ ଅବସ୍ଥିତ?",
+      "answerOr": "ଆମର କାର୍ଯ୍ୟାଳୟ ଠିକଣା: ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪, ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩। କାର୍ଯ୍ୟାଳୟ ସମୟ: ସୋମବାର – ଶନିବାର, ସକାଳ ୦୯:୦୦ – ସନ୍ଧ୍ୟା ୦୬:୦୦।",
+      "variations": [
+        "Where is your office",
+        "Office address",
+        "STPI Jayapur location",
+        "Office timings",
+        "ଆପଣଙ୍କ ଅଫିସ୍ କେଉଁଠି ଅଛି",
+        "ଅଫିସ୍ ଠିକଣା କୁହନ୍ତୁ",
+        "Where Is Your Office?",
+        "ଆପଣଙ୍କ କାର୍ଯ୍ୟାଳୟ କେଉଁଠି?",
+        "Get directions"
+      ],
+      "romanOdia": [
+        "office kouthi achhi",
+        "thikana kuhantu",
+        "jayapur office address",
+        "tumara office kouthi"
+      ],
+      "keywords": [
+        "office",
+        "address",
+        "jayapur",
+        "koraput",
+        "stpi",
+        "location",
+        "hours",
+        "ଠିକଣା",
+        "କାର୍ଯ୍ୟାଳୟ"
+      ],
+      "pageLink": "contact.html",
+      "pageLabelEn": "View Office & Map",
+      "pageLabelOr": "କାର୍ଯ୍ୟାଳୟ ଓ ମାନଚିତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "contact.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-contact-team",
+      "category": "contact",
+      "questionEn": "How Do I Contact Your Team?",
+      "answerEn": "Call Or WhatsApp +91 9438754108 Or Email amakrushi15@gmail.com. The Contact Form Displays A Local Message Only.",
+      "questionOr": "ମୁଁ ଆପଣଙ୍କ ଦଳ ସହ କିପରି ଯୋଗାଯୋଗ କରିବି?",
+      "answerOr": "+91 9438754108 ରେ ଫୋନ୍ ବା ହ୍ୱାଟ୍ସଆପ୍ କରନ୍ତୁ କିମ୍ବା amakrushi15@gmail.com କୁ ଇମେଲ୍ କରନ୍ତୁ। ଯୋଗାଯୋଗ ଫର୍ମ କେବଳ ସ୍ଥାନୀୟ ବାର୍ତ୍ତା ଦେଖାଏ।",
+      "variations": [
+        "How do I contact your team",
+        "Phone number and email",
+        "Customer support contact",
+        "Helpdesk email",
+        "ଯୋଗାଯୋଗ ନମ୍ବର କଣ",
+        "କେମିତି କଥା ହେବି",
+        "Contact Us",
+        "ଯୋଗାଯୋଗ",
+        "How do I contact you",
+        "Contact",
+        "ତୁମର ଫୋନ୍ ନମ୍ବର"
+      ],
+      "romanOdia": [
+        "contact number kana",
+        "kemiti jogajoga karibi",
+        "phone number kuhantu",
+        "team ku kemiti dakibi"
+      ],
+      "keywords": [
+        "contact",
+        "phone",
+        "email",
+        "support",
+        "helpdesk",
+        "9438754108",
+        "ଯୋଗାଯୋଗ",
+        "ଫୋନ୍",
+        "ଇମେଲ୍"
+      ],
+      "pageLink": "contact.html",
+      "pageLabelEn": "Go To Contact Page",
+      "pageLabelOr": "ଯୋଗାଯୋଗ ପୃଷ୍ଠାକୁ ଯାଆନ୍ତୁ",
+      "sourceFile": "contact.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-whatsapp-support",
+      "category": "contact",
+      "questionEn": "How Can I Message Mo Krushi On WhatsApp?",
+      "answerEn": "Click the green WhatsApp floating button on the bottom-right side of any page (or use +91 9438754108) to open a direct WhatsApp chat with our support team.",
+      "questionOr": "ହ୍ୱାଟ୍ସଆପ୍‌ରେ ମୋ କୃଷି ସହ କିପରି କଥା ହେବି?",
+      "answerOr": "ଯେକୌଣସି ପୃଷ୍ଠାର ଡାହାଣ ପଟେ ଥିବା ସବୁଜ ହ୍ୱାଟ୍ସଆପ୍ ବଟନ୍‌ରେ କ୍ଲିକ୍ କରନ୍ତୁ (କିମ୍ବା +91 9438754108 ନମ୍ବର ବ୍ୟବହାର କରନ୍ତୁ) ଏବଂ ସିଧାସଳଖ ଆମ ସହାୟତା ଦଳ ସହ ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ।",
+      "variations": [
+        "WhatsApp number",
+        "Chat on WhatsApp",
+        "WhatsApp support link",
+        "ହ୍ୱାଟ୍ସଆପ୍ ନମ୍ବର କଣ",
+        "ହ୍ୱାଟ୍ସଆପ୍‌ରେ ମେସେଜ୍ କରିବି"
+      ],
+      "romanOdia": [
+        "whatsapp number kana",
+        "whatsapp re message karibi"
+      ],
+      "keywords": [
+        "whatsapp",
+        "chat",
+        "message",
+        "9438754108",
+        "ହ୍ୱାଟ୍ସଆପ୍"
+      ],
+      "pageLink": "contact.html",
+      "pageLabelEn": "Contact Us",
+      "pageLabelOr": "ଯୋଗାଯୋଗ କରନ୍ତୁ",
+      "sourceFile": "home.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-legal-privacy-terms",
+      "category": "legal",
+      "questionEn": "Where Can I Read The Privacy Policy And Terms And Conditions?",
+      "answerEn": "Open Privacy Policy or Terms And Conditions in the top information bar. Each opens a PDF in a new tab.",
+      "questionOr": "ଗୋପନୀୟତା ନୀତି ଏବଂ ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ କେଉଁଠି ପଢ଼ିପାରିବି?",
+      "answerOr": "ଉପର ସୂଚନା ପଟିରେ ଗୋପନୀୟତା ନୀତି ବା ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ ବାଛନ୍ତୁ। PDF ନୂଆ ଟ୍ୟାବ୍‌ରେ ଖୋଲିବ।",
+      "variations": [
+        "Privacy Policy",
+        "Terms and Conditions",
+        "Legal documents",
+        "ଗୋପନୀୟତା ନୀତି",
+        "ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ",
+        "Terms And Conditions"
+      ],
+      "romanOdia": [
+        "privacy policy kouthi achhi",
+        "terms and conditions",
+        "niyama kana"
+      ],
+      "keywords": [
+        "privacy",
+        "policy",
+        "terms",
+        "conditions",
+        "legal",
+        "pdf",
+        "ଗୋପନୀୟତା",
+        "ନିୟମ"
+      ],
+      "pageLink": "assets/documents/privacy-policy.pdf",
+      "pageLabelEn": "Open Privacy Policy",
+      "pageLabelOr": "ଗୋପନୀୟତା ନୀତି ଦେଖନ୍ତୁ",
+      "sourceFile": "home.html",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-navigation-language",
+      "category": "navigation",
+      "questionEn": "How Do I Switch Between Odia And English?",
+      "answerEn": "Use The Header Language Toggle For The Website. Use Change Language Inside Chat For Replies. Clear Conversation Starts A New Language Choice.",
+      "questionOr": "ମୁଁ ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷା କିପରି ବଦଳାଇବି?",
+      "answerOr": "ସାଇଟ୍ ପାଇଁ ଉପରେ ଭାଷା ବାଛନ୍ତୁ। ଚାଟ୍ ପାଇଁ ଭାଷା ବଦଳାନ୍ତୁ ବାଛନ୍ତୁ। କଥାବାର୍ତ୍ତା ସଫା କଲେ ପୁଣି ଭାଷା ବାଛିବେ।",
+      "variations": [
+        "How to change language",
+        "Switch to Odia",
+        "Switch to English",
+        "Language toggle",
+        "ଭାଷା କିପରି ବଦଳାଇବି",
+        "ଇଂରାଜୀ ବା ଓଡ଼ିଆ କିପରି କରିବି",
+        "Change Website Language",
+        "ୱେବସାଇଟ୍ ଭାଷା"
+      ],
+      "romanOdia": [
+        "bhasha kemiti badalaibi",
+        "odia english change",
+        "bhasa badalaiba"
+      ],
+      "keywords": [
+        "language",
+        "odia",
+        "english",
+        "toggle",
+        "switch",
+        "ଭାଷା",
+        "ଓଡ଼ିଆ",
+        "ଇଂରାଜୀ"
+      ],
+      "pageLink": "features.html",
+      "pageLabelEn": "Explore All Features",
+      "pageLabelOr": "ସମସ୍ତ ସୁବିଧା ଦେଖନ୍ତୁ",
+      "sourceFile": "home.js",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-data-sources",
+      "category": "farming-data",
+      "questionEn": "What Official Data Sources Does Mo Krushi Use?",
+      "answerEn": "Mo Krushi uses verified agricultural datasets including Odisha Agriculture Statistics (OAS 2023–24), Crop Contingency Plan 2025, SRC Bhubaneswar rainfall records (2023), and published Scale of Finance / MSP / Farm Harvest Price reference tables.",
+      "questionOr": "ମୋ କୃଷି କେଉଁ ପ୍ରାମାଣିକ ତଥ୍ୟ ଉତ୍ସ ବ୍ୟବହାର କରେ?",
+      "answerOr": "ମୋ କୃଷି ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ (OAS 2023–24), ଫସଲ ଆପଦକାଳୀନ ଯୋଜନା ୨୦୨୫, SRC ଭୁବନେଶ୍ୱର ବର୍ଷା ତଥ୍ୟ (୨୦୨୩) ଏବଂ ପ୍ରକାଶିତ Scale of Finance / MSP / Farm Harvest Price ସାରଣୀ ବ୍ୟବହାର କରେ।",
+      "variations": [
+        "Where does your data come from",
+        "Data sources used by Mo Krushi",
+        "Are the farming statistics verified",
+        "ତଥ୍ୟ କେଉଁଠୁ ଆସିଛି",
+        "ଏହି ତଥ୍ୟ ପ୍ରାମାଣିକ କି"
+      ],
+      "romanOdia": [
+        "tathya kouthu asichhi",
+        "data source kana"
+      ],
+      "keywords": [
+        "sources",
+        "oas",
+        "statistics",
+        "verified",
+        "contingency plan",
+        "src",
+        "ଉତ୍ସ",
+        "ପ୍ରାମାଣିକ"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Farming Data",
+      "pageLabelOr": "ଚାଷ ତଥ୍ୟ ଦେଖନ୍ତୁ",
+      "sourceFile": "assets/data/agriculture-data-sources.json",
+      "verificationDate": "2026-12-17",
+      "availability": "available"
+    },
+    {
+      "id": "ks-land",
+      "category": "crop-advisory",
+      "questionEn": "How Do I Enter Land Size?",
+      "questionOr": "ଜମିର ଆକାର କିପରି ଦେବି?",
+      "answerEn": "Enter A Positive Number Of Acres. Decimals Are Allowed. Use Plus Or Minus For One-Acre Steps.",
+      "answerOr": "ଶୂନରୁ ଅଧିକ ଏକର ଲେଖନ୍ତୁ। ଦଶମିକ ଚଳିବ। ଯୋଗ ବା ବିୟୋଗ ଦ୍ୱାରା ଏକ ଏକର ବଦଳାନ୍ତୁ।",
+      "keywords": [
+        "land size",
+        "acres",
+        "ଏକର"
+      ],
+      "variations": [
+        "land size",
+        "ଜମିର ଆକାର କେମିତି ଦେବି"
+      ],
+      "romanOdia": [
+        "jami kete acre",
+        "mate jami kete acre kuhantu"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-source",
+      "category": "crop-advisory",
+      "questionEn": "Which Water Source Should I Select?",
+      "questionOr": "କେଉଁ ଜଳ ଉତ୍ସ ବାଛିବି?",
+      "answerEn": "Select Canal, Water Pump Or Other Resource. The Other Source Name Is Optional. A Source Alone Cannot Confirm Adequate Irrigation.",
+      "answerOr": "କେନାଲ, ପାଣି ପମ୍ପ ବା ଅନ୍ୟ ଉତ୍ସ ବାଛନ୍ତୁ। ଅନ୍ୟ ଉତ୍ସର ନାମ ଇଚ୍ଛାଧୀନ। ଉତ୍ସରୁ ପାଣି ପର୍ଯ୍ୟାପ୍ତ କି ଜଣାଯାଏ ନାହିଁ।",
+      "keywords": [
+        "water source",
+        "pump",
+        "canal",
+        "ଜଳ ଉତ୍ସ"
+      ],
+      "variations": [
+        "water source",
+        "କେଉଁ ଜଳ ଉତ୍ସ ବାଛିବି"
+      ],
+      "romanOdia": [
+        "pani kouthu ase",
+        "mate pani kouthu ase kuhantu"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-yield",
+      "category": "crop-advisory",
+      "questionEn": "How Is Yield Calculated?",
+      "questionOr": "ଅମଳ ହିସାବ କିପରି ହୁଏ?",
+      "answerEn": "Acres × 0.40468564224 Converts To Hectares. Multiply By Historical kg/ha For Estimated Kilograms. Divide By 100 For Quintals. Harvest Is Not Guaranteed.",
+      "answerOr": "ଏକରକୁ ୦.୪୦୪୬୮୫୬୪୨୨୪ ରେ ଗୁଣି ହେକ୍ଟର ପାଆନ୍ତୁ। ପୂର୍ବ ହେକ୍ଟର ପିଛା ଅମଳରେ ଗୁଣିଲେ କିଗ୍ରା ଓ ୧୦୦ ରେ ଭାଗ କଲେ କ୍ୱିଣ୍ଟାଲ ମିଳେ। ଅମଳ ନିଶ୍ଚିତ ନୁହେଁ।",
+      "keywords": [
+        "yield formula",
+        "expected yield",
+        "ଅମଳ ହିସାବ"
+      ],
+      "variations": [
+        "yield formula",
+        "ଅମଳ ହିସାବ କେମିତି ହୁଏ"
+      ],
+      "romanOdia": [
+        "amala hisaba kemiti",
+        "amala hisaba kipari"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-expenses",
+      "category": "crop-advisory",
+      "questionEn": "How Is Cultivation Cost Calculated?",
+      "questionOr": "ଚାଷ ଖର୍ଚ୍ଚ କିପରି ହିସାବ ହୁଏ?",
+      "answerEn": "Acres × The District Scale Of Finance Per Acre Gives A Benchmark. Open Sources & Cost Reference To Replace It With Your Total Per Acre. Include Irrigation Once.",
+      "answerOr": "ଏକର ପିଛା ଜିଲ୍ଲାର ଋଣ ମାନଦଣ୍ଡକୁ ଏକରରେ ଗୁଣି ଆକଳନ ହୁଏ। ଖର୍ଚ୍ଚ ସନ୍ଦର୍ଭରେ ନିଜର ଏକର ପିଛା ଖର୍ଚ୍ଚ ଦିଅନ୍ତୁ। ଜଳସେଚନ ଥରେ ଯୋଡ଼ନ୍ତୁ।",
+      "keywords": [
+        "cost formula",
+        "cultivation expenses",
+        "scale of finance"
+      ],
+      "variations": [
+        "cost formula",
+        "ଚାଷ ଖର୍ଚ୍ଚ କେମିତି ହିସାବ ହୁଏ"
+      ],
+      "romanOdia": [
+        "chasa kharcha hisaba",
+        "mate chasa kharcha hisaba kuhantu"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-profit",
+      "category": "crop-advisory",
+      "questionEn": "How Is Profit Calculated?",
+      "questionOr": "ଲାଭ କିପରି ହିସାବ ହୁଏ?",
+      "answerEn": "Revenue Uses Estimated Quintals × Historical Price Per Quintal. Profit Subtracts Cultivation Cost. An MSP Fallback Is A Reference, Not A Sale Price. Losses Are Possible.",
+      "answerOr": "ଆନୁମାନିକ କ୍ୱିଣ୍ଟାଲକୁ ପୂର୍ବ ଦରରେ ଗୁଣି ମୋଟ ଆୟ ମିଳେ। ଖର୍ଚ୍ଚ କାଟିଲେ ଲାଭ ମିଳେ। MSP ଆଧାର ମାତ୍ର। କ୍ଷତି ମଧ୍ୟ ହୋଇପାରେ।",
+      "keywords": [
+        "profit",
+        "revenue",
+        "income",
+        "ଲାଭ"
+      ],
+      "variations": [
+        "profit",
+        "ଲାଭ କେମିତି ହିସାବ ହୁଏ"
+      ],
+      "romanOdia": [
+        "labha kemiti hue",
+        "labha kipari hue"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-reset",
+      "category": "crop-advisory",
+      "questionEn": "How Do I Reset Plan Your Crop?",
+      "questionOr": "ଫସଲ ଯୋଜନା କିପରି ସଫା କରିବି?",
+      "answerEn": "Reset Clears Farm Details And Custom Costs And Returns To Smart Picks. Switching Tabs Keeps Common Inputs.",
+      "answerOr": "ରିସେଟ୍ କଲେ ଜମି ଓ ନିଜ ଖର୍ଚ୍ଚର ତଥ୍ୟ ସଫା ହୋଇ ସ୍ମାର୍ଟ ପିକ୍ସ ଖୋଲେ। ଟ୍ୟାବ୍ ବଦଳାଇଲେ ସାଧାରଣ ତଥ୍ୟ ରହେ।",
+      "keywords": [
+        "reset advisory",
+        "clear expenses"
+      ],
+      "variations": [
+        "reset advisory",
+        "ଫସଲ ଯୋଜନା କେମିତି ସଫା କରିବି"
+      ],
+      "romanOdia": [
+        "fasal reset kemiti",
+        "fasal reset kipari"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-soil-improve",
+      "category": "soil-health",
+      "questionEn": "How Do I Improve My Soil?",
+      "questionOr": "ମାଟିର ଗୁଣ କିପରି ସୁଧାରିବି?",
+      "answerEn": "Well-Decomposed Compost Helps Soil Structure. Explore Soil Testing Before Choosing Amendments.",
+      "answerOr": "ପଚା ଖତ ମାଟିର ଗଠନ ସୁଧାରେ। ସଂଶୋଧକ ବାଛିବା ପୂର୍ବରୁ ମାଟି ପରୀକ୍ଷା ବିଷୟରେ ଜାଣନ୍ତୁ।",
+      "keywords": [
+        "soil quality",
+        "improve soil",
+        "ମାଟିର ଗୁଣ"
+      ],
+      "variations": [
+        "soil quality",
+        "ମାଟିର ଗୁଣ କେମିତି ସୁଧାରିବି",
+        "How can I improve soil quality"
+      ],
+      "romanOdia": [
+        "mo mati pain kana bhala",
+        "mate mo mati pain kana bhala kuhantu"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-soil-inputs",
+      "category": "soil-health",
+      "questionEn": "How Do I Use Analyze Soil?",
+      "questionOr": "ମାଟି ବିଶ୍ଳେଷଣ କିପରି କରିବି?",
+      "answerEn": "Choose The Soil Type, Organic Matter Level And Irrigation Type That Match Your Field. Add pH If Known. Analyze Soil Shows Guidance. Soil Testing Can Check Your Inputs.",
+      "answerOr": "ମାଟିର ପ୍ରକାର, ଜୈବ ପଦାର୍ଥ ସ୍ତର ଓ ଜଳସେଚନ ପ୍ରକାର ବାଛନ୍ତୁ। ଜଣାଥିଲେ pH ଦିଅନ୍ତୁ। ବିଶ୍ଳେଷଣରୁ ପରାମର୍ଶ ମିଳେ। ମାଟି ପରୀକ୍ଷା କରି ଯାଞ୍ଚ କରନ୍ତୁ।",
+      "keywords": [
+        "organic matter",
+        "irrigation type",
+        "analyze soil"
+      ],
+      "variations": [
+        "organic matter",
+        "ମାଟି ବିଶ୍ଳେଷଣ କେମିତି କରିବି"
+      ],
+      "romanOdia": [
+        "mati bislesana kemiti",
+        "mati bislesana kipari"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-weather-refresh",
+      "category": "weather",
+      "questionEn": "How Do I Refresh The Forecast?",
+      "questionOr": "ପାଣିପାଗ ତଥ୍ୟ କିପରି ତାଜା କରିବି?",
+      "answerEn": "Use Refresh To Request Updated Conditions. Check The Timestamp And Any Outdated Label. Reset Clears The District.",
+      "answerOr": "ତାଜା ତଥ୍ୟ ପାଇଁ ରିଫ୍ରେଶ୍ କରନ୍ତୁ। ସମୟ ଓ ପୁରୁଣା ତଥ୍ୟ ଚିହ୍ନ ଦେଖନ୍ତୁ। ରିସେଟ୍ ଜିଲ୍ଲା ଚୟନ ସଫା କରେ।",
+      "keywords": [
+        "refresh weather",
+        "weather reset"
+      ],
+      "variations": [
+        "refresh weather",
+        "ପାଣିପାଗ ତଥ୍ୟ କେମିତି ତାଜା କରିବି"
+      ],
+      "romanOdia": [
+        "panipaga refresh kemiti",
+        "panipaga refresh kipari"
+      ],
+      "pageLink": "weather-updates.html",
+      "pageLabelEn": "Open Weather Updates",
+      "pageLabelOr": "ପାଣିପାଗ ସୂଚନା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-alerts",
+      "category": "weather",
+      "questionEn": "Are Farming Alerts Official Warnings?",
+      "questionOr": "ଚାଷ ସତର୍କତା ସରକାରୀ କି?",
+      "answerEn": "Farming Alerts Are Automated Suggestions. Check Official Warnings Separately. Rain Probability Does Not Specify Rainfall Amount.",
+      "answerOr": "ଚାଷ ସତର୍କତା ସ୍ୱୟଂଚାଳିତ ପରାମର୍ଶ। ସରକାରୀ ଚେତାବନୀ ଅଲଗା ଯାଞ୍ଚ କରନ୍ତୁ। ବର୍ଷା ସମ୍ଭାବନାରୁ ପରିମାଣ ଜଣାଯାଏ ନାହିଁ।",
+      "keywords": [
+        "farming alerts",
+        "weather warning"
+      ],
+      "variations": [
+        "farming alerts",
+        "ଚାଷ ସତର୍କତା ସରକାରୀ କି"
+      ],
+      "romanOdia": [
+        "panipaga chetabani",
+        "mate panipaga chetabani kuhantu"
+      ],
+      "pageLink": "weather-updates.html",
+      "pageLabelEn": "Open Weather Updates",
+      "pageLabelOr": "ପାଣିପାଗ ସୂଚନା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-scheme-search",
+      "category": "schemes",
+      "questionEn": "How Do I Apply For A Scheme?",
+      "questionOr": "ଯୋଜନା ଆବେଦନ କିପରି କରିବି?",
+      "answerEn": "Search By Name Or Category. Open Details For Eligibility And The Official Portal. Show All Schemes Clears Filters. Mo Krushi Does Not Accept Applications.",
+      "answerOr": "ନାମ ବା ବର୍ଗ ଅନୁସାରେ ଖୋଜନ୍ତୁ। ବିବରଣୀରେ ଯୋଗ୍ୟତା ଓ ସରକାରୀ ପୋର୍ଟାଲ ଦେଖନ୍ତୁ। ସବୁ ଯୋଜନା ବାଛିଲେ ଫିଲ୍ଟର ସଫା ହୁଏ। ମୋ କୃଷି ଆବେଦନ ନିଏ ନାହିଁ।",
+      "keywords": [
+        "apply for scheme",
+        "scheme search",
+        "eligibility"
+      ],
+      "variations": [
+        "apply for scheme",
+        "ଯୋଜନା ଆବେଦନ କେମିତି କରିବି"
+      ],
+      "romanOdia": [
+        "yojana abedana kemiti",
+        "yojana abedana kipari"
+      ],
+      "pageLink": "government-schemes.html",
+      "pageLabelEn": "Browse Government Schemes",
+      "pageLabelOr": "ସରକାରୀ ଯୋଜନା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-calendar",
+      "category": "farming-data",
+      "questionEn": "How Do I Use The Crop Calendar?",
+      "questionOr": "ଫସଲ ପଞ୍ଜିକା କିପରି ଦେଖିବି?",
+      "answerEn": "Choose Season, District And Crop To See Available Sowing And Harvest Windows. The Stage Pictures Are Illustrative.",
+      "answerOr": "ଋତୁ, ଜିଲ୍ଲା ଓ ଫସଲ ବାଛି ବୁଣା ଓ ଅମଳ ସମୟ ଦେଖନ୍ତୁ। ଚିତ୍ରଗୁଡ଼ିକ ଉଦାହରଣ ମାତ୍ର।",
+      "keywords": [
+        "seasonal crop calendar",
+        "crop calendar"
+      ],
+      "variations": [
+        "seasonal crop calendar",
+        "ଫସଲ ପଞ୍ଜିକା କେମିତି ଦେଖିବି"
+      ],
+      "romanOdia": [
+        "fasal panjika kemiti",
+        "fasal panjika kipari"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-map",
+      "category": "farming-data",
+      "questionEn": "How Do I Reset The Map?",
+      "questionOr": "ମାନଚିତ୍ର କିପରି ସଫା କରିବି?",
+      "answerEn": "Select A District On The Map Or List. Reset Map View Clears The District. Reset Filters Also Restores The Reporting Year And Other Filters.",
+      "answerOr": "ମାନଚିତ୍ର ବା ତାଲିକାରୁ ଜିଲ୍ଲା ବାଛନ୍ତୁ। ମାନଚିତ୍ର ରିସେଟ୍ ଜିଲ୍ଲା ସଫା କରେ। ଫିଲ୍ଟର ରିସେଟ୍ ବର୍ଷ ଓ ଅନ୍ୟ ଚୟନ ମଧ୍ୟ ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଏ।",
+      "keywords": [
+        "reset map",
+        "reset filters",
+        "district map"
+      ],
+      "variations": [
+        "reset map",
+        "ମାନଚିତ୍ର କେମିତି ସଫା କରିବି"
+      ],
+      "romanOdia": [
+        "map reset kemiti",
+        "map reset kipari"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-coverage",
+      "category": "farming-data",
+      "questionEn": "What Does Irrigation Coverage Mean?",
+      "questionOr": "ଜଳସେଚନ ହାର କଣ?",
+      "answerEn": "Net Irrigated Area Divided By Net Sown Area × 100. This Does Not Measure Reliability.",
+      "answerOr": "ନିଟ ଜଳସେଚିତ ଜମିକୁ ନିଟ ବୁଣା ଜମିରେ ଭାଗ କରି ୧୦୦ ରେ ଗୁଣନ କରାଯାଏ। ଏହା ନିୟମିତ ଜଳ ଯୋଗାଣ ସୂଚାଏ ନାହିଁ।",
+      "keywords": [
+        "irrigation coverage"
+      ],
+      "variations": [
+        "irrigation coverage",
+        "ଜଳସେଚନ ହାର କଣ"
+      ],
+      "romanOdia": [
+        "jalasechana hara kana",
+        "mate jalasechana hara kana kuhantu"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-intensity",
+      "category": "farming-data",
+      "questionEn": "What Is Cropping Intensity?",
+      "questionOr": "ଫସଲ ସଘନତା କଣ?",
+      "answerEn": "Gross Cropped Area Counts Multiple Seasons. Compare It With Net Sown Area To Understand Overall Land Use Across Seasons.",
+      "answerOr": "ମୋଟ ଫସଲ ଜମିରେ ଏକାଧିକ ଋତୁ ଗଣାଯାଏ। ନିଟ ବୁଣା ଜମି ସହ ତୁଳନା କଲେ ଜମି ବ୍ୟବହାର ବୁଝିହେବ।",
+      "keywords": [
+        "cropping intensity"
+      ],
+      "variations": [
+        "cropping intensity",
+        "ଫସଲ ସଘନତା କଣ"
+      ],
+      "romanOdia": [
+        "fasal saghanata kana",
+        "mate fasal saghanata kana kuhantu"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-hours",
+      "category": "contact",
+      "questionEn": "What Are Your Office Hours?",
+      "questionOr": "କାର୍ଯ୍ୟାଳୟ ସମୟ କେତେ?",
+      "answerEn": "Monday To Saturday, 09:00 AM To 06:00 PM IST At Jayapur.",
+      "answerOr": "ଜୟପୁରରେ ସୋମବାରରୁ ଶନିବାର ସକାଳ ୯ରୁ ସନ୍ଧ୍ୟା ୬ଟା IST।",
+      "keywords": [
+        "working hours",
+        "office hours"
+      ],
+      "variations": [
+        "working hours",
+        "କାର୍ଯ୍ୟାଳୟ ସମୟ କେତେ"
+      ],
+      "romanOdia": [
+        "office samaya kete",
+        "mate office samaya kete kuhantu"
+      ],
+      "pageLink": "contact.html",
+      "pageLabelEn": "View Office & Map",
+      "pageLabelOr": "କାର୍ଯ୍ୟାଳୟ ଓ ମାନଚିତ୍ର ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-tools",
+      "category": "navigation",
+      "questionEn": "Where Are The Tools?",
+      "questionOr": "ସୁବିଧା କେଉଁଠି?",
+      "answerEn": "Open Features And Select View Details Below A Photograph. Use All Features To Return. Equipment Rental And Pesticide Marketplace Are Coming Soon.",
+      "answerOr": "ସୁବିଧା ପୃଷ୍ଠାରେ ଫଟୋ ତଳେ ବିବରଣୀ ବାଛନ୍ତୁ। ଫେରିବାକୁ ସମସ୍ତ ସୁବିଧା ବାଛନ୍ତୁ। ଯନ୍ତ୍ର ଭଡ଼ା ଓ କୀଟନାଶକ ବଜାର ଏବେ ଉପଲବ୍ଧ ନାହିଁ।",
+      "keywords": [
+        "explore tools",
+        "view details"
+      ],
+      "variations": [
+        "explore tools",
+        "ସୁବିଧା କେଉଁଠି"
+      ],
+      "romanOdia": [
+        "tools kouthi",
+        "mate tools kouthi kuhantu"
+      ],
+      "pageLink": "features.html",
+      "pageLabelEn": "Explore All Features",
+      "pageLabelOr": "ସମସ୍ତ ସୁବିଧା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-chat",
+      "category": "navigation",
+      "questionEn": "How Do I Clear This Chat?",
+      "questionOr": "ଚାଟ୍ କିପରି ସଫା କରିବି?",
+      "answerEn": "Use The Bin To Start Again. Minimize Keeps The Conversation In This Tab. Replies Use Local Website Data.",
+      "answerOr": "ପୁଣି ଆରମ୍ଭ ପାଇଁ ଡଷ୍ଟବିନ୍ ବାଛନ୍ତୁ। ଛୋଟ କଲେ ଏହି ଟ୍ୟାବ୍‌ରେ କଥାବାର୍ତ୍ତା ରହେ। ଉତ୍ତର ସାଇଟ୍ ତଥ୍ୟ ଆଧାରିତ।",
+      "keywords": [
+        "clear conversation",
+        "minimize chat"
+      ],
+      "variations": [
+        "clear conversation",
+        "ଚାଟ୍ କେମିତି ସଫା କରିବି"
+      ],
+      "romanOdia": [
+        "chat clear kemiti",
+        "chat clear kipari"
+      ],
+      "pageLink": "features.html",
+      "pageLabelEn": "Explore All Features",
+      "pageLabelOr": "ସମସ୍ତ ସୁବିଧା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-safety",
+      "category": "contact",
+      "questionEn": "Can You Prescribe A Pesticide Dose?",
+      "questionOr": "କୀଟନାଶକ ମାତ୍ରା କହିପାରିବେ କି?",
+      "answerEn": "I Cannot Prescribe Treatments Or Dosages. Ask A Qualified Local Agricultural Adviser To Assess Your Field.",
+      "answerOr": "ମୁଁ ଔଷଧ ବା ମାତ୍ରା ନିର୍ଦ୍ଧାରଣ କରେ ନାହିଁ। ସ୍ଥାନୀୟ କୃଷି ବିଶେଷଜ୍ଞଙ୍କ ପରାମର୍ଶ ନିଅନ୍ତୁ।",
+      "keywords": [
+        "dosage",
+        "pesticide dose"
+      ],
+      "variations": [
+        "dosage",
+        "କୀଟନାଶକ ମାତ୍ରା କହିପାରିବେ କି"
+      ],
+      "romanOdia": [
+        "ousadha kete debi",
+        "mate ousadha kete debi kuhantu"
+      ],
+      "pageLink": "contact.html",
+      "pageLabelEn": "View Office & Map",
+      "pageLabelOr": "କାର୍ଯ୍ୟାଳୟ ଓ ମାନଚିତ୍ର ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-vision",
+      "category": "company",
+      "questionEn": "What Is Your Vision?",
+      "questionOr": "ଆପଣଙ୍କ ଦୃଷ୍ଟିକୋଣ କଣ?",
+      "answerEn": "Every Farmer In Odisha Should Have Timely Access To Agricultural Knowledge Across Languages, Distances And Technology Barriers.",
+      "answerOr": "ଭାଷା, ଦୂରତା ବା ପ୍ରଯୁକ୍ତି ବାଧା ନହୋଇ ଓଡ଼ିଶାର ସମସ୍ତ ଚାଷୀ ଠିକ୍ ସମୟରେ କୃଷି ଜ୍ଞାନ ପାଇବା ଆମର ଦୃଷ୍ଟିକୋଣ।",
+      "keywords": [
+        "our vision",
+        "vision",
+        "ଦୃଷ୍ଟିକୋଣ"
+      ],
+      "variations": [
+        "our vision",
+        "ଆପଣଙ୍କ ଦୃଷ୍ଟିକୋଣ କଣ"
+      ],
+      "romanOdia": [
+        "tumara drustikona kana",
+        "mate tumara drustikona kana kuhantu"
+      ],
+      "pageLink": "about.html",
+      "pageLabelEn": "About Us",
+      "pageLabelOr": "ଆମ ବିଷୟରେ"
+    },
+    {
+      "id": "ks-assistant",
+      "category": "navigation",
+      "questionEn": "What Is Krushi-Shati?",
+      "questionOr": "କୃଷି ସାଥୀ କିଏ?",
+      "answerEn": "I Answer From Mo Krushi Pages And Local Records. Ask About A District, Crop, Soil Or Scheme. I Cannot Confirm Bookings Or Read Live Weather. Explore the Mo Krushi Drone and soil testing device under Product.",
+      "answerOr": "ମୁଁ ମୋ କୃଷି ପୃଷ୍ଠା ଓ ସ୍ଥାନୀୟ ତଥ୍ୟରୁ ଉତ୍ତର ଦିଏ। ଜିଲ୍ଲା, ଫସଲ, ମାଟି ବା ଯୋଜନା ବିଷୟରେ ପଚାରନ୍ତୁ। ବୁକିଂ ନିଶ୍ଚିତ କରିବା ବା ସଦ୍ୟ ପାଣିପାଗ କହିବା ସମ୍ଭବ ନୁହେଁ। ଉତ୍ପାଦ ବିଭାଗରେ ମୋ କୃଷି ଡ୍ରୋନ୍ ଓ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ।",
+      "keywords": [
+        "krushi shati",
+        "krushi-shati",
+        "କୃଷି ସାଥୀ"
+      ],
+      "variations": [
+        "krushi shati",
+        "କୃଷି ସାଥୀ କିଏ",
+        "What can you do",
+        "Who are you",
+        "ତୁମେ କିଏ"
+      ],
+      "romanOdia": [
+        "krushi sathi kie",
+        "mate krushi sathi kie kuhantu"
+      ],
+      "pageLink": "features.html",
+      "pageLabelEn": "Explore All Features",
+      "pageLabelOr": "ସମସ୍ତ ସୁବିଧା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-search",
+      "category": "navigation",
+      "questionEn": "How Do I Find A Page?",
+      "questionOr": "ପୃଷ୍ଠା କିପରି ଖୋଜିବି?",
+      "answerEn": "Search The Header For A Matching Section Or Use The Mobile Menu. The Up Arrow Returns To The Top After Scrolling.",
+      "answerOr": "ଉପରେ ଖୋଜନ୍ତୁ ବା ଫୋନରେ ମେନୁ ଖୋଲନ୍ତୁ। ତଳକୁ ଗଲା ପରେ ଉପର ତୀର ବାଛି ଫେରନ୍ତୁ।",
+      "keywords": [
+        "website search",
+        "search",
+        "ଖୋଜନ୍ତୁ"
+      ],
+      "variations": [
+        "website search",
+        "ପୃଷ୍ଠା କେମିତି ଖୋଜିବି"
+      ],
+      "romanOdia": [
+        "page kemiti khojibi",
+        "page kipari khojibi"
+      ],
+      "pageLink": "features.html",
+      "pageLabelEn": "Explore All Features",
+      "pageLabelOr": "ସମସ୍ତ ସୁବିଧା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-soil-organic",
+      "category": "soil-health",
+      "questionEn": "What If I Do Not Know My Organic Matter Level?",
+      "questionOr": "ଜୈବ ପଦାର୍ଥ ସ୍ତର ଜଣା ନାହିଁ କଣ କରିବି?",
+      "answerEn": "Choose Low, Medium Or High If Known. Otherwise Choose Not Sure. Soil Testing Can Help Verify The Level.",
+      "answerOr": "ଜଣାଥିଲେ କମ୍, ମଧ୍ୟମ ବା ଅଧିକ ବାଛନ୍ତୁ। ନଚେତ ଜଣା ନାହିଁ ବାଛନ୍ତୁ। ମାଟି ପରୀକ୍ଷା କରି ଜାଣିପାରିବେ।",
+      "keywords": [
+        "organic matter level",
+        "ଜୈବ ପଦାର୍ଥ ସ୍ତର"
+      ],
+      "variations": [
+        "organic matter level",
+        "ଜୈବ ପଦାର୍ଥ ସ୍ତର ଜଣା ନାହିଁ କଣ କରିବି"
+      ],
+      "romanOdia": [
+        "mati re jaibika padartha kete",
+        "mate mati re jaibika padartha kete kuhantu"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-soil-irrigation",
+      "category": "soil-health",
+      "questionEn": "What Irrigation Types Can I Choose?",
+      "questionOr": "କେଉଁ ଜଳସେଚନ ପ୍ରକାର ବାଛିବି?",
+      "answerEn": "Select Rainfed, Canal, Water Pump, Drip, Sprinkler Or Other Resource In Soil Health Tips. Soil Testing Can Help Assess Your Field.",
+      "answerOr": "ବର୍ଷାନିର୍ଭର, କେନାଲ, ପାଣି ପମ୍ପ, ବୁନ୍ଦା, ସ୍ପ୍ରିଙ୍କଲର ବା ଅନ୍ୟ ଉତ୍ସ ବାଛନ୍ତୁ। ଜମି ଯାଞ୍ଚ ପାଇଁ ମାଟି ପରୀକ୍ଷା ଦେଖନ୍ତୁ।",
+      "keywords": [
+        "irrigation types",
+        "drip irrigation",
+        "ଜଳସେଚନ ପ୍ରକାର"
+      ],
+      "variations": [
+        "irrigation types",
+        "କେଉଁ ଜଳସେଚନ ପ୍ରକାର ବାଛିବି"
+      ],
+      "romanOdia": [
+        "jalasechana prakar kana",
+        "mate jalasechana prakar kana kuhantu"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-soil-booking-status",
+      "category": "soil-health",
+      "questionEn": "Was My Soil Test Booked?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ବୁକ୍ ହେଲା କି?",
+      "answerEn": "The Form Only Previews Your Request. Done Closes It. No Request Is Sent And No Callback Or Appointment Is Confirmed.",
+      "answerOr": "ଫର୍ମରେ କେବଳ ଅନୁରୋଧର ନମୁନା ଦେଖାଯାଏ। ସମାପ୍ତ ବାଛିଲେ ବନ୍ଦ ହୁଏ। ଅନୁରୋଧ ପଠାଯାଏ ନାହିଁ। ଫୋନ୍ ବା ବୁକିଂ ନିଶ୍ଚିତ ହୁଏ ନାହିଁ।",
+      "keywords": [
+        "booking status",
+        "confirmed booking"
+      ],
+      "variations": [
+        "booking status",
+        "ମାଟି ପରୀକ୍ଷା ବୁକ୍ ହେଲା କି"
+      ],
+      "romanOdia": [
+        "mati test hela ki",
+        "mate mati test hela ki kuhantu"
+      ],
+      "pageLink": "soil-health-tips.html",
+      "pageLabelEn": "Open Soil Health Tips",
+      "pageLabelOr": "ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-weather-unavailable",
+      "category": "weather",
+      "questionEn": "Why Is Weather Unavailable?",
+      "questionOr": "ପାଣିପାଗ କାହିଁକି ମିଳୁନି?",
+      "answerEn": "The Public Site Needs A Configured Weather Feed. Retry Can Request Data When Connected. Historical Rainfall In Farming Data Cannot Predict Today’s Weather.",
+      "answerOr": "ସାଇଟ୍ ପାଇଁ ପାଣିପାଗ ତଥ୍ୟ ସଂଯୋଗ ଆବଶ୍ୟକ। ସଂଯୋଗ ଥିଲେ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ। ପୂର୍ବ ବର୍ଷା ତଥ୍ୟ ଆଜିର ପୂର୍ବାନୁମାନ ନୁହେଁ।",
+      "keywords": [
+        "weather unavailable",
+        "forecast unavailable"
+      ],
+      "variations": [
+        "weather unavailable",
+        "ପାଣିପାଗ କାହିଁକି ମିଳୁନି"
+      ],
+      "romanOdia": [
+        "panipaga miluni",
+        "mate panipaga miluni kuhantu"
+      ],
+      "pageLink": "weather-updates.html",
+      "pageLabelEn": "Open Weather Updates",
+      "pageLabelOr": "ପାଣିପାଗ ସୂଚନା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-rain-guide",
+      "category": "farming-data",
+      "questionEn": "How Do I Read The Rain Gauge?",
+      "questionOr": "ବର୍ଷା ମାପକ କିପରି ପଢ଼ିବି?",
+      "answerEn": "Read The Calendar Year Beside Rainfall. Monthly Bars Show Individual Months In mm. The Annual Total Covers The Year. Use The District And Year Controls To Compare Records.",
+      "answerOr": "ବର୍ଷା ପାଖରେ ବର୍ଷ ଦେଖନ୍ତୁ। ସ୍ତମ୍ଭରେ ମାସିକ ବର୍ଷା ମିମିରେ ଓ ମୋଟରେ ବାର୍ଷିକ ବର୍ଷା ଦେଖନ୍ତୁ। ଜିଲ୍ଲା ଓ ବର୍ଷ ବଦଳାଇ ତୁଳନା କରନ୍ତୁ।",
+      "keywords": [
+        "rain gauge",
+        "rainfall chart"
+      ],
+      "variations": [
+        "rain gauge",
+        "ବର୍ଷା ମାପକ କେମିତି ପଢ଼ିବି"
+      ],
+      "romanOdia": [
+        "barsa mapa kemiti",
+        "barsa mapa kipari"
+      ],
+      "pageLink": "farming-data.html",
+      "pageLabelEn": "View Crop Calendar",
+      "pageLabelOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ"
+    },
+    {
+      "id": "ks-prices",
+      "category": "crop-advisory",
+      "questionEn": "What Does MSP Mean?",
+      "questionOr": "MSP କଣ?",
+      "answerEn": "MSP Means Minimum Support Price. The Planner Uses A District Farm Harvest Price When Available And May Use An MSP Reference Otherwise. Neither Guarantees A Buyer.",
+      "answerOr": "MSP ଅର୍ଥ ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ। ଯୋଜନାରେ ଜିଲ୍ଲାର ଅମଳ ଦର ଥିଲେ ତାହା ବା ନଥିଲେ MSP ଆଧାର ହୋଇପାରେ। କ୍ରେତା ନିଶ୍ଚିତ ନୁହେଁ।",
+      "keywords": [
+        "MSP",
+        "farm harvest price"
+      ],
+      "variations": [
+        "MSP",
+        "MSP କଣ"
+      ],
+      "romanOdia": [
+        "msp mane kana",
+        "mate msp mane kana kuhantu"
+      ],
+      "pageLink": "crop-advisory.html",
+      "pageLabelEn": "Open Crop Advisory",
+      "pageLabelOr": "ଫସଲ ପରାମର୍ଶ ଖୋଲନ୍ତୁ"
+    },
+    {
+      "id": "ks-products",
+      "category": "products",
+      "intent": "products",
+      "product": null,
+      "component": false,
+      "labelEn": "Our Products",
+      "labelOr": "ଆମ ଉତ୍ପାଦ",
+      "questionEn": "What products do you show?",
+      "questionOr": "ଆପଣଙ୍କର କେଉଁ ଉତ୍ପାଦ ଅଛି?",
+      "variations": [
+        "Tell me about your products",
+        "ଉତ୍ପାଦ ଦେଖାନ୍ତୁ",
+        "Our Products",
+        "ଆମ ଉତ୍ପାଦ",
+        "What does Mo Krushi sell?",
+        "Show me your products",
+        "What 3D demos can I explore?",
+        "କେଉଁ ଉତ୍ପାଦର 3D ଦୃଶ୍ୟ ଦେଖିପାରିବି?"
+      ],
+      "romanOdia": [
+        "tumara product kana"
+      ],
+      "keywords": [
+        "Our Products",
+        "ଆମ ଉତ୍ପାଦ"
+      ],
+      "answerEn": "Explore Mo Krushi's Agricultural Technology. Which Product Would You Like To Know About?",
+      "answerOr": "ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ। କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?",
+      "related": [
+        "drone",
+        "device",
+        "compare"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-compare",
+      "category": "products",
+      "intent": "compare",
+      "product": null,
+      "component": false,
+      "labelEn": "Compare Our Products",
+      "labelOr": "ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା",
+      "questionEn": "How do your products differ?",
+      "questionOr": "ଦୁଇଟି ଉତ୍ପାଦ ମଧ୍ୟରେ ତଫାତ କଣ?",
+      "variations": [
+        "Drone vs soil device",
+        "ଡ୍ରୋନ୍ ଓ ମାଟି ଯନ୍ତ୍ରର ପାର୍ଥକ୍ୟ"
+      ],
+      "romanOdia": [
+        "duita product bhitare pharaka kana"
+      ],
+      "keywords": [
+        "Compare Our Products",
+        "ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା"
+      ],
+      "answerEn": "The drone demonstration focuses on field operations and targeted crop care. The soil device shows how pH, moisture and temperature can help you understand soil conditions. They address different farming needs.",
+      "answerOr": "ଡ୍ରୋନ୍ ପ୍ରଦର୍ଶନରେ କ୍ଷେତ କାମ ଓ ନିର୍ଦ୍ଦିଷ୍ଟ ଅଞ୍ଚଳର ଫସଲ ଯତ୍ନ ଦେଖାଯାଏ। ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରରେ pH, ଆର୍ଦ୍ରତା ଓ ତାପମାତ୍ରାରୁ ମାଟିର ଅବସ୍ଥା କିପରି ବୁଝିହୁଏ ଦେଖାଯାଏ। ଦୁଇଟିର ଉଦ୍ଦେଶ୍ୟ ଅଲଗା।",
+      "related": [
+        "drone",
+        "device",
+        "enquiry"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-catalog",
+      "category": "products",
+      "intent": "catalog",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Cards",
+      "labelOr": "ଉତ୍ପାଦ କାର୍ଡ",
+      "questionEn": "How do I open a product card?",
+      "questionOr": "ଉତ୍ପାଦ ପୃଷ୍ଠା କିପରି ଖୋଲିବି?",
+      "variations": [
+        "Back to products",
+        "ଉତ୍ପାଦ ତାଲିକାକୁ ଫେରିବି କିପରି",
+        "Where is Product in Useful Links?",
+        "Where are the product cards?",
+        "ଉତ୍ପାଦ ଲିଙ୍କ୍ କେଉଁଠି?",
+        "How do I find the footer links?",
+        "ଫୁଟର୍‌ରେ ଉତ୍ପାଦ କେଉଁଠି ଅଛି?"
+      ],
+      "romanOdia": [
+        "product page kemiti kholibi",
+        "product link kouthi",
+        "footer re product kouthi achhi"
+      ],
+      "keywords": [
+        "Product Cards",
+        "ଉତ୍ପାଦ କାର୍ଡ"
+      ],
+      "answerEn": "Choose Product between Features and Farming Data in the menu or in the footer’s Useful Links. Below the showcase, select the drone or soil device card anywhere, including its arrow. Back To Products returns to the showcase.",
+      "answerOr": "ମେନୁରେ ସୁବିଧା ଓ ଚାଷ ତଥ୍ୟ ମଝିରେ ବା ପୃଷ୍ଠା ତଳେ ଉପଯୋଗୀ ଲିଙ୍କ୍‌ରୁ ଉତ୍ପାଦ ବାଛନ୍ତୁ। ଭିଡିଓ ତଳେ ଡ୍ରୋନ୍ ବା ମାଟି ଯନ୍ତ୍ରର କାର୍ଡରେ ଯେକୌଣସି ସ୍ଥାନରେ କିମ୍ବା ତୀର ଚିହ୍ନରେ ଦବାନ୍ତୁ। ଫେରିବାକୁ ଉତ୍ପାଦ ତାଲିକାର ଲିଙ୍କ୍ ଦବାନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "showcase"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-slides",
+      "category": "products",
+      "intent": "slides",
+      "product": null,
+      "component": false,
+      "labelEn": "Homepage Slides",
+      "labelOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ସ୍ଲାଇଡ୍",
+      "questionEn": "How many homepage slides are there?",
+      "questionOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାରେ କେତୋଟି ସ୍ଲାଇଡ୍ ଅଛି?",
+      "variations": [
+        "Why does About Us change to Product?",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାର ବଟନ୍ କାହିଁକି ବଦଳେ",
+        "Which slide comes first?",
+        "Which products are on the homepage?",
+        "ପ୍ରଥମ ସ୍ଲାଇଡ୍ କଣ?",
+        "What is the first slide?",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାରେ ପ୍ରଥମେ କଣ ଦେଖାଯାଏ?"
+      ],
+      "romanOdia": [
+        "home page re kete slide achhi",
+        "home page re prathame kana ase"
+      ],
+      "keywords": [
+        "Homepage Slides",
+        "ମୁଖ୍ୟ ପୃଷ୍ଠାର ସ୍ଲାଇଡ୍"
+      ],
+      "answerEn": "The six homepage slides change every 4.5 seconds. First comes the Mo Krushi Drone, then the IoT Based Mo Krushi Soil Testing Device. Both show Product. The four farmer slides that follow show About Us. Select a dot to jump to a slide.",
+      "answerOr": "ମୁଖ୍ୟ ପୃଷ୍ଠାର ଛଅଟି ସ୍ଲାଇଡ୍ ପ୍ରତି ୪.୫ ସେକେଣ୍ଡରେ ବଦଳେ। ପ୍ରଥମେ ମୋ କୃଷି ଡ୍ରୋନ୍ ଓ ତା’ପରେ IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖାଯାଏ। ଦୁଇଟିରେ ଉତ୍ପାଦ ବଟନ୍ ଥାଏ। ପରବର୍ତ୍ତୀ ଚାରିଟି ଚାଷୀଙ୍କ ଛବିରେ ଆମ ବିଷୟରେ ବଟନ୍ ଥାଏ। ସ୍ଲାଇଡ୍ ବାଛିବାକୁ ବିନ୍ଦୁ ଦବାନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "catalog"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "home.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-enquiry",
+      "category": "products",
+      "intent": "enquiry",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Availability",
+      "labelOr": "ଉତ୍ପାଦର ଉପଲବ୍ଧତା",
+      "questionEn": "Where can I buy these products?",
+      "questionOr": "ଉତ୍ପାଦ କେଉଁଠି କିଣିବି?",
+      "variations": [
+        "Do you offer product training?",
+        "ଉତ୍ପାଦର ଦାମ କେତେ",
+        "How can I contact you about a product?",
+        "ଉତ୍ପାଦ ବିଷୟରେ କାହାକୁ ପଚାରିବି?"
+      ],
+      "romanOdia": [
+        "product dam kete",
+        "product bisayare kahaku pacharibi"
+      ],
+      "keywords": [
+        "Product Availability",
+        "ଉତ୍ପାଦର ଉପଲବ୍ଧତା"
+      ],
+      "answerEn": "Mo Krushi has not published prices, purchase availability, delivery, warranty or training terms. The demonstrations do not verify specifications, certification or performance. Contact our team for confirmation.",
+      "answerOr": "ମୋ କୃଷି ଏଯାଏଁ ଦାମ, ବିକ୍ରୟ ଉପଲବ୍ଧତା, ବିତରଣ, ୱାରେଣ୍ଟି ବା ପ୍ରଶିକ୍ଷଣର ସର୍ତ୍ତ ପ୍ରକାଶ କରିନାହିଁ। ପ୍ରଦର୍ଶନରୁ ଯାନ୍ତ୍ରିକ ବିବରଣୀ, ପ୍ରମାଣପତ୍ର ବା କାର୍ଯ୍ୟଦକ୍ଷତା ନିଶ୍ଚିତ ହୁଏନାହିଁ। ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "compare"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone",
+      "category": "products",
+      "intent": "drone",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Mo Krushi Drone",
+      "labelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍",
+      "questionEn": "What is the agricultural drone?",
+      "questionOr": "କୃଷି ଡ୍ରୋନ୍ କଣ?",
+      "variations": [
+        "Tell me about the drone",
+        "ଡ୍ରୋନ୍ ବିଷୟରେ କୁହନ୍ତୁ"
+      ],
+      "romanOdia": [
+        "drone bisayare kuha"
+      ],
+      "keywords": [
+        "Agricultural Drone",
+        "କୃଷି ଡ୍ରୋନ୍"
+      ],
+      "answerEn": "Mo Krushi shows how drones could support field operations and precision farming. Scroll from the introduction across the crops to the landing area, then explore the seven highlighted parts.",
+      "answerOr": "କ୍ଷେତ କାମ ଓ ସଠିକ୍ ଚାଷ ପାଇଁ ଡ୍ରୋନ୍ କିପରି ସହାୟକ ହୋଇପାରେ ମୋ କୃଷିରେ ଦେଖନ୍ତୁ। ତଳକୁ ସ୍କ୍ରୋଲ୍ କଲେ ଡ୍ରୋନ୍ ଫସଲ ଉପର ଦେଇ ଅବତରଣ କରେ। ତା’ପରେ ସାତଟି ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-apps",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Mo Krushi Drone",
+      "pageLabelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-apps",
+      "category": "products",
+      "intent": "drone-apps",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Agricultural Applications",
+      "labelOr": "କ୍ଷେତରେ ବ୍ୟବହାର",
+      "questionEn": "What is precision farming with drones?",
+      "questionOr": "କୃଷିରେ ଡ୍ରୋନ୍ କିପରି ବ୍ୟବହାର ହୁଏ?",
+      "variations": [
+        "Can a drone spray crops?",
+        "ଡ୍ରୋନ୍ ଦ୍ୱାରା ସିଞ୍ଚନ",
+        "Agricultural spraying",
+        "Precision agriculture",
+        "Field operations"
+      ],
+      "romanOdia": [
+        "drone re spray kemiti hue"
+      ],
+      "keywords": [
+        "Agricultural Applications",
+        "କ୍ଷେତରେ ବ୍ୟବହାର"
+      ],
+      "answerEn": "Precision farming targets work where a field needs it. The page illustrates field management and crop protection, including spraying with compatible equipment and appropriate operating practices. It gives no verified coverage or spray rate.",
+      "answerOr": "ସଠିକ୍ ଚାଷରେ କ୍ଷେତର ଯେଉଁଠି ଆବଶ୍ୟକ ସେଠାରେ କାମ କରାଯାଏ। ପୃଷ୍ଠାରେ କ୍ଷେତ ପରିଚାଳନା ଓ ଉପଯୁକ୍ତ ସରଞ୍ଜାମ ଓ ପଦ୍ଧତିରେ ସିଞ୍ଚନ ଭଳି ଫସଲ ସୁରକ୍ଷାର ଉଦାହରଣ ଅଛି। ସିଞ୍ଚନ ହାର ବା କ୍ଷେତ୍ରଫଳର ପ୍ରମାଣିତ ତଥ୍ୟ ନାହିଁ।",
+      "related": [
+        "spray-demo",
+        "drone-spray",
+        "drone-tank"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Mo Krushi Drone",
+      "pageLabelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-demo",
+      "category": "products",
+      "intent": "drone-demo",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Drone Flight And 3D View",
+      "labelOr": "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଓ 3D ଦୃଶ୍ୟ",
+      "questionEn": "How do I rotate the drone?",
+      "questionOr": "ଡ୍ରୋନ୍ କିପରି ଘୁରାଇବି?",
+      "variations": [
+        "How does the drone demo work?",
+        "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଦେଖିବି"
+      ],
+      "romanOdia": [
+        "drone kemiti ghureibi"
+      ],
+      "keywords": [
+        "Drone Flight And 3D View",
+        "ଡ୍ରୋନ୍ ଉଡ଼ାଣ ଓ 3D ଦୃଶ୍ୟ"
+      ],
+      "answerEn": "Scroll down to fly over the field and land, or up to reverse. In the approximate 3D view, drag or use arrow keys to rotate. Use + or − to zoom and the Home key to reset. A line connects the highlighted part to its label.",
+      "answerOr": "ତଳକୁ ସ୍କ୍ରୋଲ୍ କଲେ ଡ୍ରୋନ୍ କ୍ଷେତ ଉପରେ ଉଡ଼ି ଅବତରଣ କରେ। ଉପରକୁ ଗଲେ ଫେରେ। ଆନୁମାନିକ 3D ଦୃଶ୍ୟକୁ ଟାଣି କିମ୍ବା ତୀର କୀ ଦବାଇ ଘୁରାନ୍ତୁ। ଦୃଶ୍ୟକୁ ବଡ଼, ଛୋଟ ବା ପୂର୍ବ ଅବସ୍ଥାକୁ ଫେରାଇପାରିବେ। ରେଖାଟି ଅଂଶର ନାମ ଦେଖାଏ।",
+      "related": [
+        "drone-parts",
+        "spray-demo",
+        "drone-apps"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Mo Krushi Drone",
+      "pageLabelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-parts",
+      "category": "products",
+      "intent": "drone-parts",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Explore Drone Components",
+      "labelOr": "ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "questionEn": "What parts does the drone have?",
+      "questionOr": "ଡ୍ରୋନ୍‌ରେ କେଉଁ ଅଂଶ ଅଛି?",
+      "variations": [
+        "How are drone parts highlighted?",
+        "ଡ୍ରୋନ୍ ଅଂଶର ନାମ"
+      ],
+      "romanOdia": [
+        "drone ra parts kana"
+      ],
+      "keywords": [
+        "Explore Drone Components",
+        "ଡ୍ରୋନ୍‌ର ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "After landing, the tour highlights the propellers, motors, frame, liquid tank, spraying assembly, landing gear and front camera assembly in turn, about five seconds each. Select a point to inspect it. The tour resumes after you pause.",
+      "answerOr": "ଅବତରଣ ପରେ ପ୍ରପେଲର୍, ମୋଟର୍, ଢାଞ୍ଚା, ଟାଙ୍କି, ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା, ଅବତରଣ ଗୋଡ଼ ଓ ସାମ୍ନା କ୍ୟାମେରା ପ୍ରାୟ ପାଞ୍ଚ ସେକେଣ୍ଡ ଲେଖାଏଁ ଦେଖାଯାଏ। ବିନ୍ଦୁ ଦବାଇ ଅଂଶ ବାଛନ୍ତୁ। କିଛି ସମୟ ପରେ ପ୍ରଦର୍ଶନ ଆପେ ଚାଲେ।",
+      "related": [
+        "drone-propeller",
+        "drone-motor",
+        "drone-frame",
+        "drone-tank",
+        "drone-spray",
+        "drone-gear"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device",
+      "category": "products",
+      "intent": "device",
+      "product": "device",
+      "component": false,
+      "labelEn": "IoT Based Mo Krushi Soil Testing Device",
+      "labelOr": "IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର",
+      "questionEn": "What is the soil testing machine?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କଣ?",
+      "variations": [
+        "Soil checking device",
+        "Smart Soil Testing",
+        "ମାଟି ଯାଞ୍ଚ ଯନ୍ତ୍ର"
+      ],
+      "romanOdia": [
+        "mati pariksha yantra",
+        "mati testing machine",
+        "mati parikhya jantra"
+      ],
+      "keywords": [
+        "IoT Based Soil Testing Device",
+        "IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର"
+      ],
+      "answerEn": "The IoT Based Mo Krushi Soil Testing Device demonstration shows how a field device can present soil pH, moisture and temperature. The readings are examples. For guidance use Soil Health Tips. Book A Soil Test opens a separate request preview.",
+      "answerOr": "IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରର ପ୍ରଦର୍ଶନରେ ମାଟିର pH, ଆର୍ଦ୍ରତା ଓ ତାପମାତ୍ରାର ନମୁନା ମାନ ଦେଖାଯାଏ। ପରାମର୍ଶ ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଦେଖନ୍ତୁ। ପରୀକ୍ଷା ବୁକିଂ ଅନୁରୋଧର ପୂର୍ବାବଲୋକନ ଅଲଗା।",
+      "related": [
+        "device-demo",
+        "device-readings",
+        "device-parts"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-demo",
+      "category": "products",
+      "intent": "device-demo",
+      "product": "device",
+      "component": false,
+      "labelEn": "How Does It Work?",
+      "labelOr": "ଏହା କିପରି କାମ କରେ?",
+      "questionEn": "How does the soil testing device work?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କିପରି କାମ କରେ?",
+      "variations": [
+        "Show the soil demo stages",
+        "ମାଟି ଯନ୍ତ୍ର ପ୍ରଦର୍ଶନର ପର୍ଯ୍ୟାୟ",
+        "How do the probes enter and leave the soil?",
+        "ଯନ୍ତ୍ରଟି ଚାଲୁ ହେଲେ କଣ ହୁଏ?",
+        "Show me the power-on demo",
+        "How does soil insertion work?",
+        "How does the device come out of the soil?"
+      ],
+      "romanOdia": [
+        "mati machine kemiti chale",
+        "mati re machine kemiti pase"
+      ],
+      "keywords": [
+        "How Does It Work?",
+        "ଏହା କିପରି କାମ କରେ?"
+      ],
+      "answerEn": "Scroll down through six stages or up to reverse. The screen starts off, then shows Ready with a cyan light before any readings appear. Only the three probes enter the soil. The cutaway shows analysis with example readings. The device lifts out with readings still visible. Finally, drag the 3D view and select a point. This is a website demonstration, not a live test.",
+      "answerOr": "ଛଅଟି ପର୍ଯ୍ୟାୟ ଦେଖିବାକୁ ତଳକୁ ଓ ଫେରିବାକୁ ଉପରକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ। ଯନ୍ତ୍ର ଚାଲୁ ହେଲେ ମାପ ଦେଖାଇବା ପୂର୍ବରୁ ନୀଳ ଆଲୋକ ସହ ପ୍ରସ୍ତୁତ ସଙ୍କେତ ଦିଏ। କେବଳ ତିନୋଟି ପ୍ରୋବ୍ ମାଟିରେ ପଶେ। ବିଶ୍ଳେଷଣର ନମୁନା ମାନ ଦେଖାଯାଏ। ଯନ୍ତ୍ର ଉଠିଲେ ମଧ୍ୟ ମାନ ଦେଖାଯାଏ। ଶେଷରେ 3D ଛବି ଘୁରାଇ ବିନ୍ଦୁ ବାଛନ୍ତୁ। ଏହା ପ୍ରଦର୍ଶନ ମାତ୍ର।",
+      "related": [
+        "device-readings",
+        "device-parts",
+        "device-probes"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-parts",
+      "category": "products",
+      "intent": "device-parts",
+      "product": "device",
+      "component": false,
+      "labelEn": "Explore Device Components",
+      "labelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "questionEn": "What are the soil device parts?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଅଂଶ କଣ?",
+      "variations": [
+        "Rotate the soil device",
+        "ମାଟି ଯନ୍ତ୍ର କିପରି ଘୁରାଇବି",
+        "What are the soil device annotations?"
+      ],
+      "romanOdia": [
+        "mati machine parts dekha",
+        "mati machine kemiti ghureibi"
+      ],
+      "keywords": [
+        "Explore Device Components",
+        "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "At stage six, drag with a mouse or finger to rotate the 3D illustration. Select a point or a component name to follow its label to the enclosure, display, antenna or probes.",
+      "answerOr": "ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ମାଉସ୍ ବା ଆଙ୍ଗୁଠିରେ ଟାଣି 3D ଛବି ଘୁରାନ୍ତୁ। ଆବରଣ, ପରଦା, ଆଣ୍ଟେନା ବା ପ୍ରୋବ୍ ଚିହ୍ନିବାକୁ ବିନ୍ଦୁ ବା ଅଂଶର ନାମ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-case",
+        "device-display",
+        "device-antenna",
+        "device-probes"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-readings",
+      "category": "products",
+      "intent": "device-readings",
+      "product": "device",
+      "component": false,
+      "labelEn": "Understand Soil Readings",
+      "labelOr": "ମାଟିର ମାନ ବୁଝନ୍ତୁ",
+      "questionEn": "Are the device readings live?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ପ୍ରକୃତ ମାପ ଦେଖାଯାଏ କି?",
+      "variations": [
+        "Explain the soil readings",
+        "ମାଟି ମାପର ଅର୍ଥ କଣ"
+      ],
+      "romanOdia": [
+        "reading sata ki"
+      ],
+      "keywords": [
+        "Understand Soil Readings",
+        "ମାଟିର ମାନ ବୁଝନ୍ତୁ"
+      ],
+      "answerEn": "The display uses illustrative values only. pH indicates acidity or alkalinity, moisture indicates water content for irrigation planning, and temperature describes how warm the soil is. These examples cannot diagnose your field.",
+      "answerOr": "ପରଦାର ମାନ କେବଳ ଉଦାହରଣ। pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ। ଆର୍ଦ୍ରତାରୁ ଜଳସେଚନ ଯୋଜନା ପାଇଁ ଜଳର ପରିମାଣ ଓ ତାପମାତ୍ରାରୁ ମାଟିର ଉଷ୍ଣତା ବୁଝିହୁଏ। ଏଗୁଡ଼ିକ ଆପଣଙ୍କ କ୍ଷେତର ମାପ ନୁହେଁ।",
+      "related": [
+        "device-ph",
+        "device-moisture",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-ph",
+      "category": "products",
+      "intent": "device-ph",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil pH",
+      "labelOr": "ମାଟିର pH",
+      "questionEn": "What does device pH mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ pH ଅର୍ଥ କଣ?",
+      "variations": [
+        "Explain the pH reading",
+        "ପରଦାରେ pH"
+      ],
+      "romanOdia": [
+        "device ph kana"
+      ],
+      "keywords": [
+        "Soil pH",
+        "ମାଟିର pH"
+      ],
+      "answerEn": "The example pH reading illustrates soil acidity or alkalinity, which matters for crop suitability. Use a verified field result in Soil Health Tips.",
+      "answerOr": "ନମୁନା pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ। ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସରେ ପରୀକ୍ଷିତ ମାନ ଦିଅନ୍ତୁ।",
+      "related": [
+        "device-readings",
+        "device-moisture",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-moisture",
+      "category": "products",
+      "intent": "device-moisture",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil Moisture",
+      "labelOr": "ମାଟିର ଆର୍ଦ୍ରତା",
+      "questionEn": "What does the moisture reading mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ଆର୍ଦ୍ରତା କଣ ବୁଝାଏ?",
+      "variations": [
+        "Device water content",
+        "ଆର୍ଦ୍ରତାର ନମୁନା ମାପ"
+      ],
+      "romanOdia": [
+        "machine moisture kana"
+      ],
+      "keywords": [
+        "Soil Moisture",
+        "ମାଟିର ଆର୍ଦ୍ରତା"
+      ],
+      "answerEn": "Moisture describes water in the soil. A field measurement can inform irrigation planning. The demonstration percentage is only an example.",
+      "answerOr": "ଆର୍ଦ୍ରତା ମାଟିରେ ଜଳର ପରିମାଣ ବୁଝାଏ। କ୍ଷେତର ମାପ ଜଳସେଚନ ଯୋଜନାରେ ସାହାଯ୍ୟ କରେ। ପ୍ରଦର୍ଶନର ଶତକଡ଼ା ମାନ ଏକ ଉଦାହରଣ।",
+      "related": [
+        "device-readings",
+        "device-ph",
+        "device-temperature"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-temperature",
+      "category": "products",
+      "intent": "device-temperature",
+      "product": "device",
+      "component": false,
+      "labelEn": "Soil Temperature",
+      "labelOr": "ମାଟିର ତାପମାତ୍ରା",
+      "questionEn": "What does the device temperature mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ତାପମାତ୍ରା କଣ ବୁଝାଏ?",
+      "variations": [
+        "Explain the temperature reading",
+        "ପରଦାର ତାପମାତ୍ରା"
+      ],
+      "romanOdia": [
+        "machine temperature kana"
+      ],
+      "keywords": [
+        "Soil Temperature",
+        "ମାଟିର ତାପମାତ୍ରା"
+      ],
+      "answerEn": "Soil temperature describes the warmth around the probes. The demonstration illustrates growing conditions and does not report live air or soil temperatures.",
+      "answerOr": "ମାଟିର ତାପମାତ୍ରା ପ୍ରୋବ୍ ଚାରିପାଖର ଉଷ୍ଣତା ବୁଝାଏ। ଏହା ଫସଲ ବଢ଼ିବା ପରିସ୍ଥିତିର ଉଦାହରଣ। ବର୍ତ୍ତମାନର ମାଟି ବା ବାୟୁର ମାପ ନୁହେଁ।",
+      "related": [
+        "device-readings",
+        "device-ph",
+        "device-moisture"
+      ],
+      "pageLink": "soil-product.html",
+      "pageLabelEn": "Explore Soil Testing Device",
+      "pageLabelOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-propeller",
+      "category": "products",
+      "intent": "drone-propeller",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Propeller System",
+      "labelOr": "ପ୍ରପେଲର୍ ବ୍ୟବସ୍ଥା",
+      "questionEn": "What is the use of drone propellers?",
+      "questionOr": "ପ୍ରପେଲର୍ କଣ କରେ?",
+      "variations": [
+        "How does a drone lift off?",
+        "ଡ୍ରୋନ୍ କିପରି ଉଡ଼େ"
+      ],
+      "romanOdia": [
+        "drone pankha kama kana"
+      ],
+      "keywords": [
+        "Propeller System",
+        "ପ୍ରପେଲର୍ ବ୍ୟବସ୍ଥା"
+      ],
+      "answerEn": "The blades above the motors generate lift. Coordinated rotation helps the drone hold position and change direction. Select its highlighted point after landing.",
+      "answerOr": "ମୋଟର୍ ଉପରେ ଥିବା ପଙ୍ଖା ଡ୍ରୋନ୍‌କୁ ଉପରକୁ ଉଠାଏ। ସମନ୍ୱିତ ଘୂର୍ଣ୍ଣନ ଡ୍ରୋନ୍‌କୁ ସ୍ଥିର ରଖିବା ଓ ଦିଗ ବଦଳାଇବାରେ ସାହାଯ୍ୟ କରେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-motor",
+      "category": "products",
+      "intent": "drone-motor",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Motor Assembly",
+      "labelOr": "ମୋଟର୍ ଅଂଶ",
+      "questionEn": "What does the drone motor do?",
+      "questionOr": "ଡ୍ରୋନ୍ ମୋଟର୍ କଣ କରେ?",
+      "variations": [
+        "Where are the drone motors?",
+        "ମୋଟର୍ କେଉଁଠି ଅଛି"
+      ],
+      "romanOdia": [
+        "motor ra kama kana"
+      ],
+      "keywords": [
+        "Motor Assembly",
+        "ମୋଟର୍ ଅଂଶ"
+      ],
+      "answerEn": "At the end of each arm, a motor turns the propeller above it to support flight. Select its highlighted point after landing.",
+      "answerOr": "ପ୍ରତ୍ୟେକ ବାହୁର ଶେଷରେ ଥିବା ମୋଟର୍ ଉପର ପଙ୍ଖାକୁ ଘୁରାଇ ଉଡ଼ାଣରେ ସାହାଯ୍ୟ କରେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-frame",
+      "category": "products",
+      "intent": "drone-frame",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Main Body And Frame",
+      "labelOr": "ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା",
+      "questionEn": "What supports the drone arms?",
+      "questionOr": "ଡ୍ରୋନ୍‌ର ଢାଞ୍ଚା କଣ କରେ?",
+      "variations": [
+        "Where is the drone frame?",
+        "ଡ୍ରୋନ୍‌ର ମୁଖ୍ୟ ଅଂଶ"
+      ],
+      "romanOdia": [
+        "drone dhanca kana"
+      ],
+      "keywords": [
+        "Main Body And Frame",
+        "ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା"
+      ],
+      "answerEn": "The central body and arms form the supporting frame. They hold the motors and other parts together above the tank. Select its highlighted point after landing.",
+      "answerOr": "ଟାଙ୍କି ଉପରେ ଥିବା ମୁଖ୍ୟ ଅଂଶ ଓ ବାହୁ ମିଶି ଢାଞ୍ଚା ଗଢ଼ନ୍ତି। ଏହା ମୋଟର୍ ଓ ଅନ୍ୟ ଅଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-tank",
+      "category": "products",
+      "intent": "drone-tank",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Agricultural Liquid Tank",
+      "labelOr": "କୃଷି ତରଳ ଟାଙ୍କି",
+      "questionEn": "What is the drone tank for?",
+      "questionOr": "ଡ୍ରୋନ୍ ଟାଙ୍କିର କାମ କଣ?",
+      "variations": [
+        "Where is liquid stored?",
+        "ତରଳ କେଉଁଠି ରହେ"
+      ],
+      "romanOdia": [
+        "drone tanki kana kare"
+      ],
+      "keywords": [
+        "Agricultural Liquid Tank",
+        "କୃଷି ତରଳ ଟାଙ୍କି"
+      ],
+      "answerEn": "The white tank beneath the central frame holds agricultural liquids for compatible spraying operations. Select its highlighted point after landing.",
+      "answerOr": "ମୁଖ୍ୟ ଢାଞ୍ଚା ତଳେ ଥିବା ଧଳା ଟାଙ୍କି ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ କୃଷି ତରଳ ରଖେ। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-spray",
+      "category": "products",
+      "intent": "drone-spray",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Spraying Assembly",
+      "labelOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା",
+      "questionEn": "What is the spraying assembly?",
+      "questionOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କଣ?",
+      "variations": [
+        "Where are the spray nozzles?",
+        "ନୋଜଲ୍ କେଉଁଠି ଅଛି",
+        "What about its spraying system?",
+        "How do the drone nozzles work?",
+        "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କିପରି କାମ କରେ?"
+      ],
+      "romanOdia": [
+        "spray nozzle kouthi",
+        "spray system kana kare"
+      ],
+      "keywords": [
+        "Spraying Assembly",
+        "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା"
+      ],
+      "answerEn": "The lines beneath the arms feed the spray nozzles. In the field animation, fine droplets fan down to the crop tops and fade on contact. After landing, select Spraying Assembly to locate the parts. The animation does not establish a real spray rate.",
+      "answerOr": "ବାହୁ ତଳର ନଳୀ ଦେଇ ନୋଜଲ୍‌କୁ ତରଳ ଯାଏ। କ୍ଷେତର ଦୃଶ୍ୟରେ ସୂକ୍ଷ୍ମ ବୁନ୍ଦା ତଳକୁ ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ। ଅବତରଣ ପରେ ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା ବାଛି ଅଂଶ ଦେଖନ୍ତୁ। ଏହାରୁ ପ୍ରକୃତ ସିଞ୍ଚନ ହାର ଜଣାପଡ଼େ ନାହିଁ।",
+      "related": [
+        "spray-demo",
+        "drone-parts",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-drone-gear",
+      "category": "products",
+      "intent": "drone-gear",
+      "product": "drone",
+      "component": true,
+      "labelEn": "Landing Gear",
+      "labelOr": "ଅବତରଣ ଗୋଡ଼",
+      "questionEn": "What supports the drone on the ground?",
+      "questionOr": "ଡ୍ରୋନ୍ ଭୂମିରେ କିପରି ଠିଆ ହୁଏ?",
+      "variations": [
+        "What is landing gear?",
+        "ଅବତରଣ ଗୋଡ଼ର କାମ"
+      ],
+      "romanOdia": [
+        "drone ra goda kahinki"
+      ],
+      "keywords": [
+        "Landing Gear",
+        "ଅବତରଣ ଗୋଡ଼"
+      ],
+      "answerEn": "The angled supports and rails below the tank carry the drone on the ground during take-off and landing. Select its highlighted point after landing.",
+      "answerOr": "ଟାଙ୍କି ତଳର ତେରଛା ଗୋଡ଼ ଓ ଦଣ୍ଡ ଉଡ଼ାଣ ଆରମ୍ଭ ଓ ଅବତରଣ ସମୟରେ ଭୂମିରେ ଡ୍ରୋନ୍‌ର ଭାର ସମ୍ଭାଳନ୍ତି। ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "drone-parts",
+        "drone-demo",
+        "enquiry"
+      ],
+      "pageLink": "drone-product.html#explore-title",
+      "pageLabelEn": "Explore Drone Components",
+      "pageLabelOr": "ଡ୍ରୋନ୍‌ର ଅଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-case",
+      "category": "products",
+      "intent": "device-case",
+      "product": "device",
+      "component": true,
+      "labelEn": "Protective Enclosure",
+      "labelOr": "ସୁରକ୍ଷା ଆବରଣ",
+      "questionEn": "What protects the soil device?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଆବରଣ କଣ?",
+      "variations": [
+        "What is the device housing?",
+        "ଯନ୍ତ୍ରର ପାର୍ଶ୍ୱ ବଟନ୍"
+      ],
+      "romanOdia": [
+        "machine ra cover kana"
+      ],
+      "keywords": [
+        "Protective Enclosure",
+        "ସୁରକ୍ଷା ଆବରଣ"
+      ],
+      "answerEn": "The silver casing surrounds the display and supports the device parts. Look for dark corner pads and the side button. Select its point in stage six.",
+      "answerOr": "ରୁପେଲି ଆବରଣ ପରଦାକୁ ଘେରି ଯନ୍ତ୍ରାଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ। କୋଣରେ କଳା ପ୍ୟାଡ୍ ଓ ପାର୍ଶ୍ୱରେ ବଟନ୍ ଦେଖନ୍ତୁ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-display",
+      "category": "products",
+      "intent": "device-display",
+      "product": "device",
+      "component": true,
+      "labelEn": "Digital Display",
+      "labelOr": "ଡିଜିଟାଲ୍ ପରଦା",
+      "questionEn": "What does the device display show?",
+      "questionOr": "ଯନ୍ତ୍ରର ପରଦାରେ କଣ ଦେଖାଯାଏ?",
+      "variations": [
+        "What is the cyan light?",
+        "ନୀଳ ଆଲୋକ କାହିଁକି",
+        "Device screen",
+        "Digital display"
+      ],
+      "romanOdia": [
+        "display re kana dekhae"
+      ],
+      "keywords": [
+        "Digital Display",
+        "ଡିଜିଟାଲ୍ ପରଦା"
+      ],
+      "answerEn": "The front screen shows the Mo Krushi logo and Ready status with a cyan light, then colour-coded example readings during analysis. These are illustrative only. Select its point in stage six.",
+      "answerOr": "ସାମ୍ନା ପରଦାରେ ମୋ କୃଷି ଲୋଗୋ ଓ ପ୍ରସ୍ତୁତି ସଙ୍କେତ ସହ ନୀଳ ଆଲୋକ ଦେଖାଯାଏ। ବିଶ୍ଳେଷଣ ସମୟର ରଙ୍ଗିନ ମାନ କେବଳ ଉଦାହରଣ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-antenna",
+      "category": "products",
+      "intent": "device-antenna",
+      "product": "device",
+      "component": true,
+      "labelEn": "Wireless Antenna",
+      "labelOr": "ବେତାର ଆଣ୍ଟେନା",
+      "questionEn": "Where is the device antenna?",
+      "questionOr": "ଆଣ୍ଟେନା କେଉଁଠି ଅଛି?",
+      "variations": [
+        "What is the antenna for?",
+        "ଆଣ୍ଟେନାର କାମ"
+      ],
+      "romanOdia": [
+        "antenna kana kare"
+      ],
+      "keywords": [
+        "Wireless Antenna",
+        "ବେତାର ଆଣ୍ଟେନା"
+      ],
+      "answerEn": "The black projection at the upper right represents a wireless antenna. The page does not specify a network, protocol or range. Select its point in stage six.",
+      "answerOr": "ଉପର ଡାହାଣ କୋଣର କଳା ଅଂଶଟି ବେତାର ଆଣ୍ଟେନା। ନେଟୱର୍କ, ଯୋଗାଯୋଗ ପଦ୍ଧତି ବା ଦୂରତା ବିଷୟରେ ତଥ୍ୟ ଦିଆଯାଇନାହିଁ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-device-probes",
+      "category": "products",
+      "intent": "device-probes",
+      "product": "device",
+      "component": true,
+      "labelEn": "Metallic Soil Sensor Probes",
+      "labelOr": "ଧାତବ ସେନ୍ସର୍ ପ୍ରୋବ୍",
+      "questionEn": "How many probes are there?",
+      "questionOr": "କେତୋଟି ପ୍ରୋବ୍ ଅଛି?",
+      "variations": [
+        "What touches the soil?",
+        "ମାଟିରେ କେଉଁ ଅଂଶ ପଶେ"
+      ],
+      "romanOdia": [
+        "mati re kete probe pase"
+      ],
+      "keywords": [
+        "Metallic Soil Sensor Probes",
+        "ଧାତବ ସେନ୍ସର୍ ପ୍ରୋବ୍"
+      ],
+      "answerEn": "Three pointed metal probes extend below the enclosure. They form the sensing area shown inside the soil while the screen and antenna stay above it. Select its point in stage six.",
+      "answerOr": "ଆବରଣ ତଳେ ତିନୋଟି ମୁନିଆ ଧାତବ ପ୍ରୋବ୍ ଅଛି। ପ୍ରଦର୍ଶନରେ ଏହି ସେନ୍ସର୍ ଅଂଶ ମାଟିରେ ପଶେ। ପରଦା ଓ ଆଣ୍ଟେନା ଉପରେ ରହେ। ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ।",
+      "related": [
+        "device-parts",
+        "device-demo",
+        "enquiry"
+      ],
+      "pageLink": "soil-product.html#soil-explore-title",
+      "pageLabelEn": "Explore Device Components",
+      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
+      "sourceFile": "soil-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-showcase",
+      "category": "products",
+      "intent": "showcase",
+      "product": null,
+      "component": false,
+      "labelEn": "Product Showcase",
+      "labelOr": "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ",
+      "questionEn": "How do the product videos switch?",
+      "questionOr": "ଉତ୍ପାଦର ଭିଡିଓ କିପରି ବଦଳେ?",
+      "variations": [
+        "Product showcase",
+        "How do I change product videos?",
+        "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ"
+      ],
+      "romanOdia": [
+        "product video kemiti badalibi",
+        "product video dekha"
+      ],
+      "keywords": [
+        "Product Showcase",
+        "ଉତ୍ପାଦ ପ୍ରଦର୍ଶନ"
+      ],
+      "answerEn": "On the Product page the drone video plays first. When a video ends, the next product comes forward with its own heading and image. Select a bottom indicator or swipe sideways on a touch screen to switch manually.",
+      "answerOr": "ଉତ୍ପାଦ ପୃଷ୍ଠାରେ ପ୍ରଥମେ ଡ୍ରୋନ୍ ଭିଡିଓ ଚାଲେ। ଭିଡିଓ ସରିଲେ ପରବର୍ତ୍ତୀ ଉତ୍ପାଦର ନାମ ଓ ଛବି ସାମ୍ନାକୁ ଆସେ। ନିଜେ ବଦଳାଇବାକୁ ତଳର ଚିହ୍ନ ଦବାନ୍ତୁ ବା ଟଚ୍ ସ୍କ୍ରିନ୍‌ରେ ପାର୍ଶ୍ୱକୁ ସ୍ୱାଇପ୍ କରନ୍ତୁ।",
+      "related": [
+        "catalog",
+        "drone",
+        "device"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-spray-demo",
+      "category": "products",
+      "intent": "spray-demo",
+      "product": "drone",
+      "component": false,
+      "labelEn": "Watch The Spray Demonstration",
+      "labelOr": "ସିଞ୍ଚନ ପ୍ରଦର୍ଶନ ଦେଖନ୍ତୁ",
+      "questionEn": "Where can I see the drone spraying?",
+      "questionOr": "ଡ୍ରୋନ୍ ସିଞ୍ଚନ କେଉଁଠି ଦେଖିବି?",
+      "variations": [
+        "Show the spray animation",
+        "Does the mist reach the grass?",
+        "ସିଞ୍ଚନ ଦୃଶ୍ୟ ଦେଖାନ୍ତୁ",
+        "What is drone spraying?",
+        "ଡ୍ରୋନ୍ କିପରି ଫସଲ ଉପରେ ସିଞ୍ଚନ କରେ?"
+      ],
+      "romanOdia": [
+        "drone spray dekha",
+        "spray kouthi dekhibi",
+        "drone kemiti sinchana kare"
+      ],
+      "keywords": [
+        "Watch The Spray Demonstration",
+        "ସିଞ୍ଚନ ପ୍ରଦର୍ଶନ ଦେଖନ୍ତୁ"
+      ],
+      "answerEn": "Scroll to the second scene and pause with the drone above the crops. Mist fans out from the nozzles, fades at the crop surface and stops as the drone leaves. Scroll back to replay it. This visual demonstration does not verify hardware performance.",
+      "answerOr": "ଦ୍ୱିତୀୟ ଦୃଶ୍ୟରେ ଡ୍ରୋନ୍ ଫସଲ ଉପରେ ଥିବାବେଳେ ସ୍କ୍ରୋଲ୍ ବନ୍ଦ କରନ୍ତୁ। ନୋଜଲ୍‌ରୁ ବୁନ୍ଦା ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ। ଡ୍ରୋନ୍ ଚାଲିଗଲେ ସିଞ୍ଚନ ବନ୍ଦ ହୁଏ। ପୁଣି ଦେଖିବାକୁ ଫେରି ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ। ଏହା କେବଳ ଦୃଶ୍ୟ ପ୍ରଦର୍ଶନ, ଯନ୍ତ୍ରର କାର୍ଯ୍ୟଦକ୍ଷତାର ପ୍ରମାଣ ନୁହେଁ।",
+      "related": [
+        "drone-spray",
+        "drone-apps",
+        "drone-demo"
+      ],
+      "pageLink": "drone-product.html",
+      "pageLabelEn": "Explore Mo Krushi Drone",
+      "pageLabelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍ ଦେଖନ୍ତୁ",
+      "sourceFile": "drone-product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    },
+    {
+      "id": "ks-specs",
+      "category": "products",
+      "intent": "specs",
+      "product": null,
+      "component": false,
+      "labelEn": "Hardware Specifications",
+      "labelOr": "ଯାନ୍ତ୍ରିକ ବିବରଣୀ",
+      "questionEn": "Are the hardware specifications verified?",
+      "questionOr": "ଯନ୍ତ୍ରର ବିବରଣୀ ପ୍ରମାଣିତ କି?",
+      "variations": [
+        "What is the tank capacity?",
+        "What is the sensor accuracy?",
+        "ଡ୍ରୋନ୍ ବ୍ୟାଟେରୀର କ୍ଷମତା କେତେ?"
+      ],
+      "romanOdia": [
+        "drone battery kete samaya chale",
+        "sensor kete sathik"
+      ],
+      "keywords": [
+        "Hardware Specifications",
+        "ଯାନ୍ତ୍ରିକ ବିବରଣୀ"
+      ],
+      "answerEn": "The site does not give verified battery or tank capacity, flight time, spray rate or sensor accuracy. The 3D views and example readings illustrate the products. Please ask our team for confirmed specifications.",
+      "answerOr": "ବ୍ୟାଟେରୀ ବା ଟାଙ୍କିର କ୍ଷମତା, ଉଡ଼ାଣ ସମୟ, ସିଞ୍ଚନ ହାର ବା ସେନ୍ସର୍‌ର ସଠିକତା ବିଷୟରେ ପ୍ରମାଣିତ ତଥ୍ୟ ସାଇଟ୍‌ରେ ନାହିଁ। 3D ଦୃଶ୍ୟ ଓ ନମୁନା ମାପ କେବଳ ବୁଝାଇବା ପାଇଁ। ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ।",
+      "related": [
+        "drone",
+        "device",
+        "enquiry"
+      ],
+      "pageLink": "product.html",
+      "pageLabelEn": "Explore All Products",
+      "pageLabelOr": "ସବୁ ଉତ୍ପାଦ ଦେଖନ୍ତୁ",
+      "sourceFile": "product.html",
+      "verificationStatus": "website-only",
+      "availability": "information"
+    }
+  ]
+}

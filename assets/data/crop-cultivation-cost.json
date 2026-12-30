@@ -1,0 +1,280 @@
+{
+  "source": "Odisha Agriculture Statistics 2023–24, Component Wise Scale of Finance (SOF) 2023–24, PDF pages 131–139 (printed pp. 125–133).",
+  "url": "assets/documents/OAS A4.pdf",
+  "year": "2023–24",
+  "unit": "INR/acre",
+  "status": "verified",
+  "notes": "Official Scale of Finance (Cash + Kind Total per acre) per district. Used as published cultivation cost benchmark; farmers can override with their own per-acre cost.",
+  "inrPerAcre": {
+    "angul": {
+      "paddy": 28800,
+      "green": 14800,
+      "ground": 30400,
+      "sugarcane": 62000,
+      "tomato": 45500,
+      "cotton": null,
+      "maize": 31000
+    },
+    "balangir": {
+      "paddy": 28800,
+      "green": 14600,
+      "ground": 27900,
+      "sugarcane": 59700,
+      "tomato": 44500,
+      "cotton": 34000,
+      "maize": 28800
+    },
+    "balasore": {
+      "paddy": 30000,
+      "green": 14700,
+      "ground": 29600,
+      "sugarcane": 64600,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 30500
+    },
+    "bargarh": {
+      "paddy": 31300,
+      "green": 15300,
+      "ground": 28900,
+      "sugarcane": 61000,
+      "tomato": 45500,
+      "cotton": 29400,
+      "maize": 30900
+    },
+    "bhadrak": {
+      "paddy": 30800,
+      "green": 15500,
+      "ground": 29900,
+      "sugarcane": 62000,
+      "tomato": 45000,
+      "cotton": 28200,
+      "maize": 30200
+    },
+    "boudh": {
+      "paddy": 30000,
+      "green": 15400,
+      "ground": 27800,
+      "sugarcane": 64000,
+      "tomato": 44500,
+      "cotton": 34800,
+      "maize": 28200
+    },
+    "cuttack": {
+      "paddy": 31300,
+      "green": 14800,
+      "ground": 27900,
+      "sugarcane": 60500,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 30900
+    },
+    "deogarh": {
+      "paddy": 28800,
+      "green": 15600,
+      "ground": 27400,
+      "sugarcane": 61000,
+      "tomato": 45000,
+      "cotton": 28200,
+      "maize": 28700
+    },
+    "dhenkanal": {
+      "paddy": 28800,
+      "green": 14800,
+      "ground": 30400,
+      "sugarcane": 61800,
+      "tomato": 45000,
+      "cotton": 29400,
+      "maize": 30950
+    },
+    "gajapati": {
+      "paddy": 29000,
+      "green": 14600,
+      "ground": 28000,
+      "sugarcane": 59800,
+      "tomato": 44500,
+      "cotton": 31200,
+      "maize": 29000
+    },
+    "ganjam": {
+      "paddy": 31000,
+      "green": 15100,
+      "ground": 28500,
+      "sugarcane": 61000,
+      "tomato": 46000,
+      "cotton": 33800,
+      "maize": 29700
+    },
+    "jagatsinghpur": {
+      "paddy": 29800,
+      "green": 15600,
+      "ground": 27700,
+      "sugarcane": 62100,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 30900
+    },
+    "jajpur": {
+      "paddy": 31300,
+      "green": 15400,
+      "ground": 30300,
+      "sugarcane": 60300,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 29800
+    },
+    "jharsuguda": {
+      "paddy": 29300,
+      "green": 14800,
+      "ground": 27700,
+      "sugarcane": 61200,
+      "tomato": 45000,
+      "cotton": 28200,
+      "maize": 29300
+    },
+    "kalahandi": {
+      "paddy": 31300,
+      "green": 14600,
+      "ground": 28900,
+      "sugarcane": 59500,
+      "tomato": 44500,
+      "cotton": 34060,
+      "maize": 30950
+    },
+    "kandhamal": {
+      "paddy": 29800,
+      "green": 15000,
+      "ground": 27800,
+      "sugarcane": 65200,
+      "tomato": 44500,
+      "cotton": 28000,
+      "maize": 30200
+    },
+    "kendrapara": {
+      "paddy": 29200,
+      "green": 14200,
+      "ground": 27900,
+      "sugarcane": 59500,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 30500
+    },
+    "kendujhar": {
+      "paddy": 30300,
+      "green": 15200,
+      "ground": 27700,
+      "sugarcane": 60800,
+      "tomato": 45000,
+      "cotton": null,
+      "maize": 29300
+    },
+    "khordha": {
+      "paddy": 30300,
+      "green": 15100,
+      "ground": 28000,
+      "sugarcane": 64700,
+      "tomato": 44500,
+      "cotton": null,
+      "maize": 30900
+    },
+    "koraput": {
+      "paddy": 30800,
+      "green": 14300,
+      "ground": 27700,
+      "sugarcane": 62500,
+      "tomato": 44500,
+      "cotton": 31100,
+      "maize": 28500
+    },
+    "malkangiri": {
+      "paddy": 31300,
+      "green": 15400,
+      "ground": 30500,
+      "sugarcane": 62100,
+      "tomato": 44500,
+      "cotton": null,
+      "maize": 30800
+    },
+    "mayurbhanj": {
+      "paddy": 29800,
+      "green": 14600,
+      "ground": 29900,
+      "sugarcane": 62200,
+      "tomato": 44500,
+      "cotton": null,
+      "maize": 30200
+    },
+    "nabarangpur": {
+      "paddy": 29300,
+      "green": 15000,
+      "ground": 27700,
+      "sugarcane": 61600,
+      "tomato": 44500,
+      "cotton": 27000,
+      "maize": 31200
+    },
+    "nayagarh": {
+      "paddy": 29000,
+      "green": 15200,
+      "ground": 27800,
+      "sugarcane": 62300,
+      "tomato": 45500,
+      "cotton": 28000,
+      "maize": 30200
+    },
+    "nuapada": {
+      "paddy": 30300,
+      "green": 15100,
+      "ground": 27400,
+      "sugarcane": 60100,
+      "tomato": 44500,
+      "cotton": 31600,
+      "maize": 30000
+    },
+    "puri": {
+      "paddy": 29800,
+      "green": 15500,
+      "ground": 28000,
+      "sugarcane": 61000,
+      "tomato": 45500,
+      "cotton": null,
+      "maize": 30900
+    },
+    "rayagada": {
+      "paddy": 30500,
+      "green": 15200,
+      "ground": 30500,
+      "sugarcane": 62600,
+      "tomato": 44500,
+      "cotton": 35100,
+      "maize": 30500
+    },
+    "sambalpur": {
+      "paddy": 30300,
+      "green": 15400,
+      "ground": 27900,
+      "sugarcane": 61000,
+      "tomato": 45000,
+      "cotton": 29400,
+      "maize": 30600
+    },
+    "subarnapur": {
+      "paddy": 28800,
+      "green": 14100,
+      "ground": 27400,
+      "sugarcane": 60100,
+      "tomato": 44000,
+      "cotton": 32100,
+      "maize": 29500
+    },
+    "sundargarh": {
+      "paddy": 29200,
+      "green": 14400,
+      "ground": 27900,
+      "sugarcane": 59500,
+      "tomato": 44500,
+      "cotton": null,
+      "maize": 29000
+    }
+  }
+}

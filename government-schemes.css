@@ -1,0 +1,537 @@
+/* ==========================================
+   GOVERNMENT SCHEMES DIRECTORY STYLES
+   Uses Ama Krushi tokens (#F7F5EE, #1F3623, #B85D19, #F4A900)
+========================================== */
+
+/* Keep the laptop at the right edge inside the existing hero zoom. */
+html:not(.hero-image-missing) .inner-hero-bg {
+    background-image: none;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before,
+html:not(.hero-image-missing) .inner-hero-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0 4%;
+    background: var(--inner-hero-bg) center / contain no-repeat;
+}
+html:not(.hero-image-missing) .inner-hero-bg::before {
+    inset: 0;
+    background-size: cover;
+    filter: blur(32px);
+}
+
+.feature-detail-page .features-main {
+    background: #F7F5EE;
+}
+
+.gs {
+    --forest: #1F3623;
+    --forest-hover: #2E5233;
+    --terracotta: #B85D19;
+    --gold: #F4A900;
+    --cream: #F7F5EE;
+    --surface: #FFFFFF;
+    --muted: #4E5E4D;
+    color: var(--forest);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.gs [hidden],
+.gs-modal[hidden] {
+    display: none;
+}
+
+.gs :focus-visible,
+.gs-modal :focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 3px;
+}
+
+/* ---------- Header ---------- */
+.gs-header {
+    text-align: center;
+    max-width: 740px;
+    margin: 0 auto clamp(24px, 3vw, 36px);
+}
+
+#gs-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.7rem, 3.1vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.24;
+    color: var(--forest);
+}
+
+.gs-subtitle {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ---------- Filter Row (Desktop Horizontal) ---------- */
+.gs-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(220px, 0.75fr);
+    gap: 14px;
+    max-width: 820px;
+    margin: 0 auto 24px;
+}
+
+.gs-search-wrap {
+    position: relative;
+}
+
+.gs-search-wrap svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--terracotta);
+    pointer-events: none;
+}
+
+.gs-controls input,
+.gs-controls select {
+    width: 100%;
+    min-height: 52px;
+    border-radius: 14px;
+    border: 1.5px solid #C2CDC0;
+    background: var(--surface);
+    font: inherit;
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--forest);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gs-controls input {
+    padding: 10px 16px 10px 46px;
+}
+
+.gs-controls select {
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.gs-controls input:focus,
+.gs-controls select:focus {
+    border-color: var(--forest);
+    box-shadow: 0 4px 16px rgba(31, 54, 35, 0.08);
+}
+
+.gs-status {
+    text-align: center;
+    margin-bottom: 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ---------- Scheme Cards Grid (3 top + 2 centered bottom on desktop) ---------- */
+.gs-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 26px);
+    align-items: stretch;
+}
+
+.gs-card {
+    grid-column: span 2;
+    background: var(--surface);
+    border: 1px solid #ECEADF;
+    border-radius: 22px;
+    box-shadow: 0 9px 30px rgba(65, 55, 19, 0.045);
+    padding: clamp(20px, 2.2vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.gs-card:hover {
+    transform: translateY(-3px);
+    border-color: #C7D4C0;
+    box-shadow: 0 16px 36px rgba(31, 54, 35, 0.08);
+}
+
+@media (min-width: 993px) {
+    .gs-grid--five .gs-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .gs-grid--five .gs-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+}
+
+.gs-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.gs-card-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    background: #F0F5E8;
+    display: grid;
+    place-items: center;
+    flex: none;
+}
+
+.gs-card-icon svg {
+    width: 36px;
+    height: 36px;
+}
+
+.gs-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(244, 169, 0, 0.18);
+    color: #704900;
+    font-size: 0.78rem;
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: right;
+}
+
+.gs-card h3 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    line-height: 1.34;
+    color: var(--forest);
+}
+
+.gs-card-desc {
+    margin: 0;
+    font-size: 0.93rem;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.gs-benefits-wrap {
+    padding: 14px;
+    border-radius: 16px;
+    background: var(--cream);
+    display: grid;
+    gap: 8px;
+}
+
+.gs-benefits-wrap h4 {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--terracotta);
+    letter-spacing: 0.01em;
+}
+
+.gs-benefits-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+}
+
+.gs-benefits-list li {
+    position: relative;
+    padding-left: 18px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--forest);
+    line-height: 1.42;
+}
+
+.gs-benefits-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+}
+
+.gs-card-foot {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #ECEADF;
+    display: grid;
+    gap: 12px;
+}
+
+.gs-verified {
+    font-size: 0.79rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+/* ---------- Buttons ---------- */
+.gs-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 10px 18px;
+    border-radius: 13px;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.94rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.gs-btn--primary {
+    background: var(--forest);
+    color: #FFFFFF;
+}
+
+.gs-btn--primary:hover {
+    background: var(--forest-hover);
+    transform: translateY(-1px);
+}
+
+.gs-btn--outline {
+    background: var(--surface);
+    color: var(--forest);
+    border-color: var(--forest);
+}
+
+.gs-btn--outline:hover {
+    background: #EDF5E3;
+}
+
+.gs-btn--full {
+    width: 100%;
+}
+
+/* ---------- Empty State & Disclaimer ---------- */
+.gs-empty {
+    background: var(--surface);
+    border: 1px solid #ECEADF;
+    border-radius: 24px;
+    padding: clamp(28px, 4vw, 48px) 20px;
+    max-width: 560px;
+    margin: 12px auto;
+    text-align: center;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+}
+
+.gs-empty svg {
+    width: min(100%, 210px);
+    height: auto;
+}
+
+.gs-empty h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+
+.gs-empty p {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+}
+
+.gs-disclaimer {
+    margin: clamp(24px, 3vw, 36px) auto 0;
+    max-width: 820px;
+    text-align: center;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* ---------- View Details Modal ---------- */
+.gs-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+}
+
+.gs-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 34, 22, 0.62);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.gs-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 640px);
+    max-height: min(90vh, 800px);
+    overflow-y: auto;
+    background: #FFFFFF;
+    color: var(--forest);
+    border-radius: 24px;
+    border: 1px solid #E5E8DC;
+    box-shadow: 0 24px 64px rgba(15, 30, 17, 0.28);
+    padding: clamp(20px, 3vw, 32px);
+}
+
+.gs-modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid #DCE3D6;
+    background: var(--cream);
+    color: var(--forest);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+.gs-modal-close svg {
+    width: 20px;
+    height: 20px;
+}
+
+.gs-modal-close:hover {
+    background: var(--forest);
+    color: #FFFFFF;
+}
+
+.gs-modal-body {
+    display: grid;
+    gap: 16px;
+}
+
+.gs-modal-head {
+    padding-right: 48px;
+    display: grid;
+    gap: 8px;
+}
+
+.gs-modal-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.gs-status-pill {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #EDF5E3;
+    color: #1F5421;
+    font-size: 0.78rem;
+    font-weight: 800;
+}
+
+.gs-modal-head h3 {
+    margin: 0;
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--forest);
+}
+
+.gs-modal-overview {
+    margin: 0;
+    font-size: 0.96rem;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.gs-modal-section {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--cream);
+    display: grid;
+    gap: 8px;
+}
+
+.gs-modal-section h4 {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+
+.gs-modal-section ul,
+.gs-modal-section ol {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+    color: #2B3B2B;
+    line-height: 1.5;
+}
+
+.gs-modal-meta {
+    display: grid;
+    gap: 4px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    padding: 4px 2px;
+}
+
+.gs-modal-meta a {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+/* ---------- Animations & Reduced Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .gs-animate .gs-card {
+        animation: gs-card-in 0.4s ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gs-card,
+    .gs-btn,
+    .gs-controls input,
+    .gs-controls select {
+        transition: none;
+    }
+}
+
+@keyframes gs-card-in {
+    from { opacity: 0.35; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 992px) {
+    .gs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gs-card {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .gs-controls,
+    .gs-grid {
+        grid-template-columns: 1fr;
+    }
+}

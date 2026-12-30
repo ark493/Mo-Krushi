@@ -8,7 +8,7 @@
         } catch { /* Keep the default Odia language when storage is unavailable. */ }
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Weather Updates | Ama Krushi</title>
+    <title>Weather Updates | Mo Krushi</title>
     <link rel="icon" type="image/png" sizes="1080x1080" href="assets/images/logo.png" />
     <link rel="apple-touch-icon" href="assets/images/logo.png" />
     <meta name="description" content="ଚାଷ କାର୍ଯ୍ୟକୁ ଯୋଜନାବଦ୍ଧ କରିବା ପାଇଁ ପାଆନ୍ତୁ ନିର୍ଭରଯୋଗ୍ୟ ପାଣିପାଗ ସୂଚନା। ଆପଣଙ୍କ ଅଞ୍ଚଳର ତାପମାତ୍ରା, ବର୍ଷା, ଆର୍ଦ୍ରତା ଓ ପାଣିପାଗ ପୂର୍ବାନୁମାନ ବିଷୟରେ ଜାଣନ୍ତୁ। ଅଚାନକ ପାଣିପାଗ ପରିବର୍ତ୍ତନ ଓ ସମ୍ଭାବ୍ୟ ପ୍ରାକୃତିକ ବିପଦ ପାଇଁ ଆଗୁଆ ସତର୍କ ରୁହନ୍ତୁ। ସଠିକ୍ ସମୟରେ ସଠିକ୍ ଚାଷ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ ।">
@@ -20,15 +20,17 @@
     <link rel="stylesheet" href="doodles.css">
     <link rel="stylesheet" href="inner-hero.css">
     <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="weather-updates.css">
     </head>
 <body class="inner-page inner-hero-page features-page feature-detail-page">
-    <!-- Page Buffering & Navigation Overlay (Ama Krushi Animation) -->
+    <!-- Page Buffering & Navigation Overlay (Mo Krushi Animation) -->
     <div id="pageBufferOverlay" class="page-buffer-overlay is-active">
         <div class="buffer-orbit"></div>
         <div class="buffer-orbit-inner"></div>
         <div class="buffer-logo-circle" aria-hidden="true">
-            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ଆମ କୃଷି">
-            <strong class="buffer-name" lang="en">Ama Krushi</strong>
+            <img src="ama-krushi-animation/ama-krushi-circle.png" alt="ମୋ କୃଷି">
+            <strong class="buffer-name" lang="en">Mo Krushi</strong>
+            <strong class="buffer-name" lang="or">ମୋ କୃଷି</strong>
         </div>
         <div class="buffer-status" role="status">
             <span lang="en">Loading...</span>
@@ -44,22 +46,7 @@
 ========================================== -->
     <div class="top-bar">
         <div class="top-bar-inner">
-            <div class="top-message">
-                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-                </svg>
-                <span data-or="ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।" data-en="Smart Digital Agriculture Platform For Odisha's Farmers.">ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।</span>
-            </div>
-
-            <div class="top-meta">
-                                <a href="https://www.google.com/maps/place/Software+Technology+Park+of+India+(STPI),+Jeypore/@18.8837177,82.5626579,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3aed005235860b:0x3226c86b491de4!8m2!3d18.8837177!4d82.5626579!16s%2Fg%2F11x6fbp4sr" target="_blank" rel="noopener noreferrer" class="top-meta-item top-address-link" title="Open STPI Jayapur Location On Google Maps">
-                    <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    <span data-or="ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪, ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା ୭୬୪୦୦୩, ଭାରତ" data-en="Plot No 505/1597, Room No. 14, Jayapur, Koraput, Odisha 764003, India">Plot No 505/1597, Room No. 14, Jayapur, Koraput, Odisha 764003, India</span>
-                </a>
+            <div class="top-contacts">
                 <a href="mailto:amakrushi15@gmail.com" class="top-meta-item">
                     <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <rect x="2" y="4" width="20" height="16" rx="2"></rect>
@@ -73,24 +60,23 @@
                     </svg>
                     <span>+91 9438754108</span>
                 </a>
-
+            </div>
+            <div class="top-message">
+                <svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+                </svg>
+                <span data-or="ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।" data-en="Smart Digital Agriculture Platform For Odisha's Farmers.">ଓଡ଼ିଶାର କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡିଜିଟାଲ୍ କୃଷି ମଞ୍ଚ।</span>
+            </div>
+            <div class="top-meta">
                 <div class="lang-switcher" role="group" aria-label="Language Switcher">
                     <button type="button" class="lang-btn active" id="langOr" data-lang="or">ଓଡ଼ିଆ</button>
                     <button type="button" class="lang-btn" id="langEn" data-lang="en">EN</button>
                 </div>
-
-                <!-- Update YouTube & Instagram URLs once Ama Krushi channels are created -->
-                <div class="top-social" aria-label="Social Links">
-                    <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path>
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
-                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"></path>
-                        </svg>
-                    </a>
+                <div class="top-legal">
+                    <a href="assets/documents/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" data-en="Privacy Policy" data-or="ଗୋପନୀୟତା ନୀତି">ଗୋପନୀୟତା ନୀତି</a>
+                    <span aria-hidden="true">|</span>
+                    <a href="assets/documents/terms-and-conditions.pdf" target="_blank" rel="noopener noreferrer" data-en="Terms And Conditions" data-or="ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ">ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ</a>
                 </div>
             </div>
         </div>
@@ -99,13 +85,13 @@
     <!-- Main Navigation Header (Agron Home 3 Carved Tabs + Pill Nav) -->
     <!-- ==========================================
      MAIN HEADER & NAVIGATION
-     Purpose: Carved brand tab, pill navigation bar, search form, CTA tab, and mobile drawer.
+     Purpose: Carved brand tab, pill navigation bar, CTA tab, and mobile drawer.
      Used in: All pages
 ========================================== -->
     <header class="site-header" id="siteHeader">
         <div class="header-inner">
             <div class="header-brand-tab">
-                <a href="home.html" class="brand-lockup" aria-label="ଆମ କୃଷି — Ama Krushi"><img id="headerLogo" src="assets/images/logo.png" alt="Ama Krushi Logo" /><span class="brand-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span></a>
+                <a href="home.html" class="brand-lockup" aria-label="ମୋ କୃଷି — Mo Krushi"><img id="headerLogo" src="assets/images/logo.png" alt="Mo Krushi Logo" /><span class="brand-name" data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</span></a>
             </div>
 
             <div class="header-center">
@@ -114,15 +100,16 @@
                         <li><a href="home.html" class="nav-link" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
                         <li><a href="about.html" class="nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
                         <li><a href="features.html" class="nav-link active" aria-current="page" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                        <li><a href="product.html" class="nav-link" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
                         <li><a href="farming-data.html" class="nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
-                        <li><a href="news.html" class="nav-link" data-or="ଖବର" data-en="News">ଖବର</a></li>
-                        <li><a href="contact.html" class="nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact">ଯୋଗାଯୋଗ</a></li>
+                        <li><a href="news.html" class="nav-link" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                        <li><a href="contact.html" class="nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
                     </ul>
                 </nav>
             </div>
 
-            <form class="hero-search" id="heroSearchForm" role="search"><input type="search" id="heroSearchInput" class="hero-search-input" placeholder="Search" aria-label="Search" /><button type="submit" class="hero-search-btn" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></button></form> <div class="header-cta-tab">
-                <a href="features.html" class="btn-explore-header" data-or="ଆମ ସେବା ଦେଖନ୍ତୁ ↗" data-en="Explore Tools ↗">ଆମ ସେବା ଦେଖନ୍ତୁ ↗</a>
+            <div class="header-cta-tab">
+                <a href="product.html" class="btn-explore-header" data-or="ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗" data-en="Explore Product ↗">ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗</a>
             </div>
 
             <div class="mobile-lang-row">
@@ -146,31 +133,15 @@
 
         <!-- Mobile Drawer -->
         <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
-            <form class="nav-search mobile-search" id="mobileSearchForm" role="search">
-                <input
-                    type="search"
-                    id="mobileSearchInput"
-                    class="nav-search-input"
-                    placeholder="Search"
-                    data-or-placeholder="Search"
-                    data-en-placeholder="Search"
-                    aria-label="Search Ama Krushi"
-                />
-                <button type="submit" class="nav-search-btn" aria-label="Search">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <circle cx="11" cy="11" r="8"></circle>
-                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                    </svg>
-                </button>
-            </form>
             <ul class="mobile-nav-list">
                 <li><a href="home.html" class="mobile-nav-link" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
                 <li><a href="about.html" class="mobile-nav-link" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
                 <li><a href="features.html" class="mobile-nav-link active" aria-current="page" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                <li><a href="product.html" class="mobile-nav-link" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
                 <li><a href="farming-data.html" class="mobile-nav-link" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
-                <li><a href="news.html" class="mobile-nav-link" data-or="ଖବର" data-en="News">ଖବର</a></li>
-                <li><a href="contact.html" class="mobile-nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact">ଯୋଗାଯୋଗ</a></li>
-                <li><a href="features.html" class="mobile-cta-link" data-or="ଆମ ସେବା ଦେଖନ୍ତୁ ↗" data-en="Explore Tools ↗">ଆମ ସେବା ଦେଖନ୍ତୁ ↗</a></li>
+                <li><a href="news.html" class="mobile-nav-link" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
+                <li><a href="contact.html" class="mobile-nav-link" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
+                <li><a href="product.html" class="mobile-cta-link" data-or="ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗" data-en="Explore Product ↗">ଉତ୍ପାଦ ଦେଖନ୍ତୁ ↗</a></li>
             </ul>
         </div>
     </header>
@@ -199,18 +170,99 @@
                 <a href="features.html" data-or="← ସମସ୍ତ ସୁବିଧା" data-en="← All Features">← ସମସ୍ତ ସୁବିଧା</a>
             </nav>
 
-            <article class="feature-overview reveal" aria-labelledby="feature-overview-title">
-                <div class="feature-overview-media">
-                    <img src="assets/images/weather-updates.jpg" width="1448" height="1086" alt="" loading="lazy" decoding="async">
+            <section class="wx" aria-labelledby="wx-heading">
+                <div class="wx-tools">
+                    <label class="wx-picker">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13Z"/><circle cx="12" cy="9" r="3"/></svg>
+                        <span class="wx-sr" data-en="District" data-or="ଜିଲ୍ଲା">ଜିଲ୍ଲା</span>
+                        <select id="wx-district"><option value="">ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ</option></select>
+                    </label>
+                    <button id="wx-refresh" type="button" disabled>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10a8 8 0 1 0 0 5M20 4v6h-6"/></svg>
+                        <span data-en="Refresh" data-or="ତାଜା କରନ୍ତୁ">ତାଜା କରନ୍ତୁ</span>
+                    </button>
+                    <button id="wx-reset" type="button" data-en="Reset" data-or="ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ">ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ</button>
                 </div>
-                <div class="feature-overview-body">
-                    <p class="feature-overview-kicker" data-or="ସୁବିଧା ୦୨" data-en="Feature 02">ସୁବିଧା ୦୨</p>
-                    <h2 class="feature-overview-title" id="feature-overview-title" data-or="ପାଣିପାଗ ସୂଚନା" data-en="Weather Updates">ପାଣିପାଗ ସୂଚନା</h2>
-                    <p class="feature-overview-text" data-or="ଚାଷ କାର୍ଯ୍ୟକୁ ଯୋଜନାବଦ୍ଧ କରିବା ପାଇଁ ପାଆନ୍ତୁ ନିର୍ଭରଯୋଗ୍ୟ ପାଣିପାଗ ସୂଚନା। ଆପଣଙ୍କ ଅଞ୍ଚଳର ତାପମାତ୍ରା, ବର୍ଷା, ଆର୍ଦ୍ରତା ଓ ପାଣିପାଗ ପୂର୍ବାନୁମାନ ବିଷୟରେ ଜାଣନ୍ତୁ। ଅଚାନକ ପାଣିପାଗ ପରିବର୍ତ୍ତନ ଓ ସମ୍ଭାବ୍ୟ ପ୍ରାକୃତିକ ବିପଦ ପାଇଁ ଆଗୁଆ ସତର୍କ ରୁହନ୍ତୁ। ସଠିକ୍ ସମୟରେ ସଠିକ୍ ଚାଷ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ ।" data-en="Stay Prepared With Reliable And Localized Weather Information For Your Farming Activities. Get Updates On Temperature, Rainfall, Humidity, And Weather Forecasts For Your Area. Receive Important Weather Alerts To Help Protect Your Crops From Unexpected Conditions. Plan Your Farming Activities Better With Timely Weather Insights">ଚାଷ କାର୍ଯ୍ୟକୁ ଯୋଜନାବଦ୍ଧ କରିବା ପାଇଁ ପାଆନ୍ତୁ ନିର୍ଭରଯୋଗ୍ୟ ପାଣିପାଗ ସୂଚନା। ଆପଣଙ୍କ ଅଞ୍ଚଳର ତାପମାତ୍ରା, ବର୍ଷା, ଆର୍ଦ୍ରତା ଓ ପାଣିପାଗ ପୂର୍ବାନୁମାନ ବିଷୟରେ ଜାଣନ୍ତୁ। ଅଚାନକ ପାଣିପାଗ ପରିବର୍ତ୍ତନ ଓ ସମ୍ଭାବ୍ୟ ପ୍ରାକୃତିକ ବିପଦ ପାଇଁ ଆଗୁଆ ସତର୍କ ରୁହନ୍ତୁ। ସଠିକ୍ ସମୟରେ ସଠିକ୍ ଚାଷ ନିଷ୍ପତ୍ତି ନିଅନ୍ତୁ ।</p>
-                    <p class="feature-overview-note" data-or="ଏହି ସୁବିଧାର ସମ୍ପୂର୍ଣ୍ଣ ସେବା ଶୀଘ୍ର ଉପଲବ୍ଧ ହେବ।" data-en="The Tools For This Feature Are Coming Soon.">ଏହି ସୁବିଧାର ସମ୍ପୂର୍ଣ୍ଣ ସେବା ଶୀଘ୍ର ଉପଲବ୍ଧ ହେବ।</p>
-                    <a class="feature-overview-cta" href="features.html" data-or="ଅନ୍ୟ ସୁବିଧା ଦେଖନ୍ତୁ ↗" data-en="Explore Other Features ↗">ଅନ୍ୟ ସୁବିଧା ଦେଖନ୍ତୁ ↗</a>
+                <h2 class="wx-sr" id="wx-heading" data-en="District Weather" data-or="ଜିଲ୍ଲା ପାଣିପାଗ">ଜିଲ୍ଲା ପାଣିପାଗ</h2>
+                <div id="wx-empty">
+                    <svg class="wx-landscape" viewBox="0 0 700 346" fill="none" aria-hidden="true">
+                      <defs>
+                        <clipPath id="wx-horizon"><path d="M31 212C22 137 80 85 189 81C266 78 318 7 424 23C532 40 544 87 610 110C683 135 703 231 619 272C536 312 419 334 290 324C137 313 41 291 31 212Z"/></clipPath>
+                        <g id="wx-rice">
+                          <path fill="#245938" d="M0 0Q-7-26-23-34Q-6-33 0 0M0 0Q-8-38 3-48L0 0M0 0Q2-28 19-38Q8-18 0 0"/>
+                          <path fill="#53842f" d="M1 0Q-9-18-29-21L1 0M0 0Q9-24 26-24Z"/>
+                          <path stroke="#506934" stroke-width="2" d="M1-10Q0-46 12-51Q23-54 27-37"/>
+                          <path stroke="#ffc348" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 5" d="M10-49Q23-54 26-37"/>
+                        </g>
+                        <g id="wx-tree">
+                          <path stroke="#513f25" stroke-width="4" d="M0 0Q4-24-4-56"/>
+                          <path fill="#326343" d="M-4-55Q-26-65-34-43L-7-52Q-21-38-14-27L-3-52L15-31Q20-47 3-53L25-50Q16-69-2-57Q-8-77-29-66Z"/>
+                        </g>
+                      </defs>
+                      <g clip-path="url(#wx-horizon)">
+                        <path fill="#dfefee" d="M0 0H700V346H0Z"/>
+                        <circle fill="#fff2c1" cx="421" cy="111" r="90"/>
+                        <circle fill="#ffbd39" cx="421" cy="111" r="62"/>
+                        <path fill="#b2cdaa" d="M0 177Q88 95 196 143T388 133Q442 105 531 144T700 118V250H0Z"/>
+                        <path fill="#76a089" d="M0 128Q63 158 187 143T365 158Q436 175 538 131T700 150V254H0Z"/>
+                        <path fill="#4f7950" d="M0 186Q114 140 278 173T516 170Q601 144 700 169V205H0Z"/>
+                        <path fill="#ffedbb" d="M463 175V148H515V176Z"/>
+                        <path fill="#ae5226" d="M454 151L470 135H505L523 151Z"/>
+                        <path fill="#304a30" d="M478 175V157H488V175M497 158H505V166H497Z"/>
+                        <use href="#wx-tree" transform="translate(533 173)"/>
+                        <use href="#wx-tree" transform="translate(549 176) scale(.78)"/>
+                        <use href="#wx-tree" transform="translate(91 177) scale(.72)"/>
+                        <path fill="#e7cb60" d="M0 177Q278 160 700 183V346H0Z"/>
+                        <path fill="#96bb42" d="M0 205Q360 154 700 206V346H0Z"/>
+                        <path fill="#67a044" d="M0 180Q263 162 660 346H0Z"/>
+                        <path stroke="#c1d865" stroke-width="12" d="M0 203Q263 195 539 346M0 220Q242 219 423 346M0 248Q164 243 307 346M0 270Q122 269 195 346"/>
+                        <path stroke="#598a39" stroke-width="8" d="M689 201Q560 182 438 198M700 233Q562 201 432 215M700 277Q548 226 440 238"/>
+                        <path fill="#f6d78d" d="M301 178Q508 190 410 225T490 345H663Q369 258 450 225T301 178"/>
+                        <path fill="#6bbecd" d="M301 178Q521 190 420 226T513 345H624Q357 257 440 225T301 178"/>
+                        <path d="M409 192Q471 211 423 229T504 321M434 257Q487 285 543 292" stroke="#d5f6ee" stroke-width="3" stroke-dasharray="20 16" stroke-linecap="round"/>
+                        <use href="#wx-rice" x="121" y="278"/><use href="#wx-rice" x="165" y="297"/>
+                        <use href="#wx-rice" x="322" y="316"/><use href="#wx-rice" x="368" y="332"/>
+                        <use href="#wx-rice" x="545" y="267"/><use href="#wx-rice" x="593" y="286"/>
+                        <use href="#wx-rice" transform="translate(345 242) scale(.61)"/>
+                        <use href="#wx-rice" transform="translate(388 248) scale(.56)"/>
+                      </g>
+                      <g class="wx-drift">
+                        <path fill="#aacbd9" d="M103 85a19 19 0 0 1 6-37 36 36 0 0 1 68-3 21 21 0 1 1 5 40Z"/>
+                        <path fill="#fff" d="M140 92a17 17 0 1 1 7-33 29 29 0 0 1 54 3 16 16 0 1 1 4 30Z"/>
+                        <path class="wx-fall" stroke="#459dd1" stroke-width="4" stroke-linecap="round" d="M110 96l-5 12m24-8-5 12m25-10-5 12m24-9-5 12m24-14-5 12"/>
+                        <path fill="white" d="M435 100a12 12 0 0 1 3-24 20 20 0 0 1 39 1 12 12 0 0 1 4 23Z"/>
+                      </g>
+                      <path d="M332 96q9-9 17 0q6-12 16-10m9-21q7-6 14 1q4-9 11-8" stroke="#305947" stroke-width="3" stroke-linecap="round"/>
+                      <g transform="translate(576 67)">
+                        <path d="M0 64Q-35 24-35 2a35 35 0 1 1 70 0Q35 24 0 64Z" fill="#b85d19" stroke="#fff" stroke-width="5"/>
+                        <circle r="14" fill="#fff5dd"/>
+                      </g>
+                      <ellipse cx="251" cy="284" rx="61" ry="7" fill="#194b32" opacity=".22"/>
+                      <g stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M235 226L228 278L240 283M261 220L274 277L289 280" stroke="#854225" stroke-width="13"/>
+                        <path d="M218 184H276L279 246L255 252L249 221L244 249L211 245Z" fill="#fff8dc"/>
+                        <path d="M218 237L242 193L233 237M249 221L256 193L262 245" fill="#dbcfa7"/>
+                        <path d="M217 237L243 241M257 244L277 239" stroke="#cc7034" stroke-width="3"/>
+                        <path d="M237 127L239 104L260 98L264 127" fill="#894223"/>
+                        <path fill="#fffdf3" d="M235 115Q247 124 264 113L289 138L278 157L273 195L215 192L216 149L205 141Q214 121 235 115Z"/>
+                        <path d="M214 146L197 176L217 198M280 137L311 119L284 76" stroke="#9e512d" stroke-width="13"/>
+                        <path d="M269 75l19-2 8 10" stroke="#9e512d" stroke-width="10"/>
+                        <g transform="rotate(-20 251 89)">
+                          <path fill="#ab5834" d="M230 78L268 75L272 90L279 97L272 98Q271 117 254 110L236 98Z"/>
+                          <path fill="#2b3226" d="M228 80L252 78L245 92Q232 87 241 100L229 96ZM258 103Q266 95 275 103Z"/>
+                          <circle cx="263" cy="88" r="2.5" fill="#2b3226"/>
+                          <path d="M223 88Q206 53 246 51Q267 49 274 73Z" fill="#be512a"/>
+                          <path d="M220 75Q249 61 270 66" stroke="#ffcf79" stroke-width="7"/>
+                        </g>
+                        <path d="M218 190L274 193M230 121L215 173" stroke="#bb4e29" stroke-width="12"/>
+                        <path d="M213 158L225 162M212 164L224 168" stroke="#ffcc7d" stroke-width="3"/>
+                      </g>
+                    </svg>
+                    <h3 data-en="Select Your District To Explore Weather Updates." data-or="ପାଣିପାଗ ସୂଚନା ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।">ପାଣିପାଗ ସୂଚନା ଦେଖିବା ପାଇଁ ଆପଣଙ୍କ ଜିଲ୍ଲା ବାଛନ୍ତୁ।</h3>
                 </div>
-            </article>
+                <div id="wx-status" role="status" aria-live="polite"></div>
+                <div id="wx-results" hidden></div>
+            </section>
         </div>
     </main>
 
@@ -219,13 +271,13 @@
         <svg class="footer-botanical footer-botanical-right" viewBox="0 0 180 180" aria-hidden="true"><path d="M162 16C128 90 86 133 14 164M133 48c16 25 13 53-12 68-8-28-1-52 12-68ZM97 86c3 28-12 49-40 57-1-28 13-48 40-57ZM69 119c-4 24-22 38-45 39 3-22 19-37 45-39Z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
         <div class="container footer-grid">
             <div class="footer-col footer-brand-col">
-                <a class="footer-brand-lockup" href="home.html" aria-label="ଆମ କୃଷି — Ama Krushi"><img loading="lazy" src="assets/images/logo.png" alt="ଆମ କୃଷି | Ama Krushi" class="footer-logo" id="footerLogo"><strong data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</strong></a>
+                <a class="footer-brand-lockup" href="home.html" aria-label="ମୋ କୃଷି — Mo Krushi"><img loading="lazy" src="assets/images/logo.png" alt="ମୋ କୃଷି | Mo Krushi" class="footer-logo" id="footerLogo"><strong data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</strong></a>
                 <p class="footer-intro" data-or="ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।" data-en="Trusted Agricultural Knowledge, Data, And Digital Support In The Local Language For Odisha's Farmers.">ଚାଷୀଙ୍କ ପାଇଁ ସ୍ଥାନୀୟ ଭାଷାରେ ବିଶ୍ୱସ୍ତ କୃଷି ଜ୍ଞାନ, ତଥ୍ୟ ଏବଂ ଡିଜିଟାଲ୍ ସହାୟତା।</p>
                 <form class="footer-subscribe" action="#footer" aria-label="Newsletter Subscription">
                     <input type="email" placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-or-placeholder="ଆପଣଙ୍କ ଇମେଲ୍ ଲେଖନ୍ତୁ" data-en-placeholder="Enter Your Email" aria-label="Enter Your Email">
                     <button type="submit" aria-label="Subscribe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 11 18-8-8 18-2.5-7.5L3 11Z"></path><path d="m10.5 13.5 4-4"></path></svg></button>
                 </form>
-                <!-- Update YouTube & Instagram URLs once Ama Krushi channels are created -->
+                <!-- Update YouTube & Instagram URLs once Mo Krushi channels are created -->
                 <div class="footer-social" aria-label="Social Media">
                     <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
                         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -246,8 +298,9 @@
                     <li><a href="home.html" data-or="ହୋମ୍" data-en="Home">ହୋମ୍</a></li>
                     <li><a href="about.html" data-or="ଆମ ବିଷୟରେ" data-en="About Us">ଆମ ବିଷୟରେ</a></li>
                     <li><a href="features.html" data-or="ବୈଶିଷ୍ଟ୍ୟ" data-en="Features">ବୈଶିଷ୍ଟ୍ୟ</a></li>
+                    <li><a href="product.html" data-or="ଉତ୍ପାଦ" data-en="Product">ଉତ୍ପାଦ</a></li>
                     <li><a href="farming-data.html" data-or="ଚାଷ ତଥ୍ୟ" data-en="Farming Data">ଚାଷ ତଥ୍ୟ</a></li>
-                    <li><a href="news.html" data-or="ସମ୍ବାଦ ଏବଂ ବ୍ଲଗ୍" data-en="News &amp; Blog">ସମ୍ବାଦ ଏବଂ ବ୍ଲଗ୍</a></li>
+                    <li><a href="news.html" data-or="ସମ୍ବାଦ" data-en="News">ସମ୍ବାଦ</a></li>
                     <li><a href="contact.html" data-or="ଯୋଗାଯୋଗ" data-en="Contact Us">ଯୋଗାଯୋଗ</a></li>
                 </ul>
             </div>
@@ -276,9 +329,9 @@
                                                 <span>
                             <small data-or="ଠିକଣା:" data-en="Location:">ଠିକଣା:</small>
                             <a href="https://www.google.com/maps/place/Software+Technology+Park+of+India+(STPI),+Jeypore/@18.8837177,82.5626579,17z/data=!3m1!4b1!4m6!3m5!1s0x3a3aed005235860b:0x3226c86b491de4!8m2!3d18.8837177!4d82.5626579!16s%2Fg%2F11x6fbp4sr" target="_blank" rel="noopener noreferrer" class="footer-map-link" title="Open STPI Jayapur Location On Google Maps">
-                                <span class="footer-addr-line" data-or="ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪" data-en="Plot No 505/1597, Room No. 14">Plot No 505/1597, Room No. 14</span>
-                                <span class="footer-addr-line" data-or="ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର" data-en="Software Technology Park Of India (STPI), Jayapur">Software Technology Park Of India (STPI), Jayapur</span>
-                                <span class="footer-addr-line" data-or="କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩, ଭାରତ" data-en="Koraput, Odisha, 764003, India">Koraput, Odisha, 764003, India</span>
+                                <span class="footer-addr-line" data-or="ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪" data-en="Plot no 505/1597, Room No. 14">Plot no 505/1597, Room No. 14</span>
+                                <span class="footer-addr-line" data-or="ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର" data-en="Software Technology Park of India (STPI), Jayapur">Software Technology Park of India (STPI), Jayapur</span>
+                                <span class="footer-addr-line" data-or="କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩" data-en="Koraput, Odisha, 764003">Koraput, Odisha, 764003</span>
                             </a>
                         </span>
                     </div>
@@ -296,14 +349,13 @@
             <div class="container footer-bottom-grid">
                 <div class="footer-copy-brand">
                     <span class="footer-copy-year">© 2026</span>
-                    <img loading="lazy" src="assets/images/logo.png" alt="Ama Krushi" class="footer-copy-logo" />
-                    <span class="footer-copy-name" data-or="ଆମ କୃଷି" data-en="Ama Krushi">ଆମ କୃଷି</span>
+                    <img loading="lazy" src="assets/images/logo.png" alt="Mo Krushi" class="footer-copy-logo" />
+                    <span class="footer-copy-name" data-or="ମୋ କୃଷି" data-en="Mo Krushi">ମୋ କୃଷି</span>
                 </div>
                 <p class="footer-copy-center"><a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer">Swiftrise Solution Pvt. Ltd.</a> All Rights Reserved.</p>
-                <div class="footer-copy-legal">
-                    <a href="assets/documents/privacy-policy.pdf" target="_blank" rel="noopener noreferrer" data-en="Privacy Policy" data-or="ଗୋପନୀୟତା ନୀତି">ଗୋପନୀୟତା ନୀତି</a>
-                    <span aria-hidden="true">|</span>
-                    <a href="assets/documents/terms-and-conditions.pdf" target="_blank" rel="noopener noreferrer" data-en="Terms And Conditions" data-or="ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ">ନିୟମ ଓ ସର୍ତ୍ତାବଳୀ</a>
+                <div class="footer-credit">
+                    <span data-en="Developed By" data-or="ବିକାଶ କରିଛି">ବିକାଶ କରିଛି</span>
+                    <a href="https://swiftrise.in/" target="_blank" rel="noopener noreferrer" data-en="Swiftrise Solution Pvt. Ltd." data-or="ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍">ସ୍ୱିଫ୍ଟରାଇଜ୍ ସଲ୍ୟୁସନ୍ ପ୍ରାଇଭେଟ୍ ଲିମିଟେଡ୍</a>
                 </div>
             </div>
         </div>
@@ -311,5 +363,7 @@
 
     <script src="home.js" defer></script>
     <script src="inner-hero.js" defer></script>
+    <script src="odisha-districts.js" defer></script>
+    <script src="weather-updates.js" defer></script>
 </body>
 </html>

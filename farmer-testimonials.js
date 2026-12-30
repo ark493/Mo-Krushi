@@ -7,8 +7,8 @@ window.FARMER_TESTIMONIALS = [
   {
     categoryOr: "କୃଷି ସୂଚନା",
     categoryEn: "Crop Information",
-    quoteOr: "ଆମ କୃଷି ଭଳି ଏକ ପ୍ଲାଟଫର୍ମ ଚାଷୀଙ୍କ ପାଇଁ ବହୁତ ଉପଯୋଗୀ ହୋଇପାରିବ। ଚାଷ ସମ୍ବନ୍ଧୀୟ ଆବଶ୍ୟକ ସୂଚନା ଗୋଟିଏ ସ୍ଥାନରେ ମିଳିଲେ ଆମକୁ ବହୁତ ସୁବିଧା ହେବ।",
-    quoteEn: "A Platform Like Ama Krushi Can Be Very Useful For Farmers. Getting Essential Farming Information In One Place Will Make Things Much Easier For Us."
+    quoteOr: "ମୋ କୃଷି ଭଳି ଏକ ପ୍ଲାଟଫର୍ମ ଚାଷୀଙ୍କ ପାଇଁ ବହୁତ ଉପଯୋଗୀ ହୋଇପାରିବ। ଚାଷ ସମ୍ବନ୍ଧୀୟ ଆବଶ୍ୟକ ସୂଚନା ଗୋଟିଏ ସ୍ଥାନରେ ମିଳିଲେ ଆମକୁ ବହୁତ ସୁବିଧା ହେବ।",
+    quoteEn: "A Platform Like Mo Krushi Can Be Very Useful For Farmers. Getting Essential Farming Information In One Place Will Make Things Much Easier For Us."
   },
   {
     categoryOr: "ପାଣିପାଗ ସୂଚନା",
@@ -31,7 +31,7 @@ window.FARMER_TESTIMONIALS = [
   {
     categoryOr: "ଚାଷୀଙ୍କ ଉନ୍ନତି",
     categoryEn: "Farmer Progress",
-    quoteOr: "ଆଜିର ସମୟରେ ଚାଷରେ ନୂଆ ପଦ୍ଧତି ଓ ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣିବା ଦରକାର। ଆମ କୃଷି ଭଳି ପ୍ରୟାସ ଚାଷୀଙ୍କୁ ନୂଆ ସୂଚନା ସହ ଯୋଡ଼ିବାରେ ସହାୟକ ହେବ ବୋଲି ଆଶା କରୁଛି।",
-    quoteEn: "In Today's Time, Learning About Modern Farming Methods And Technology Is Necessary. I Hope An Initiative Like Ama Krushi Helps Connect Farmers With Useful Information."
+    quoteOr: "ଆଜିର ସମୟରେ ଚାଷରେ ନୂଆ ପଦ୍ଧତି ଓ ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣିବା ଦରକାର। ମୋ କୃଷି ଭଳି ପ୍ରୟାସ ଚାଷୀଙ୍କୁ ନୂଆ ସୂଚନା ସହ ଯୋଡ଼ିବାରେ ସହାୟକ ହେବ ବୋଲି ଆଶା କରୁଛି।",
+    quoteEn: "In Today's Time, Learning About Modern Farming Methods And Technology Is Necessary. I Hope An Initiative Like Mo Krushi Helps Connect Farmers With Useful Information."
   }
 ];

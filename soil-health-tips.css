@@ -1,0 +1,869 @@
+/* ==========================================
+   SOIL HEALTH TIPS PAGE STYLES (TWO-COLUMN + FIXED MODAL)
+   Ama Krushi Identity: Cream #F7F5EE, Forest #1F3623, Terracotta #B85D19, Gold #F4A900
+========================================== */
+
+.feature-detail-page .features-main {
+    background: #F7F5EE;
+}
+
+.sh,
+.sh-modal {
+    --forest: #1F3623;
+    --forest-hover: #2E5233;
+    --terracotta: #B85D19;
+    --gold: #F4A900;
+    --cream: #F7F5EE;
+    --surface: #FFFFFF;
+    --border: #E2E6DA;
+    --muted: #4D5D4B;
+    color: var(--forest);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+/* Guarantee hidden attribute strictly hides elements regardless of display utilities */
+.sh [hidden],
+.sh-modal[hidden],
+.sh-modal [hidden] {
+    display: none !important;
+}
+
+.sh *,
+.sh *::before,
+.sh *::after,
+.sh-modal *,
+.sh-modal *::before,
+.sh-modal *::after {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.sh :where(input, select) {
+    font: inherit;
+    color: var(--forest);
+}
+
+.sh :focus-visible,
+.sh-modal :focus-visible {
+    outline: 3px solid var(--terracotta);
+    outline-offset: 2px;
+}
+
+/* ---------- Centered Section Heading ---------- */
+.sh-header {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto clamp(24px, 3vw, 34px);
+}
+
+#sh-title {
+    margin: 0 0 8px;
+    font-size: clamp(1.75rem, 3.1vw, 2.55rem);
+    font-weight: 800;
+    line-height: 1.24;
+    color: var(--forest);
+}
+
+.sh-subtitle {
+    margin: 0;
+    font-size: clamp(0.98rem, 1.2vw, 1.08rem);
+    color: var(--muted);
+    font-weight: 500;
+}
+
+/* ---------- Two-Column Layout (35% Left / 65% Right) ---------- */
+.sh-layout {
+    display: grid;
+    grid-template-columns: 35fr 65fr;
+    gap: clamp(24px, 2.2vw, 32px);
+    align-items: start;
+}
+
+/* ---------- Left Panel: Compact Vertical Form ---------- */
+.sh-form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(31, 54, 35, 0.05);
+    padding: clamp(20px, 2vw, 28px);
+    display: grid;
+    gap: 16px;
+}
+
+.sh-form-fields {
+    display: grid;
+    gap: 14px;
+}
+
+.sh-field {
+    display: grid;
+    gap: 6px;
+}
+
+.sh-field label {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.35;
+}
+
+.sh-field :is(select, input) {
+    width: 100%;
+    min-height: 48px;
+    padding: 9px 13px;
+    border-radius: 12px;
+    border: 1.5px solid #C2CDC0;
+    background: #FCFBF7;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--forest);
+    transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sh-field :is(select, input):focus {
+    background: #FFFFFF;
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(31, 54, 35, 0.08);
+}
+
+.sh-field :is(select, input)[aria-invalid="true"] {
+    border-color: #9B3024;
+}
+
+/* ---------- Errors & Equal-Width Action Buttons ---------- */
+.sh-inline-error,
+.sh-form-error {
+    color: #9B3024;
+    font-size: 0.82rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.sh-inline-error:empty,
+.sh-form-error:empty {
+    display: none;
+}
+
+.sh-form-error {
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: #FDECEA;
+    text-align: center;
+}
+
+.sh-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 2px;
+}
+
+.sh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 0.94rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.sh-btn--primary {
+    background-color: var(--forest);
+    color: #FFFFFF;
+}
+
+.sh-btn--primary:hover {
+    background-color: var(--forest-hover);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.sh-btn--outline {
+    background-color: #FFFFFF;
+    color: var(--forest);
+    border-color: var(--forest);
+}
+
+.sh-btn--outline:hover {
+    background-color: #EFF5E7;
+    color: var(--forest);
+    transform: translateY(-1px);
+}
+
+.sh-btn--full {
+    width: 100%;
+}
+
+/* ---------- Right Panel: Initial Photograph Card & Results ---------- */
+.sh-right-panel {
+    display: grid;
+}
+
+.sh-initial-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(31, 54, 35, 0.05);
+    display: grid;
+}
+
+.sh-initial-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 360px;
+    background: #E7E1D3;
+    overflow: hidden;
+}
+
+.sh-initial-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.sh-initial-caption {
+    padding: clamp(18px, 2.2vw, 26px);
+    text-align: center;
+}
+
+.sh-initial-caption h3 {
+    margin: 0;
+    font-size: clamp(1.12rem, 1.8vw, 1.38rem);
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.4;
+}
+
+.sh-results {
+    display: grid;
+    gap: 18px;
+}
+
+/* Main Compact Soil Information Card */
+.sh-main-card {
+    display: grid;
+    grid-template-columns: 35fr 65fr;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(31, 54, 35, 0.05);
+}
+
+.sh-main-media {
+    position: relative;
+    min-height: 220px;
+    background: #E7E1D3;
+}
+
+.sh-main-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.sh-photo-fallback {
+    width: 100%;
+    height: 100%;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    text-align: center;
+    background: linear-gradient(145deg, #ECE5D5 0%, #DFD4BE 100%);
+    color: var(--forest);
+    gap: 6px;
+}
+
+.sh-photo-fallback strong {
+    font-size: 0.98rem;
+    font-weight: 800;
+}
+
+.sh-photo-fallback small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.sh-main-body {
+    padding: clamp(18px, 2.2vw, 26px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.sh-main-kicker {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: var(--terracotta);
+}
+
+.sh-main-title {
+    margin: 0;
+    font-size: clamp(1.3rem, 2vw, 1.7rem);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--forest);
+}
+
+.sh-main-desc {
+    margin: 0;
+    font-size: 0.94rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+.sh-main-ref-note {
+    margin: 0;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.sh-main-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 10px;
+    margin-top: 2px;
+    padding-top: 10px;
+    border-top: 1px solid #ECEADF;
+}
+
+.sh-meta-item {
+    background: var(--cream);
+    border-radius: 11px;
+    padding: 9px 11px;
+    display: grid;
+    gap: 2px;
+}
+
+.sh-meta-item span {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+.sh-meta-item strong {
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--forest);
+    line-height: 1.35;
+}
+
+/* ---------- Four Compact Information Cards (2 x 2 Grid) ---------- */
+.sh-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    align-items: stretch;
+}
+
+.sh-info-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--forest);
+    border-radius: 18px;
+    padding: clamp(16px, 2vw, 22px);
+    box-shadow: 0 6px 20px rgba(31, 54, 35, 0.04);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sh-info-card:nth-child(2),
+.sh-info-card:nth-child(4) {
+    border-left-color: var(--terracotta);
+}
+
+.sh-card-heading {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+
+.sh-card-heading svg {
+    width: 20px;
+    height: 20px;
+    color: var(--terracotta);
+    flex: none;
+}
+
+.sh-info-text {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #2B3B2B;
+    line-height: 1.55;
+}
+
+.sh-info-list {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.89rem;
+    color: #2B3B2B;
+    line-height: 1.48;
+}
+
+.sh-crop-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.sh-crop-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--cream);
+    border: 1px solid #DFDFD1;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.sh-crop-tag::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #387A35;
+}
+
+.sh-card-note {
+    margin: auto 0 0;
+    font-size: 0.77rem;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* ---------- Compact Source & Photo Attribution ---------- */
+.sh-sources-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 10px 18px;
+}
+
+.sh-sources-box summary {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.88rem;
+    min-height: 36px;
+    color: var(--forest);
+}
+
+.sh-sources-box summary::-webkit-details-marker {
+    display: none;
+}
+
+.sh-sources-badge {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: grid;
+    place-items: center;
+    font-size: 0.78rem;
+    line-height: 1;
+}
+
+.sh-sources-box summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.2rem;
+}
+
+.sh-sources-box[open] summary::after {
+    content: "−";
+}
+
+.sh-sources-content {
+    padding-top: 8px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.82rem;
+    color: var(--muted);
+}
+
+.sh-sources-content ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 4px;
+}
+
+.sh-sources-content a {
+    color: var(--forest);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ==========================================
+   TEST YOUR SOIL MODAL (VIEWPORT CENTERED, ZERO HORIZONTAL OVERFLOW)
+========================================== */
+.sh-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+}
+
+.sh-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 34, 22, 0.56);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+}
+
+.sh-modal-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 500px);
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #FFFFFF;
+    color: var(--forest);
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 24px 60px rgba(15, 30, 17, 0.28);
+    padding: 24px 26px;
+}
+
+.sh-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid #DCE2D5;
+    background: var(--cream);
+    color: var(--forest);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sh-modal-close svg {
+    width: 18px;
+    height: 18px;
+}
+
+.sh-modal-close:hover {
+    background: var(--forest);
+    color: #FFFFFF;
+}
+
+.sh-modal-title {
+    margin: 0 0 16px;
+    padding-right: 40px;
+    font-size: 1.32rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--forest);
+}
+
+#sh-booking-form {
+    display: grid;
+    gap: 13px;
+}
+
+.sh-modal-field {
+    display: grid;
+    gap: 5px;
+}
+
+.sh-modal-field label {
+    font-size: 0.89rem;
+    font-weight: 700;
+    color: var(--forest);
+}
+
+.sh-modal-field abbr {
+    text-decoration: none;
+    color: var(--terracotta);
+}
+
+.sh-modal-field :is(input, select) {
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1.5px solid #BDC8B7;
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--forest);
+}
+
+.sh-modal-field :is(input, select):disabled {
+    background: #F1EFE7;
+    color: #778277;
+    cursor: not-allowed;
+}
+
+.sh-modal-field :is(input, select)[aria-invalid="true"],
+.sh-phone-group:has(input[aria-invalid="true"]) {
+    border-color: #9B3024;
+}
+
+/* ---------- Dependent Searchable Village / Town Combobox ---------- */
+.sh-combo {
+    position: relative;
+}
+
+.sh-combo input {
+    padding-right: 36px;
+}
+
+.sh-combo-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.sh-combo-list {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    z-index: 20;
+    max-height: 200px;
+    overflow-y: auto;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: #FFFFFF;
+    border: 1.5px solid #BDC8B7;
+    border-radius: 12px;
+    box-shadow: 0 14px 32px rgba(31, 54, 35, 0.16);
+    display: grid;
+    gap: 2px;
+}
+
+.sh-combo-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+}
+
+.sh-combo-option:hover,
+.sh-combo-option[aria-selected="true"] {
+    background: #EDF5E3;
+}
+
+.sh-combo-type {
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cream);
+    color: var(--terracotta);
+    flex: none;
+}
+
+.sh-combo-empty {
+    padding: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+}
+
+.sh-other-wrap {
+    margin-top: 6px;
+}
+
+/* ---------- +91 Phone Input Group ---------- */
+.sh-phone-group {
+    display: flex;
+    align-items: stretch;
+    border: 1.5px solid #BDC8B7;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #FFFFFF;
+}
+
+.sh-phone-prefix {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 12px;
+    background: var(--cream);
+    border-right: 1.5px solid #DCE2D5;
+    font-weight: 800;
+    font-size: 0.94rem;
+    color: var(--forest);
+    flex: none;
+}
+
+.sh-phone-group input {
+    border: 0;
+    border-radius: 0;
+    flex: 1;
+}
+
+.sh-phone-group input:focus {
+    outline: none;
+}
+
+.sh-phone-group:focus-within {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(31, 54, 35, 0.08);
+}
+
+/* ---------- Confirmation Preview View ---------- */
+.sh-modal-preview {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.sh-preview-svg {
+    width: min(100%, 300px);
+    height: auto;
+    display: block;
+    border-radius: 14px;
+}
+
+.sh-preview-title {
+    margin: 2px 0 0;
+    font-size: 1.26rem;
+    font-weight: 800;
+    color: var(--forest);
+}
+
+.sh-preview-text {
+    margin: 0;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #2B3B2B;
+    line-height: 1.5;
+}
+
+.sh-preview-note {
+    margin: 0 0 4px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--terracotta);
+}
+
+/* ---------- Subtle Animations ---------- */
+@media (prefers-reduced-motion: no-preference) {
+    .sh-fade-in {
+        animation: sh-fade 0.35s ease-out;
+    }
+
+    .sh-modal.is-open .sh-modal-dialog {
+        animation: sh-modal-in 0.24s ease-out;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sh-field :is(select, input),
+    .sh-btn,
+    .sh-modal-close {
+        transition: none;
+    }
+}
+
+@keyframes sh-fade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes sh-modal-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* ---------- Responsive Breakpoints ---------- */
+@media (max-width: 980px) {
+    .sh-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .sh-main-card,
+    .sh-cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sh-main-media {
+        min-height: 200px;
+        max-height: 240px;
+    }
+}
+
+@media (max-width: 520px) {
+    .sh-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .sh-modal {
+        padding: 12px;
+    }
+
+    .sh-modal-dialog {
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 20px 18px;
+    }
+}

@@ -1,22 +1,23 @@
 // Ama Krushi Homepage Script
 
-// Keep the full address and controls visible when the translated row runs out of space.
+// Keep contact details and legal links visible when the translated row runs out of space.
 function initTopBarFit() {
     const row = document.querySelector('.top-bar-inner');
     const message = row?.querySelector('.top-message');
     if (!message) return;
-    const items = [message, ...row.querySelectorAll('.top-meta > *')];
+    const items = Array.from(row.children);
     function fit() {
-        if (!row.clientWidth) return;
+        if (!row.clientWidth || window.innerWidth <= 992) return;
         message.hidden = false;
         const gap = parseFloat(getComputedStyle(row).columnGap);
         const required = items.reduce((sum, item) => sum + item.getBoundingClientRect().width, 0);
         message.hidden = required + gap * (items.length - 1) > row.getBoundingClientRect().width;
     }
-    new ResizeObserver(fit).observe(row);
+    if (window.ResizeObserver) new ResizeObserver(fit).observe(row);
+    else window.addEventListener('resize', fit);
     new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
-    document.fonts.ready.then(fit);
-    document.fonts.addEventListener('loadingdone', fit);
+    document.fonts?.ready.then(fit);
+    document.fonts?.addEventListener?.('loadingdone', fit);
     fit();
 }
 
@@ -53,33 +54,110 @@ function deferPageMedia() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initPageBuffer();
-    deferPageMedia();
-    initLanguageSwitcher();
-    initTopBarFit();
-    initStickyHeader();
-    initMobileMenu();
-    initNavSearch();
-    initHeroSlider();
-    initNewsFilters();
-    initFarmersCounter();
-    initFeatureGallery();
-    initOdishaDistrictMap();
-    initTestimonials();
-    initScrollReveal();
-    initBackToTop();
+    // Optional features must not block navigation, translations or reveals.
+    for (const setup of [
+        initPageBuffer, deferPageMedia, initLanguageSwitcher, initTopBarFit,
+        initStickyHeader, initMobileMenu, initHeroSlider, initNewsFilters,
+        initFarmersCounter, initFeatureGallery, initOdishaDistrictMap,
+        initTestimonials, initScrollReveal, initBackToTop, initBrandText
+    ]) {
+        try { setup(); }
+        catch (error) { console.warn(setup.name, error); }
+    }
 });
 
+function loadKrushiShatiAssets() {
+    if (window.__krushiShatiAssetsPromise) return window.__krushiShatiAssetsPromise;
+    window.__krushiShatiAssetsPromise = (async () => {
+        if (!document.querySelector('link[href$="krushi-shati.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = 'krushi-shati.css';
+            document.head.appendChild(link);
+        }
+        const loadScript = (src) => new Promise((resolve, reject) => {
+            if (document.querySelector(`script[src$="${src}"]`)) return resolve();
+            const s = document.createElement('script');
+            s.src = src;
+            s.async = false;
+            s.onload = resolve;
+            s.onerror = reject;
+            document.body.appendChild(s);
+        });
+        await loadScript('krushi-shati-engine.js');
+        await loadScript('krushi-shati-ui.js');
+    })();
+    return window.__krushiShatiAssetsPromise;
+}
+
 function initBackToTop() {
+    const dock = document.createElement('div');
+    dock.className = 'fab-dock';
+    dock.setAttribute('role', 'region');
+
+    // 1. Krushi-Shati (Top)
+    const ksSlot = document.createElement('div');
+    ksSlot.className = 'fab-slot';
+
+    const ksBtn = document.createElement('button');
+    ksBtn.type = 'button';
+    ksBtn.className = 'fab-btn fab-krushishati';
+    ksBtn.innerHTML = `
+        <img class="fab-avatar-img" src="assets/images/krushi-shati.png" alt="Krushi-Shati" width="56" height="56" hidden />
+        <svg class="fab-avatar-fallback" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 8V4H8"/>
+            <rect width="16" height="12" x="4" y="8" rx="4"/>
+            <path d="M2 14h2"/>
+            <path d="M20 14h2"/>
+            <path d="M15 13v2"/>
+            <path d="M9 13v2"/>
+        </svg>
+        <span class="fab-tooltip" aria-hidden="true"></span>`;
+
+    const ksAvatarImg = ksBtn.querySelector('.fab-avatar-img');
+    const ksAvatarFallback = ksBtn.querySelector('.fab-avatar-fallback');
+    if (ksAvatarImg && ksAvatarFallback) {
+        // Keep the fallback visible until the PNG is ready, including cached loads.
+        const showAvatar = () => {
+            ksAvatarFallback.hidden = true;
+            ksAvatarImg.hidden = false;
+        };
+        if (ksAvatarImg.complete && ksAvatarImg.naturalWidth) showAvatar();
+        else ksAvatarImg.addEventListener('load', showAvatar, { once: true });
+    }
+
+    ksSlot.append(ksBtn);
+
+    // 2. WhatsApp (Middle)
+    const waSlot = document.createElement('div');
+    waSlot.className = 'fab-slot';
+
+    const waLink = document.createElement('a');
+    waLink.className = 'fab-btn fab-whatsapp';
+    waLink.href = 'https://wa.me/919438754108';
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.innerHTML = `
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.25.7-1.43 1.33-1.99 1.42-.52.08-1.18.11-1.9-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.37-5.16-4.57-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.59.01.19 0 .44-.07.69.52.25.6.86 2.09.94 2.24.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.65-.08.18-.2.75-.88.95-1.18.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.23.58.35.08.13.08.73-.17 1.43z"/>
+        </svg>
+        <span class="fab-tooltip" aria-hidden="true"></span>`;
+
+    waSlot.append(waLink);
+
+    // 3. Back To Top (Bottom, scroll-triggered)
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'back-to-top';
     button.innerHTML = `
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 20V4 M5 11l7-7 7 7"/>
         </svg>`;
-    document.body.append(button);
+
+    dock.append(ksSlot, waSlot, button);
+    document.body.append(dock);
 
     let visible = false;
     let pending = false;
@@ -99,16 +177,42 @@ function initBackToTop() {
         requestAnimationFrame(update);
     }
 
+    loadKrushiShatiAssets();
+
+    let nameTimer;
+    ksBtn.addEventListener('pointerdown', event => {
+        if (event.pointerType !== 'touch') return;
+        clearTimeout(nameTimer);
+        ksBtn.classList.add('show-name');
+        nameTimer = setTimeout(() => ksBtn.classList.remove('show-name'), 1050);
+    });
+    ksBtn.setAttribute('aria-haspopup', 'dialog');
+    ksBtn.setAttribute('aria-expanded', 'false');
+    ksBtn.addEventListener('click', async () => {
+        await loadKrushiShatiAssets();
+        window.KrushiShatiUI?.toggle();
+    });
+
     button.addEventListener('click', () => {
         document.querySelector('.site-header .brand-lockup')?.focus({ preventScroll: true });
         const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
     });
+
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('pageshow', schedule);
+
     function syncLabel() {
-        button.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Back To Top' : 'ଉପରକୁ ଫେରନ୍ତୁ');
+        const isEn = document.documentElement.lang === 'en';
+        dock.setAttribute('aria-label', isEn ? 'Quick Support Actions' : 'ତୁରନ୍ତ ସହାୟତା ବିକଳ୍ପ');
+        ksBtn.setAttribute('aria-label', isEn ? 'Krushi-Shati' : 'କୃଷି ସାଥୀ');
+        if (ksAvatarImg) ksAvatarImg.alt = isEn ? 'Krushi-Shati Digital Assistant' : 'କୃଷି ସାଥୀ ଡିଜିଟାଲ୍ ସହାୟକ';
+        ksBtn.querySelector('.fab-tooltip').textContent = isEn ? 'Krushi-Shati' : 'କୃଷି ସାଥୀ';
+        waLink.setAttribute('aria-label', isEn ? 'Chat on WhatsApp' : 'ହ୍ୱାଟ୍ସଆପ୍‌ରେ ଯୋଗାଯୋଗ କରନ୍ତୁ');
+        waLink.querySelector('.fab-tooltip').textContent = isEn ? 'WhatsApp' : 'ହ୍ୱାଟ୍ସଆପ୍';
+        button.setAttribute('aria-label', isEn ? 'Back To Top' : 'ଉପରକୁ ଫେରନ୍ତୁ');
     }
+
     new MutationObserver(syncLabel).observe(document.documentElement, { attributeFilter: ['lang'] });
     button.inert = true;
     syncLabel();
@@ -134,9 +238,10 @@ function initPageBuffer() {
     }
 
     // Count time already displayed before DOM readiness toward the minimum.
-    const firstPaint = performance.getEntriesByName('first-contentful-paint', 'paint')[0];
+    const firstPaint = performance.getEntriesByName?.('first-contentful-paint', 'paint')?.[0];
     const elapsed = firstPaint ? performance.now() - firstPaint.startTime : 0;
     setTimeout(() => overlay.classList.remove('is-active'), Math.max(0, 2000 - elapsed));
+    overlay.classList.add('buffer-managed');
 
     window.addEventListener('pageshow', (event) => {
         if (event.persisted) {
@@ -166,6 +271,7 @@ function initPageBuffer() {
 
         if (targetUrl.pathname === location.pathname && targetUrl.hash) return;
         overlay.classList.add('is-active');
+        setTimeout(() => overlay.classList.remove('is-active'), 2000);
     });
 }
 
@@ -183,17 +289,21 @@ function initLanguageSwitcher() {
     const mobileHero = window.matchMedia('(max-width: 992px)');
 
     // Both translations share a grid cell so the taller one sizes each row.
-    function syncHeroLabels() {
+    function syncHeroLabels(event) {
         const active = document.documentElement.lang;
+        const slide = document.querySelector('.hero-slide.active');
         heroLabels.forEach(label => {
+            const subtitle = label.matches('.hero-subtitle');
+            if (!subtitle && event?.type === 'herochange') return;
+            const copy = lang => (subtitle && slide?.dataset[lang === 'en' ? 'pointsEn' : 'pointsOr']) || label.dataset[lang];
             if (!mobileHero.matches) {
-                label.textContent = label.dataset[active];
+                label.textContent = copy(active);
                 return;
             }
             const versions = ['en', 'or'].map(lang => {
                 const span = document.createElement('span');
                 span.lang = lang;
-                span.textContent = label.dataset[lang];
+                span.textContent = copy(lang);
                 if (lang !== active) span.setAttribute('aria-hidden', 'true');
                 return span;
             });
@@ -201,7 +311,11 @@ function initLanguageSwitcher() {
         });
     }
 
-    if (heroLabels.length) mobileHero.addEventListener('change', syncHeroLabels);
+    if (heroLabels.length) {
+        document.addEventListener('herochange', syncHeroLabels);
+        if (mobileHero.addEventListener) mobileHero.addEventListener('change', syncHeroLabels);
+        else mobileHero.addListener(syncHeroLabels);
+    }
 
     /**
      * Wraps the word named by data-accent-or / data-accent-en in a span so the
@@ -259,7 +373,7 @@ function initLanguageSwitcher() {
         try { localStorage.setItem('amaKrushiHomeLang', activeLang); }
         catch { /* Language switching still works without persistent storage. */ }
         markHeadingAccents();
-        if (mobileHero.matches) syncHeroLabels();
+        if (heroLabels.length) syncHeroLabels();
         if (typeof window.updateFarmersCounterLang === 'function') {
             window.updateFarmersCounterLang(activeLang);
         }
@@ -342,58 +456,6 @@ function initMobileMenu() {
     });
 }
 
-/**
- * Routes header/mobile search queries to the matching homepage section via smooth scroll.
- * Called: DOMContentLoaded | Triggers: submit on #heroSearchForm, #mobileSearchForm
- * Targets: #heroSearchForm, #heroSearchInput, #mobileSearchForm, #mobileSearchInput
- */
-function initNavSearch() {
-    const forms = [
-        { form: document.getElementById('heroSearchForm'), input: document.getElementById('heroSearchInput') },
-        { form: document.getElementById('mobileSearchForm'), input: document.getElementById('mobileSearchInput') }
-    ];
-
-    const routeMap = [
-        { keys: ['home', 'top', 'hero', 'ହୋମ୍'], target: '#hero' },
-        { keys: ['news', 'sambad', 'scheme', 'mandi', 'ଖବର', 'ସମ୍ବାଦ', 'ମଣ୍ଡି'], target: 'news.html' },
-        { keys: ['about', 'intro', 'ଆମ ବିଷୟରେ'], target: '#about' },
-        { keys: ['vision', 'smart', 'digital', 'ଦୃଷ୍ଟିକୋଣ', 'ସ୍ମାର୍ଟ'], target: '#features' },
-        { keys: ['feature', 'service', 'tool', 'resource', 'crop', 'soil', 'ବୈଶିଷ୍ଟ୍ୟ', 'ସେବା', 'ଫସଲ', 'ମାଟି'], target: '#features' },
-        { keys: ['odisha', 'focus', 'jayapur', 'ଓଡ଼ିଶା', 'ଜୟପୁର'], target: '#odisha-map' },
-        { keys: ['weather', 'data', 'price', 'mandi', 'market', 'ପାଣିପାଗ', 'ତଥ୍ୟ', 'ମୂଲ୍ୟ', 'ବଜାର'], target: 'farming-data.html' },
-        { keys: ['contact', 'help', 'phone', 'email', 'ଯୋଗାଯୋଗ'], target: '#footer' }
-    ];
-
-    const drawer = document.getElementById('mobileDrawer');
-    const menuBtn = document.getElementById('mobileMenuBtn');
-
-    forms.forEach(({ form, input }) => {
-        if (!form || !input) return;
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const query = input.value.trim().toLowerCase();
-            if (!query) return;
-
-            const match = routeMap.find(item => item.keys.some(k => query.includes(k)));
-            const target = match ? match.target : '#features';
-            const targetEl = target.startsWith('#') && document.querySelector(target);
-            if (targetEl) {
-                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else {
-                const pages = { '#hero': 'home.html', '#about': 'about.html', '#features': 'features.html', '#odisha-map': 'home.html#odisha-map' };
-                window.location.assign(pages[target] || target);
-            }
-
-            if (drawer && drawer.classList.contains('open')) {
-                drawer.classList.remove('open');
-                drawer.setAttribute('aria-hidden', 'true');
-                if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
-    });
-}
-
 /* ==========================================
    HERO MULTI-PHOTO SLIDER
 ========================================== */
@@ -404,6 +466,7 @@ function initNavSearch() {
  */
 function initHeroSlider() {
     const slider = document.getElementById('heroSlider');
+    const primary = document.querySelector('.home-page .hero-primary');
     const dotsContainer = document.getElementById('heroDots');
     const farmerWrap = document.getElementById('heroFarmerWrap');
     if (!slider) return;
@@ -421,7 +484,7 @@ function initHeroSlider() {
     function prepareSlide(index) {
         const slide = slides[index];
         if (slide.dataset.background) {
-            slide.style.backgroundImage = 'url("' + slide.dataset.background + '")';
+            slide.style.backgroundImage = `url("${slide.dataset.background}")`;
             delete slide.dataset.background;
         }
         const farmer = farmerSlides[index]?.querySelector('img[data-src]');
@@ -434,6 +497,9 @@ function initHeroSlider() {
     function goToSlide(index) {
         const nextIndex = (index + slides.length) % slides.length;
         prepareSlide(nextIndex);
+        const isProduct = slides[nextIndex].classList.contains('hero-product-slide');
+        slider.classList.toggle('is-product', isProduct);
+        if (primary) primary.href = isProduct ? 'product.html' : 'about.html';
         slides.forEach((s, i) => s.classList.toggle('active', i === nextIndex));
         farmerSlides.forEach((f, i) => f.classList.toggle('active', i === nextIndex));
         dots.forEach((d, i) => {
@@ -442,6 +508,7 @@ function initHeroSlider() {
             d.setAttribute('aria-selected', String(isActive));
         });
         currentIndex = nextIndex;
+        document.dispatchEvent(new Event('herochange'));
         if (document.readyState === 'complete') prepareSlide((currentIndex + 1) % slides.length);
     }
 
@@ -467,7 +534,12 @@ function initHeroSlider() {
     });
 
     goToSlide(currentIndex);
-    whenLoaded(() => prepareSlide((currentIndex + 1) % slides.length));
+    whenLoaded(() => {
+        prepareSlide((currentIndex + 1) % slides.length);
+        slides.forEach((slide, index) => {
+            if (slide.classList.contains('hero-product-slide')) prepareSlide(index);
+        });
+    });
     startTimer();
 }
 
@@ -523,9 +595,16 @@ function initScrollReveal() {
                 observer.unobserve(entry.target);
             }
         });
-    }, { threshold: 0.12 });
+    }, { threshold: 0 });
 
     items.forEach(el => observer.observe(el));
+    document.documentElement.classList.add('reveals-ready');
+    window.addEventListener('pageshow', event => {
+        if (!event.persisted) return;
+        items.forEach(el => {
+            if (!el.classList.contains('is-visible')) observer.observe(el);
+        });
+    });
 }
 
 /**
@@ -794,10 +873,17 @@ function initFeatureGallery() {
     gallery.addEventListener('focusin', syncAutoplay);
     gallery.addEventListener('focusout', () => queueMicrotask(syncAutoplay));
     document.addEventListener('visibilitychange', syncAutoplay);
-    motion.addEventListener('change', () => {
+    const motionChanged = () => {
         settle();
         syncAutoplay();
-    });
+    };
+    if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+    else motion.addListener(motionChanged);
+    if (!window.IntersectionObserver) {
+        inView = true;
+        syncAutoplay();
+        return;
+    }
     const observer = new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
         if (inView && !expanded && !gallery.matches(':focus-within')) select(active);
@@ -811,45 +897,77 @@ function initFeatureGallery() {
 ========================================== */
 /**
  * Powers hover/click/keyboard selection and click-outside reset on the 30-district Odisha SVG map,
- * displaying the All Odisha total (93,98,342) by default and syncing with the Odia/EN toggle.
- * Called: DOMContentLoaded | Triggers: mouseenter, mouseleave, click, document click, keydown (Enter/Space)
- * Targets: #odishaDistrictSvg, .odisha-district-path, #districtInfoName, #districtInfoValue
+ * updating the same three FPO statistics for both statewide and district views.
  */
 function initOdishaDistrictMap() {
     const svg = document.getElementById('odishaDistrictSvg');
-    const nameEl = document.getElementById('districtInfoName');
-    const valueEl = document.getElementById('districtInfoValue');
+    const panel = document.getElementById('odishaMapPanel');
     const districts = Array.isArray(window.ODISHA_DISTRICTS) ? window.ODISHA_DISTRICTS : [];
-    const ALL_ODISHA_TOTAL = 9398342;
+    if (!svg || !panel || !districts.length) return;
 
-    if (!svg || !nameEl || !valueEl || !districts.length) return;
+    const nameEl = panel.querySelector('#districtInfoName');
+    const coverageLabel = panel.querySelector('#districtCoverageLabel');
+    const values = panel.querySelectorAll('[data-stat]');
+
+    // Loaded from the shared single-source-of-truth dataset (also used by Krushi-Shati).
+    let statewide = null;
+    let districtStats = null;
 
     const districtById = new Map(districts.map(d => [d.id, d]));
     const paths = svg.querySelectorAll('.odisha-district-path[data-district-id]');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let selectedId = null;
     let hoveredId = null;
 
-    function getActiveLang() {
-        return document.documentElement.lang === 'en' ? 'en' : 'or';
-    }
+    function renderCard() {
+        const lang = document.documentElement.lang === 'en' ? 'en' : 'or';
+        const district = districtById.get(selectedId || hoveredId);
+        const unavailable = lang === 'en' ? 'Data Unavailable' : 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ';
 
-    function renderCard(districtId, lang) {
-        const activeLang = lang === 'en' ? 'en' : 'or';
-        const record = districtId ? districtById.get(districtId) : null;
+        nameEl.textContent = district
+            ? (lang === 'en' ? district.nameEn : district.nameOr)
+            : nameEl.dataset[lang];
+        coverageLabel.textContent = district
+            ? (lang === 'en' ? 'District Covered' : 'ଅନ୍ତର୍ଭୁକ୍ତ ଜିଲ୍ଲା')
+            : coverageLabel.dataset[lang];
 
-        if (!record) {
-            nameEl.textContent = activeLang === 'en' ? 'All Odisha' : 'ସମଗ୍ର ଓଡ଼ିଶା';
-            valueEl.textContent = formatIndianNumber(ALL_ODISHA_TOTAL, activeLang);
+        // Keep initial HTML statewide values visible until the shared JSON loads or if loading fails.
+        if (!district && !statewide) {
+            values.forEach(el => {
+                el.classList.remove('is-unavailable');
+                const fallback = el.dataset[lang];
+                if (fallback && el.textContent !== fallback) el.textContent = fallback;
+            });
             return;
         }
 
-        nameEl.textContent = activeLang === 'en' ? record.nameEn : record.nameOr;
-        if (record.beneficiaries === null || record.beneficiaries === undefined) {
-            valueEl.textContent = activeLang === 'en' ? 'Data Unavailable' : 'ତଥ୍ୟ ଉପଲବ୍ଧ ନାହିଁ';
-        } else {
-            valueEl.textContent = formatIndianNumber(record.beneficiaries, activeLang);
-        }
+        const stats = district
+            ? { ...(districtStats?.[district.id] || {}), districts: 1 }
+            : statewide;
+
+        values.forEach(el => {
+            const number = stats[el.dataset.stat];
+            const available = Number.isInteger(number) && number >= 0;
+            const text = available ? formatIndianNumber(number, lang) : unavailable;
+            el.classList.toggle('is-unavailable', !available);
+            if (el.textContent === text) return;
+            el.textContent = text;
+            if (!reducedMotion.matches && el.animate) {
+                el.getAnimations().forEach(animation => animation.cancel());
+                el.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 160 });
+            }
+        });
     }
+
+    fetch('assets/data/odisha-fpo-statistics.json')
+        .then(res => (res.ok ? res.json() : null))
+        .then(payload => {
+            if (!payload?.statewide || !payload?.districts) return;
+            statewide = payload.statewide;
+            districtStats = payload.districts;
+            renderCard();
+        })
+        .catch(() => { /* Keep rendered HTML statewide values and show unavailable for districts if needed. */ });
 
     function syncPathClasses() {
         paths.forEach(path => {
@@ -862,30 +980,31 @@ function initOdishaDistrictMap() {
         selectedId = null;
         hoveredId = null;
         syncPathClasses();
-        renderCard(null, getActiveLang());
+        renderCard();
     }
 
-    window.updateOdishaMapLang = function (lang) {
-        renderCard(hoveredId || selectedId, lang);
-    };
+    window.updateOdishaMapLang = renderCard;
 
     paths.forEach(path => {
         const id = path.getAttribute('data-district-id');
 
         path.addEventListener('mouseenter', () => {
+            if (selectedId) return;
             hoveredId = id;
-            renderCard(hoveredId, getActiveLang());
+            renderCard();
         });
 
         path.addEventListener('mouseleave', () => {
+            if (hoveredId !== id) return;
             hoveredId = null;
-            renderCard(selectedId, getActiveLang());
+            renderCard();
         });
 
         function toggleSelect() {
+            hoveredId = null;
             selectedId = selectedId === id ? null : id;
             syncPathClasses();
-            renderCard(selectedId, getActiveLang());
+            renderCard();
         }
 
         path.addEventListener('click', toggleSelect);
@@ -898,12 +1017,12 @@ function initOdishaDistrictMap() {
     });
 
     document.addEventListener('click', (e) => {
-        if (selectedId && !e.target.closest('.odisha-district-path')) {
+        if (selectedId && !e.target.closest('.odisha-district-path, .lang-btn')) {
             resetSelection();
         }
     });
 
-    renderCard(null, getActiveLang());
+    renderCard();
 }
 
 /* ==========================================
@@ -1051,3 +1170,49 @@ function initTestimonials() {
         });
     }, { passive: true });
 })();
+
+// Translate first, then decorate descriptive text without parsing markup.
+function initBrandText() {
+    const excluded = [
+        'nav, [role="navigation"], .site-header, .top-bar, .mobile-drawer, footer, .site-footer',
+        '.brand-lockup, .brand-name, .cs-brand, .page-buffer-overlay, .animation-screen',
+        'script, style, template, noscript, svg, canvas, video, code, pre, kbd, samp',
+        'textarea, select, [contenteditable], .ks-msg--user, .mk-brand'
+    ].join(', ');
+    // Keep Odia grammatical suffixes outside the emphasized name.
+    const brandName = /(Mo Krushi(?![\p{L}\p{N}_])|ମୋ କୃଷି)(?![@/]|\.[a-z0-9])/iu;
+    const matches = new RegExp(brandName.source, 'giu');
+    function emphasize(node) {
+        const parent = node.parentElement;
+        if (!parent || !brandName.test(node.data) || parent.closest(excluded)) return;
+        const chunks = node.data.split(matches);
+        // Keep translated labels as a single item so flex gaps stay unchanged.
+        const fragment = parent.matches('.flight-label, .soil-label, .about-kicker, .section-kicker, .btn, .ks-chip')
+            ? document.createElement('span') : document.createDocumentFragment();
+        chunks.forEach((text, i) => {
+            if (i % 2 === 0 || /[\p{L}\p{N}_@/\\]$/u.test(chunks[i - 1])) fragment.append(text);
+            else {
+                const brand = document.createElement('strong');
+                brand.className = 'mk-brand';
+                brand.textContent = text;
+                fragment.append(brand);
+            }
+        });
+        if (fragment.querySelector('.mk-brand')) node.replaceWith(fragment);
+    }
+    function scan(root) {
+        if (root.nodeType === Node.TEXT_NODE) return emphasize(root);
+        if (root.nodeType !== Node.ELEMENT_NODE || root.closest(excluded)) return;
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+        nodes.forEach(emphasize);
+    }
+    scan(document.body);
+    new MutationObserver(records => {
+        for (const record of records) {
+            if (record.type === 'characterData') emphasize(record.target);
+            else record.addedNodes.forEach(scan);
+        }
+    }).observe(document.body, { childList: true, characterData: true, subtree: true });
+}

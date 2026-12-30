@@ -1,0 +1,238 @@
+{
+  "year": "2023–24",
+  "checked": "2026-12-17",
+  "priceSource": "Directorate of Economics and Statistics, Farm Harvest Prices of Principal Crops in India, Table 4.21, Odisha, pp. 87–88. Annual district prices, no season or individual mandi specified.",
+  "url": "https://www.desagri.gov.in/wp-content/uploads/2025/06/Farm-Harvest-Prices-of-Principal-Crops-in-India-2023-24-PDF.pdf",
+  "inrPerQuintal": {
+    "angul": {
+      "ground": 7075,
+      "maize": 2000,
+      "paddy": 1608,
+      "sugarcane": 445
+    },
+    "balasore": {
+      "ground": 6131,
+      "maize": 2575,
+      "paddy": 1750,
+      "sugarcane": 480
+    },
+    "bargarh": {
+      "ground": 4048,
+      "maize": 2481,
+      "paddy": 1965,
+      "sugarcane": 514
+    },
+    "bhadrak": {
+      "ground": 5300,
+      "maize": null,
+      "paddy": 1833,
+      "sugarcane": 563
+    },
+    "balangir": {
+      "ground": 5000,
+      "maize": 2250,
+      "paddy": 1815,
+      "sugarcane": 600
+    },
+    "boudh": {
+      "ground": 8310,
+      "maize": 2109,
+      "paddy": 1883,
+      "sugarcane": 533
+    },
+    "cuttack": {
+      "ground": 5870,
+      "maize": 1965,
+      "paddy": 1777,
+      "sugarcane": 385
+    },
+    "deogarh": {
+      "ground": 5746,
+      "maize": 2100,
+      "paddy": 1950,
+      "sugarcane": 355
+    },
+    "dhenkanal": {
+      "ground": 5790,
+      "maize": 1938,
+      "paddy": 1709,
+      "sugarcane": 526
+    },
+    "gajapati": {
+      "ground": 4891,
+      "maize": 1750,
+      "paddy": 2083,
+      "sugarcane": null
+    },
+    "ganjam": {
+      "ground": 4756,
+      "maize": 1945,
+      "paddy": 1767,
+      "sugarcane": 530
+    },
+    "jagatsinghpur": {
+      "ground": 8131,
+      "maize": 2200,
+      "paddy": 1918,
+      "sugarcane": 520
+    },
+    "jajpur": {
+      "ground": 5500,
+      "maize": 1600,
+      "paddy": 1946,
+      "sugarcane": 526
+    },
+    "jharsuguda": {
+      "ground": 6900,
+      "maize": 1850,
+      "paddy": 1972,
+      "sugarcane": 340
+    },
+    "kalahandi": {
+      "ground": 4514,
+      "maize": 2259,
+      "paddy": 1815,
+      "sugarcane": 528
+    },
+    "kandhamal": {
+      "ground": 5131,
+      "maize": 2450,
+      "paddy": 1674,
+      "sugarcane": 534
+    },
+    "kendrapara": {
+      "ground": 6700,
+      "maize": 2000,
+      "paddy": 1875,
+      "sugarcane": 550
+    },
+    "kendujhar": {
+      "ground": 5667,
+      "maize": 2000,
+      "paddy": 1865,
+      "sugarcane": 350
+    },
+    "khordha": {
+      "ground": 4512,
+      "maize": 1508,
+      "paddy": 1925,
+      "sugarcane": 355
+    },
+    "koraput": {
+      "ground": 5600,
+      "maize": 2000,
+      "paddy": 1923,
+      "sugarcane": 528
+    },
+    "malkangiri": {
+      "ground": 5321,
+      "maize": 2333,
+      "paddy": 1858,
+      "sugarcane": null
+    },
+    "mayurbhanj": {
+      "ground": 6441,
+      "maize": 2000,
+      "paddy": 1852,
+      "sugarcane": null
+    },
+    "nabarangpur": {
+      "ground": 5533,
+      "maize": 2114,
+      "paddy": 1672,
+      "sugarcane": 450
+    },
+    "nayagarh": {
+      "ground": 5300,
+      "maize": 1900,
+      "paddy": 1921,
+      "sugarcane": 567
+    },
+    "nuapada": {
+      "ground": 5173,
+      "maize": 1933,
+      "paddy": 1744,
+      "sugarcane": 580
+    },
+    "puri": {
+      "ground": 5100,
+      "maize": 2213,
+      "paddy": 1717,
+      "sugarcane": 416
+    },
+    "rayagada": {
+      "ground": 5175,
+      "maize": 2650,
+      "paddy": 1737,
+      "sugarcane": null
+    },
+    "sambalpur": {
+      "ground": 5307,
+      "maize": 1747,
+      "paddy": 1993,
+      "sugarcane": null
+    },
+    "subarnapur": {
+      "ground": 6217,
+      "maize": 1750,
+      "paddy": 1750,
+      "sugarcane": null
+    },
+    "sundargarh": {
+      "ground": 6052,
+      "maize": 2550,
+      "paddy": 1943,
+      "sugarcane": 586
+    }
+  },
+  "cottonSource": "Odisha Agriculture Statistics 2023–24, PDF page 88, printed p. 82, Kharif Cotton Y column (kg/ha). Production in bales excluded.",
+  "cottonKharifKgHa": {
+    "angul": 259,
+    "bargarh": 718,
+    "balangir": 1015,
+    "boudh": 450,
+    "gajapati": 563,
+    "ganjam": 367,
+    "kalahandi": 551,
+    "kandhamal": 317,
+    "koraput": 250,
+    "nuapada": 248,
+    "rayagada": 205,
+    "sambalpur": 450,
+    "subarnapur": 554
+  },
+  "sugarcaneSource": "Odisha Agriculture Statistics 2023–24, PDF page 95, printed p. 89, Sugarcane Y column (kg/ha).",
+  "sugarcaneKgHa": {
+    "angul": 74500,
+    "balasore": 73800,
+    "bargarh": 95500,
+    "bhadrak": 68476,
+    "balangir": 76333,
+    "deogarh": 76000,
+    "dhenkanal": 85000,
+    "gajapati": 90000,
+    "ganjam": 71202,
+    "jagatsinghpur": 53594,
+    "jajpur": 70127,
+    "jharsuguda": 75000,
+    "kalahandi": 117500,
+    "koraput": 72700,
+    "malkangiri": 74315,
+    "nayagarh": 75791,
+    "nuapada": 60000,
+    "puri": 78000,
+    "rayagada": 74500,
+    "sambalpur": 74000,
+    "subarnapur": 70500,
+    "sundargarh": 70286
+  },
+  "mspSource": "Government of India Minimum Support Price (MSP) / Fair & Remunerative Price (FRP) 2023–24 (pmindia.gov.in / pib.gov.in). Used only as statewide published fallback when district Farm Harvest Price is unavailable.",
+  "msp2023_24": {
+    "paddy": 2183,
+    "green": 8558,
+    "ground": 6377,
+    "maize": 2090,
+    "cotton": 6620,
+    "sugarcane": 315
+  }
+}

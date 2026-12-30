@@ -6,22 +6,6 @@
 (function initContactPage() {
     'use strict';
 
-    const officeLogo = document.querySelector('.contact-office-swiftrise-logo');
-    if (officeLogo) {
-        const flip = officeLogo.closest('.contact-office-icon-flip');
-        const syncLogo = () => flip.classList.toggle('is-logo-missing', !officeLogo.naturalWidth);
-        officeLogo.addEventListener('load', syncLogo);
-        officeLogo.addEventListener('error', syncLogo);
-        if (officeLogo.complete) syncLogo();
-        const card = flip.closest('.contact-office-card');
-        card.addEventListener('pointerdown', event => {
-            if (event.pointerType === 'touch') flip.classList.add('is-pressed');
-        });
-        for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
-            card.addEventListener(type, () => flip.classList.remove('is-pressed'));
-        }
-    }
-
     function getActiveLang() {
         return document.documentElement.lang === 'en' ? 'en' : 'or';
     }
@@ -58,8 +42,8 @@
             }
             var lang = getActiveLang();
             statusEl.textContent = lang === 'en'
-                ? 'Thank You! Our Ama Krushi Team In Jayapur Will Get Back To You Shortly.'
-                : 'ଧନ୍ୟବାଦ! ଜୟପୁରରେ ଥିବା ଆମର ଆମ କୃଷି ଦଳ ଶୀଘ୍ର ଆପଣଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରିବେ।';
+                ? 'Thank You! Our Mo Krushi Team In Jayapur Will Get Back To You Shortly.'
+                : 'ଧନ୍ୟବାଦ! ଜୟପୁରରେ ଥିବା ମୋ କୃଷି ଦଳ ଶୀଘ୍ର ଆପଣଙ୍କ ସହିତ ଯୋଗାଯୋଗ କରିବେ।';
             statusEl.hidden = false;
             form.reset();
             syncPlaceholders(lang);

@@ -1,4 +1,4 @@
-/* Ama Krushi About Us — page enhancements.
+/* Mo Krushi About Us — page enhancements.
    Kept separate from home.js so the shared script stays untouched.
 
    Progressive enhancement rules:
@@ -14,7 +14,7 @@
         ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
         : false;
 
-    docEl.classList.add('about-js');
+
 
     function onReady(fn) {
         if (document.readyState === 'loading') {
@@ -145,6 +145,7 @@
         Array.prototype.forEach.call(items, function (el) {
             observer.observe(el);
         });
+        docEl.classList.add('about-js');
     }
 
     /* Very subtle parallax on decorative SVG flourishes only.
@@ -229,7 +230,7 @@
         if (!root || !document.createTreeWalker) return;
 
         var lang = document.documentElement.lang === 'en' ? 'en' : 'or';
-        var needle = lang === 'en' ? 'Ama Krushi' : 'ଆମ କୃଷି';
+        var needle = lang === 'en' ? 'Mo Krushi' : 'ମୋ କୃଷି';
 
         var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
             acceptNode: function (node) {

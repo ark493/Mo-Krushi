@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#07851f">
-  <title>Ama Krushi — Animation</title>
+  <title>Mo Krushi — Animation</title>
   <style>
     :root { --green: #07851f; --deep: #05651a; --gold: #f6bd00; }
     * { box-sizing: border-box; }
@@ -45,6 +45,14 @@
       height:100%;
       object-fit:cover;
       border-radius:50%;
+    }
+    .logo-circle img { clip-path: polygon(0 0, 100% 0, 100% 69%, 60% 69%, 60% 71%, 0 71%); }
+    .logo-circle strong {
+      position:absolute;
+      inset:71% 0 auto;
+      text-align:center;
+      color:var(--deep);
+      font:700 min(3.8vmin, 33px)/1.25 sans-serif;
     }
     /* Small centre point expands into the white logo circle. */
     .seed {
@@ -115,12 +123,13 @@
   </style>
 </head>
 <body>
-  <main class="animation-screen" aria-label="Ama Krushi logo animation">
+  <main class="animation-screen" aria-label="Mo Krushi logo animation">
     <div class="seed"></div>
     <div class="orbit"></div>
     <div class="orbit-inner"></div>
     <div class="logo-circle">
-      <img src="./ama-krushi-circle.png" alt="Ama Krushi">
+      <img src="./ama-krushi-circle.png" alt="Mo Krushi">
+      <strong lang="or">ମୋ କୃଷି</strong>
     </div>
   </main>
   <script>

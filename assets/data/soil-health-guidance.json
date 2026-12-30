@@ -1,0 +1,196 @@
+{
+  "version": "1.0",
+  "scope": "Advisory Guidance Based On Farmer-Reported Inputs; Does Not Perform Physical Laboratory Testing Or Measure N, P, K, Moisture Percentage, Or Organic Carbon Percentage",
+  "sources": [
+    {
+      "id": "ouat",
+      "nameEn": "Odisha University Of Agriculture And Technology (OUAT)",
+      "nameOr": "ଓଡ଼ିଶା କୃଷି ଓ ବୈଷୟିକ ବିଶ୍ୱବିଦ୍ୟାଳୟ (OUAT)",
+      "url": "https://ouat.ac.in/",
+      "edition": "Reference Guidance",
+      "noteEn": "Odisha Major Soil Groups, Acid Soil Amelioration, And Crop Adaptation"
+    },
+    {
+      "id": "icar",
+      "nameEn": "Indian Council Of Agricultural Research (ICAR)",
+      "nameOr": "ଭାରତୀୟ କୃଷି ଗବେଷଣା ପରିଷଦ (ICAR)",
+      "url": "https://icar.gov.in/",
+      "edition": "Reference Guidance",
+      "noteEn": "Crop Soil pH Tolerance Ranges And Integrated Nutrient Management"
+    },
+    {
+      "id": "nbsslup",
+      "nameEn": "ICAR National Bureau Of Soil Survey And Land Use Planning",
+      "nameOr": "ICAR ଜାତୀୟ ମୃତ୍ତିକା ସର୍ବେକ୍ଷଣ ଓ ଭୂମି ବ୍ୟବହାର ଯୋଜନା ବ୍ୟୁରୋ",
+      "url": "https://icar.gov.in/",
+      "edition": "Reference Guidance",
+      "noteEn": "Soil Taxonomy And Agro-Ecological Grouping Of Odisha Soils"
+    },
+    {
+      "id": "shc",
+      "nameEn": "Government Soil Health Card Scheme",
+      "nameOr": "ସରକାରୀ ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ଯୋଜନା",
+      "url": "https://soilhealth.dac.gov.in/",
+      "edition": "National Soil Testing Norms",
+      "noteEn": "Acidic, Neutral, Alkaline pH Classification And Organic Carbon Management Norms"
+    },
+    {
+      "id": "agri_odisha",
+      "nameEn": "Odisha Department Of Agriculture & Farmers' Empowerment",
+      "nameOr": "ଓଡ଼ିଶା କୃଷି ଓ କୃଷକ ସଶକ୍ତିକରଣ ବିଭାଗ",
+      "url": "https://agri.odisha.gov.in/",
+      "edition": "State Advisory Guidance",
+      "noteEn": "State Soil Health Practices, Green Manuring, And Salinity Management"
+    }
+  ],
+  "phBands": [
+    {
+      "id": "strongly_acidic",
+      "group": "acidic",
+      "min": 0,
+      "max": 5.49,
+      "labelEn": "Strongly Acidic Soil",
+      "labelOr": "ଅତ୍ୟଧିକ ଅମ୍ଳୀୟ ମାଟି",
+      "noteEn": "Low pH Can Restrict Phosphorus Availability; Laboratory Soil Testing Is Recommended Before Applying Amendments.",
+      "noteOr": "କମ୍ pH ଫସଫରସ୍ ଗ୍ରହଣକୁ କମାଇପାରେ; ସଂଶୋଧକ ପ୍ରୟୋଗ ପୂର୍ବରୁ ପରୀକ୍ଷାଗାରରେ ମାଟି ପରୀକ୍ଷା କରାନ୍ତୁ।"
+    },
+    {
+      "id": "moderately_acidic",
+      "group": "acidic",
+      "min": 5.5,
+      "max": 6.49,
+      "labelEn": "Acidic Soil",
+      "labelOr": "ଅମ୍ଳୀୟ ମାଟି",
+      "noteEn": "Mild To Moderate Acidity Is Common In Odisha Uplands; Organic Matter Helps Buffer Soil Reaction.",
+      "noteOr": "ଓଡ଼ିଶାର ଢିପ ଜମିରେ ସାମାନ୍ୟ ଅମ୍ଳତା ସାଧାରଣ; ଜୈବିକ ପଦାର୍ଥ ମାଟିର ସନ୍ତୁଳନ ରକ୍ଷା କରେ।"
+    },
+    {
+      "id": "neutral",
+      "group": "neutral",
+      "min": 6.5,
+      "max": 7.5,
+      "labelEn": "Neutral Soil",
+      "labelOr": "ନିରପେକ୍ଷ ମାଟି",
+      "noteEn": "Balanced Soil Reaction Suitable For Nutrient Uptake Across Most Major Crops.",
+      "noteOr": "ଅଧିକାଂଶ ମୁଖ୍ୟ ଫସଲର ପୋଷକ ତତ୍ତ୍ୱ ଗ୍ରହଣ ପାଇଁ ସନ୍ତୁଳିତ ମାଟି ଅବସ୍ଥା।"
+    },
+    {
+      "id": "moderately_alkaline",
+      "group": "alkaline",
+      "min": 7.51,
+      "max": 8.5,
+      "labelEn": "Alkaline Soil",
+      "labelOr": "କ୍ଷାରୀୟ ମାଟି",
+      "noteEn": "Higher pH Can Reduce Micronutrient Uptake; Regular Organic Compost Helps Maintain Soil Health.",
+      "noteOr": "ଅଧିକ pH ସୂକ୍ଷ୍ମ ପୋଷକ ତତ୍ତ୍ୱ ଗ୍ରହଣ କମାଇପାରେ; ନିୟମିତ ଜୈବିକ ଖତ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ରକ୍ଷା କରେ।"
+    },
+    {
+      "id": "strongly_alkaline",
+      "group": "alkaline",
+      "min": 8.51,
+      "max": 14,
+      "labelEn": "Strongly Alkaline Soil",
+      "labelOr": "ଅତ୍ୟଧିକ କ୍ଷାରୀୟ ମାଟି",
+      "noteEn": "High Alkalinity May Limit Crop Growth; Obtain Laboratory Soil Test Guidance For Safe Reclamation.",
+      "noteOr": "ଅତ୍ୟଧିକ କ୍ଷାରୀୟତା ଫସଲ ବୃଦ୍ଧିକୁ ପ୍ରଭାବିତ କରିପାରେ; ସୁରକ୍ଷିତ ସୁଧାର ପାଇଁ ପରୀକ୍ଷାଗାର ପରାମର୍ଶ ନିଅନ୍ତୁ।"
+    }
+  ],
+  "crops": {
+    "paddy": { "nameEn": "Paddy", "nameOr": "ଧାନ", "phMin": 5.0, "phMax": 7.5 },
+    "green": { "nameEn": "Green Gram", "nameOr": "ମୁଗ", "phMin": 6.0, "phMax": 7.5 },
+    "ground": { "nameEn": "Groundnut", "nameOr": "ଚିନାବାଦାମ", "phMin": 5.5, "phMax": 7.0 },
+    "maize": { "nameEn": "Maize", "nameOr": "ମକା", "phMin": 5.8, "phMax": 7.5 },
+    "cotton": { "nameEn": "Cotton", "nameOr": "କପା", "phMin": 6.0, "phMax": 8.5 },
+    "sugarcane": { "nameEn": "Sugarcane", "nameOr": "ଆଖୁ", "phMin": 6.0, "phMax": 7.8 },
+    "tomato": { "nameEn": "Tomato", "nameOr": "ବିଲାତି ବାଇଗଣ", "phMin": 5.8, "phMax": 7.0 }
+  },
+  "soilTypes": {
+    "alluvial": {
+      "nameEn": "Alluvial Soil",
+      "nameOr": "ପଟୁ ମାଟି",
+      "summaryEn": "Fertile River Delta Soil With Good Water Holding Capacity",
+      "summaryOr": "ଭଲ ଜଳଧାରଣ କ୍ଷମତା ଥିବା ଉର୍ବର ନଦୀ ଅବବାହିକା ମାଟି",
+      "supportedCrops": ["paddy", "green", "maize", "sugarcane", "tomato"]
+    },
+    "red": {
+      "nameEn": "Red Soil",
+      "nameOr": "ଲାଲ୍ ମାଟି",
+      "summaryEn": "Light Textured Upland Soil Often Mildly Acidic And Porous",
+      "summaryOr": "ହାଲୁକା ଓ ଛିଦ୍ରଯୁକ୍ତ ଢିପ ଜମି ମାଟି ଯାହା ପ୍ରାୟତଃ ସାମାନ୍ୟ ଅମ୍ଳୀୟ",
+      "supportedCrops": ["paddy", "green", "ground", "maize", "tomato"]
+    },
+    "laterite": {
+      "nameEn": "Laterite Soil",
+      "nameOr": "ମାଙ୍କଡ଼ା ପଥୁରିଆ ମାଟି",
+      "summaryEn": "Leached Acidic Soil Needing Organic Matter And Moisture Care",
+      "summaryOr": "ଅମ୍ଳୀୟ ଓ ନିଷ୍କାସିତ ମାଟି ଯାହାକୁ ଜୈବିକ ପଦାର୍ଥ ଓ ଆର୍ଦ୍ରତା ରକ୍ଷା ଆବଶ୍ୟକ",
+      "supportedCrops": ["paddy", "green", "ground"]
+    },
+    "black": {
+      "nameEn": "Black Soil",
+      "nameOr": "କଳା ମାଟି",
+      "summaryEn": "Clay Rich Moisture Retentive Soil Needing Proper Drainage",
+      "summaryOr": "ଅଧିକ ଆର୍ଦ୍ରତା ରଖୁଥିବା ଚିକିଟା ମାଟି ଯାହାକୁ ଉତ୍ତମ ଜଳ ନିଷ୍କାସନ ଦରକାର",
+      "supportedCrops": ["paddy", "green", "maize", "cotton"]
+    },
+    "mixed": {
+      "nameEn": "Mixed Soil",
+      "nameOr": "ମିଶ୍ରିତ ମାଟି",
+      "summaryEn": "Transitional Red And Yellow Or Black Soil Varying By Slope",
+      "summaryOr": "ଢାଲୁ ଅନୁଯାୟୀ ବଦଳୁଥିବା ମିଶ୍ରିତ ଲାଲ୍-ହଳଦିଆ ବା କଳା ମାଟି",
+      "supportedCrops": ["paddy", "green", "ground", "maize", "tomato"]
+    },
+    "coastal_saline": {
+      "nameEn": "Coastal Saline Soil",
+      "nameOr": "ଉପକୂଳ ଲୁଣି ମାଟି",
+      "summaryEn": "Salt Affected Coastal Belt Soil Requiring Drainage And Tolerant Varieties",
+      "summaryOr": "ଲୁଣ ପ୍ରଭାବିତ ଉପକୂଳ ମାଟି ଯାହାକୁ ଜଳ ନିଷ୍କାସନ ଓ ସହନଶୀଳ କିସମ ଆବଶ୍ୟକ",
+      "supportedCrops": ["paddy", "green"]
+    },
+    "not_sure": {
+      "nameEn": "Not Sure",
+      "nameOr": "ଜଣା ନାହିଁ",
+      "summaryEn": "Soil Type Unknown — Laboratory Soil Testing Helps Identify Soil Group",
+      "summaryOr": "ମାଟି ପ୍ରକାର ଅଜଣା — ପରୀକ୍ଷାଗାର ପରୀକ୍ଷା ଦ୍ୱାରା ମାଟି ଚିହ୍ନଟ ହୁଏ",
+      "supportedCrops": []
+    }
+  },
+  "tips": {
+    "organic_compost": {
+      "titleEn": "Add Organic Compost",
+      "titleOr": "ଜୈବିକ ଖତ ପ୍ରୟୋଗ କରନ୍ତୁ",
+      "bodyEn": "Apply Well Decomposed Farmyard Manure Or Vermicompost Before Sowing To Build Soil Structure.",
+      "bodyOr": "ମାଟିର ଗଠନ ଓ ଉର୍ବରତା ବଢ଼ାଇବା ପାଇଁ ବୁଣିବା ପୂର୍ବରୁ ପଚା ଗୋବର ଖତ ବା ଜିଆଖତ ମିଶାନ୍ତୁ।"
+    },
+    "soil_testing": {
+      "titleEn": "Get Soil Lab Tested",
+      "titleOr": "ମାଟି ପରୀକ୍ଷା କରାନ୍ତୁ",
+      "bodyEn": "Test Your Soil Under The Soil Health Card Scheme Before Applying Lime, Gypsum, Or Fertilizers.",
+      "bodyOr": "ଚୂନ, ଜିପସମ୍ ବା ସାର ପ୍ରୟୋଗ ପୂର୍ବରୁ ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ କାର୍ଡ ଯୋଜନାରେ ମାଟି ପରୀକ୍ଷା କରାନ୍ତୁ।"
+    },
+    "crop_rotation": {
+      "titleEn": "Practice Crop Rotation",
+      "titleOr": "ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ",
+      "bodyEn": "Rotate Cereals With Pulses Like Green Gram Or Black Gram To Support Natural Soil Fertility.",
+      "bodyOr": "ମାଟିର ପ୍ରାକୃତିକ ଉର୍ବରତା ରକ୍ଷା ପାଇଁ ଧାନ କିମ୍ବା ମକା ପରେ ମୁଗ ବା ବିରି ଭଳି ଡାଲି ଜାତୀୟ ଫସଲ ଚାଷ କରନ୍ତୁ।"
+    },
+    "moisture_management": {
+      "titleEn": "Conserve Soil Moisture",
+      "titleOr": "ମାଟିର ଆର୍ଦ୍ରତା ରକ୍ଷା କରନ୍ତୁ",
+      "bodyEn": "Use Crop Residue Mulching And Field Bunding To Reduce Evaporation In Porous Or Rainfed Soils.",
+      "bodyOr": "ବର୍ଷାନିର୍ଭର ବା ଢିପ ଜମିରେ ଆର୍ଦ୍ରତା ରଖିବା ପାଇଁ ଆଚ୍ଛାଦନ (ମଲ୍ଚିଂ) ଓ ହିଡ଼ ବନ୍ଧ କରନ୍ତୁ।"
+    },
+    "drainage_improvement": {
+      "titleEn": "Improve Field Drainage",
+      "titleOr": "ଜଳ ନିଷ୍କାସନ ସୁଧାରନ୍ତୁ",
+      "bodyEn": "Provide Surface Drainage Channels Or Raised Beds To Prevent Waterlogging And Salt Buildup.",
+      "bodyOr": "ଜଳବନ୍ଦୀ ଓ ଲୁଣ ଜମା ରୋକିବା ପାଇଁ ନାଳ ବା ଉଚ୍ଚା କିଆରୀ ବ୍ୟବସ୍ଥା କରନ୍ତୁ।"
+    },
+    "green_manuring": {
+      "titleEn": "Use Green Manuring",
+      "titleOr": "ସବୁଜ ସାର ବ୍ୟବହାର କରନ୍ତୁ",
+      "bodyEn": "Grow And Plough In Dhaincha Or Sunnhemp Prior To Main Kharif Crops Where Moisture Permits.",
+      "bodyOr": "ଆର୍ଦ୍ରତା ଥିଲେ ଖରିଫ ମୁଖ୍ୟ ଫସଲ ପୂର୍ବରୁ ଧଣିଚା ବା ଛଣପଟ ଚାଷ କରି ମାଟିରେ ମିଶାନ୍ତୁ।"
+    }
+  }
+}
