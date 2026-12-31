@@ -297,13 +297,13 @@ test('V4 Product menu, showcase and current homepage navigation',()=>{
     }
 });
 
-test('V4 Both languages have ten selectable components with working exploration anchors',()=>{
+test('V4 Both languages have eight selectable components with working exploration anchors',()=>{
     const fs=require('node:fs');
     const parts=data.knowledge.records.filter(r=>r.category==='products' && r.component);
     for (const lang of ['en','or']) {
         const e=create();
         e.selectLanguage(lang);
-        for (const [product,count] of [['drone',6],['device',4]]) {
+        for (const [product,count] of [['drone',6],['device',2]]) {
             const list=e.help('',product+'-parts');
             const expected=parts.filter(r=>r.product===product);
             assert.equal(expected.length,count);
@@ -346,8 +346,7 @@ test('V4 Soil demo, readings, guidance and request preview remain distinct',()=>
     assert.equal(e.help('How does it work?').matchedId,'ks-device-demo');
     assert.equal(e.help('How do I rotate it?').matchedId,'ks-device-parts');
     assert.match(e.help('Are its readings live?').text,/illustrative/i);
-    for (const key of ['ph','moisture','temperature']) assert.equal(e.help('What about its '+key+'?').matchedId,'ks-device-'+key);
-    assert.equal(e.help('What about its antenna?').matchedId,'ks-device-antenna');
+    for (const key of ['ph','moisture','light']) assert.equal(e.help('What about its '+key+'?').matchedId,'ks-device-'+key);
     assert.equal(e.help('Show me its page').link,'soil-product.html');
     assert.equal(e.help('Soil health tips').matchedId,'ks-soil-health-tips');
     assert.equal(e.help('Mati pariksha').matchedId,'ks-soil-testing');
@@ -644,4 +643,16 @@ test('V5 Dynamic synchronization reflects future updates to odisha-fpo-statistic
     assert.match(e.ask('Which district has the highest farmer membership?').text,/Koraput.*50,000/);
     e.selectLanguage('or');
     assert(e.ask('ଓଡ଼ିଶାର ସମୁଦାୟ ପରିସଂଖ୍ୟାନ ଦେଖାନ୍ତୁ।').text.includes('୪,୦୧,୨୩୪'));
+});
+
+test('Chatbot understands "what" typed with or without the apostrophe',()=>{
+    for (const r of data.knowledge.records.filter(r=>r.questionOr.includes('କ’ଣ'))) {
+        assert.equal(create().ask(r.questionOr.replace(/କ’ଣ/g,'କଣ'),{lang:'or'}).matchedId,r.id,r.id);
+    }
+});
+
+test('Chatbot no longer describes a screen, antenna or temperature on the soil device',()=>{
+    for (const r of data.knowledge.records.filter(r=>r.id.startsWith('ks-device'))) {
+        assert.doesNotMatch(r.answerEn+r.answerOr,/screen|display|antenna|three|temperature|ତାପମାତ୍ରା|ପରଦା|ଆଣ୍ଟେନା|ତିନୋଟି/i,r.id);
+    }
 });

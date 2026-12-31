@@ -83,7 +83,7 @@
     ];
     function condition(code,day) {
         const entry = conditions.find(([values])=>values.includes(code));
-        if (!entry) return {kind:'unknown',label:tr('Condition Unavailable','ପାଣିପାଗ ତଥ୍ୟ ମିଳିନାହିଁ')};
+        if (!entry) return {kind:'unknown',label:tr('Condition Unavailable','ପାଣିପାଗ ତଥ୍ୟ ମିଳି ନାହିଁ')};
         const [,kind,en,or] = entry;
         return {kind,label:!day && code===0 ? tr('Clear Night','ନିର୍ମଳ ରାତି') : tr(en,or)};
     }
@@ -142,7 +142,7 @@
     const dateLabel = (iso,year=false) => {
         const [y,m,d] = iso.slice(0,10).split('-');
         const months = tr('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',
-            'ଜାନୁଆରୀ ଫେବ୍ରୁଆରୀ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର');
+            'ଜାନୁଆରୀ ଫେବ୍ରୁଆରୀ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ୍ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର');
         return digits(+d)+' '+months.split(' ')[+m-1]+(year?' '+digits(y):'');
     };
     function parseForecast(data,id) {
@@ -189,7 +189,7 @@
         if (c.wind_speed_10m>16.09344) tips.push(['wind','caution',tr('Wind Caution','ପବନ ପାଇଁ ସତର୍କତା'),
             tr('Avoid Spraying In Strong Winds. Check Wind At Field Level.','ଜୋର ପବନରେ ସିଞ୍ଚନ କରନ୍ତୁ ନାହିଁ । ବିଲରେ ପବନ ଯାଞ୍ଚ କରନ୍ତୁ ।')]);
         if (c.temperature_2m>=40) tips.push(['thermometer','caution',tr('High Heat','ଅଧିକ ଗରମ'),
-            tr('Delay Heavy Work. Rest In Shade And Drink Water.','କଠିନ କାମ ପରେ କରନ୍ତୁ । ଛାଇରେ ବିଶ୍ରାମ ନିଅନ୍ତୁ ଓ ପାଣି ପିଅନ୍ତୁ ।')]);
+            tr('Delay Heavy Work. Rest In Shade And Drink Water.','ଖରା କମିବା ପରେ କଷ୍ଟକର କାମ କରନ୍ତୁ । ଛାଇରେ ବିଶ୍ରାମ ନିଅନ୍ତୁ ଓ ପାଣି ପିଅନ୍ତୁ ।')]);
         const raining = ['light','rain','heavy'].includes(kind);
         if (kind!=='storm' && (raining || hour?.chance>=60)) {
             tips.push(['rain','wet',raining?tr('Rain','ବର୍ଷା'):tr('Rain Likely','ବର୍ଷା ସମ୍ଭାବନା'),

@@ -25,7 +25,7 @@
     const lerp = (a, b, t) => a + (b - a) * t;
     const ease = t => t * t * (3 - 2 * t);
 
-    // 4 interactive components for Stage 06
+    // 2 interactive components for Stage 06
     const COMPONENTS = [
         {
             meshes: ['Main_Enclosure', 'Protective_Corner_Pads', 'Side_Button', 'Rear_Panel'],
@@ -37,26 +37,8 @@
             viewPitch: 0.16
         },
         {
-            meshes: ['Digital_Display', 'Front_Bezel', 'Status_LED'],
-            point: [0.20, 0.08, 0.26],
-            side: 'right',
-            en: 'Digital Display',
-            or: 'ଡିଜିଟାଲ୍ ଡିସ୍‌ପ୍ଲେ',
-            viewYaw: 0.02,
-            viewPitch: 0.05
-        },
-        {
-            meshes: ['Antenna', 'Antenna_Base'],
-            point: [0.28, 0.80, 0.0],
-            side: 'left',
-            en: 'Wireless Antenna',
-            or: 'ୱାୟାରଲେସ୍ ଆଣ୍ଟେନା',
-            viewYaw: 0.42,
-            viewPitch: 0.10
-        },
-        {
-            meshes: ['Sensor_Probe_01', 'Sensor_Probe_02', 'Sensor_Probe_03', 'Probe_Base'],
-            point: 'Sensor_Probe_02',
+            meshes: ['Sensor_Probe_01', 'Sensor_Probe_03', 'Probe_Base'],
+            point: 'Sensor_Probe_03',
             side: 'right',
             en: 'Sensor Probes',
             or: 'ସେନ୍ସର୍ ପ୍ରୋବ୍',
@@ -74,7 +56,7 @@
         // 2 — Stage 03: SOIL INSERTION (ONLY metallic probes enter soil; still Ready)
         { yaw:  0.05, pitch:  0.06, roll: 0, zoom: 0.66, deviceY: -0.32, offsetX: 0.00, offsetY: 0.22, soilOpacity: 1.00, soilY: -0.95, cutaway: 0.05, highlight: null, pointer: null },
         // 3 — Stage 04: SOIL ANALYSIS & DISPLAY READINGS (probes inserted, cutaway opens, readings ON!)
-        { yaw:  0.10, pitch: -0.01, roll: 0, zoom: 0.90, deviceY: -0.32, offsetX: 0.00, offsetY: 0.96, soilOpacity: 1.00, soilY: -0.95, cutaway: 1.00, highlight: ['Sensor_Probe_01', 'Sensor_Probe_02', 'Sensor_Probe_03', 'Probe_Base'], pointer: { point: 'Sensor_Probe_02', side: 'right', en: 'Soil Sensing Probes', or: 'ମାଟି ସେନ୍ସର୍ ପ୍ରୋବ୍' } },
+        { yaw:  0.10, pitch: -0.01, roll: 0, zoom: 0.90, deviceY: -0.32, offsetX: 0.00, offsetY: 0.96, soilOpacity: 1.00, soilY: -0.95, cutaway: 1.00, highlight: ['Sensor_Probe_01', 'Sensor_Probe_03', 'Probe_Base'], pointer: { point: 'Sensor_Probe_03', side: 'right', en: 'Soil Sensing Probes', or: 'ମାଟି ସେନ୍ସର୍ ପ୍ରୋବ୍' } },
         // 4 — Stage 05: DEVICE EXTRACTION (lifts out cleanly, readings stay visible, soil fades away)
         { yaw:  0.18, pitch:  0.10, roll: 0, zoom: 0.64, deviceY:  0.44, offsetX: 0.00, offsetY: 0.04, soilOpacity: 0.22, soilY: -0.95, cutaway: 0.00, highlight: null, pointer: null },
         // 5 — Stage 06: FINAL INTERACTIVE 3D PRODUCT SHOWCASE (drag rotate + component hotspots)
@@ -197,7 +179,7 @@
         const narrow = canvasWidth < 460;
         const offset = (pointer.side === 'left' ? -1 : 1) * (narrow ? 18 : 22);
         const tx = clamp(px + offset, narrow ? 28 : 18, narrow ? 72 : 82);
-        const probe = pointer.point === 'Sensor_Probe_02';
+        const probe = pointer.point === 'Sensor_Probe_03';
         const ty = probe ? clamp(py + 6, 68, 85) : clamp(py - (narrow ? 10 : 8), 16, 84);
         pointerLine.setAttribute('d', `M ${x} ${y} L ${tx} ${ty}`);
         pointerCallout.style.left = tx + '%';

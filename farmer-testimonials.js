@@ -31,7 +31,7 @@ window.FARMER_TESTIMONIALS = [
   {
     categoryOr: "ଚାଷୀଙ୍କ ଉନ୍ନତି",
     categoryEn: "Farmer Progress",
-    quoteOr: "ଆଜିର ସମୟରେ ଚାଷରେ ନୂଆ ପଦ୍ଧତି ଓ ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣିବା ଦରକାର । ମୋ କୃଷି ଭଳି ପ୍ରୟାସ ଚାଷୀଙ୍କୁ ନୂଆ ସୂଚନା ସହ ଯୋଡ଼ିବାରେ ସହାୟକ ହେବ ବୋଲି ଆଶା କରୁଛି ।",
+    quoteOr: "ଆଜିର ସମୟରେ ଚାଷରେ ନୂଆ ପଦ୍ଧତି ଓ ପ୍ରଯୁକ୍ତି ବିଦ୍ୟା ବିଷୟରେ ଜାଣିବା ଦରକାର । ମୋ କୃଷି ଭଳି ପ୍ରୟାସ ଚାଷୀଙ୍କୁ ନୂଆ ସୂଚନା ସହ ଯୋଡ଼ିବାରେ ସହାୟକ ହେବ ବୋଲି ଆଶା କରୁଛି ।",
     quoteEn: "In Today's Time, Learning About Modern Farming Methods And Technology Is Necessary. I Hope An Initiative Like Mo Krushi Helps Connect Farmers With Useful Information."
   }
 ];

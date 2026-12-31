@@ -5033,3 +5033,17 @@ html[lang="or"] :is(h1, h2, h3) {
     letter-spacing: 0 !important;
     line-height: 1.4 !important;
 }
+
+/* Bold: sentence below a heading, and the footer intro */
+.sub-bold,
+.sub-bold *,
+.footer-intro {
+    font-weight: 700 !important;
+}
+
+/* Footer intro in black */
+.footer-intro,
+.footer-intro * {
+    color: #000 !important;
+    opacity: 1 !important;
+}

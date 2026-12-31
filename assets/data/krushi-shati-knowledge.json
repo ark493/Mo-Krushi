@@ -25,7 +25,7 @@
       "category": "platform",
       "questionEn": "What Is Mo Krushi?",
       "answerEn": "Mo Krushi is a digital agriculture platform built for farmers across Odisha. It provides bilingual (Odia and English) access to Crop Advisory, Weather Updates, Soil Health Tips, Government Schemes information, Farming Data, and agricultural news. Explore the Mo Krushi Drone and soil testing device under Product.",
-      "questionOr": "ମୋ କୃଷି କଣ?",
+      "questionOr": "ମୋ କୃଷି କ’ଣ?",
       "answerOr": "ମୋ କୃଷି ହେଉଛି ଓଡ଼ିଶାର ଚାଷୀମାନଙ୍କ ପାଇଁ ନିର୍ମିତ ଏକ ଡିଜିଟାଲ୍ କୃଷି ପ୍ଲାଟଫର୍ମ । ଏହା ଓଡ଼ିଆ ଏବଂ ଇଂରାଜୀ ଭାଷାରେ ଫସଲ ପରାମର୍ଶ, ପାଣିପାଗ ସୂଚନା, ମୃତ୍ତିକା ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ, ସରକାରୀ ଯୋଜନା, ଚାଷ ତଥ୍ୟ ଏବଂ କୃଷି ଖବର ପ୍ରଦାନ କରେ । ଉତ୍ପାଦ ବିଭାଗରେ ମୋ କୃଷି ଡ୍ରୋନ୍ ଓ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର ଦେଖନ୍ତୁ ।",
       "variations": [
         "What is Mo Krushi",
@@ -110,8 +110,8 @@
       "category": "company",
       "questionEn": "What Is Mo Krushi's Mission And Vision?",
       "answerEn": "Our mission is to bring reliable, timely, and easy-to-understand agricultural knowledge to every farmer in Odisha so they can make informed decisions, improve crop productivity, and increase family income.",
-      "questionOr": "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ ଏବଂ ଦୃଷ୍ଟିଭଙ୍ଗୀ କଣ?",
-      "answerOr": "ଆମର ଲକ୍ଷ୍ୟ ହେଉଛି ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା — ଯାହାଫଳରେ ସେମାନେ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଏବଂ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ ।",
+      "questionOr": "ମୋ କୃଷିର ଲକ୍ଷ୍ୟ ଏବଂ ଦୃଷ୍ଟିଭଙ୍ଗୀ କ’ଣ?",
+      "answerOr": "ଆମର ଲକ୍ଷ୍ୟ ହେଉଛି ପ୍ରତ୍ୟେକ ଓଡ଼ିଆ ଚାଷୀଙ୍କ ପାଖରେ ବିଶ୍ୱସ୍ତ, ସମୟୋପଯୋଗୀ ଓ ସହଜରେ ବୁଝାଯାଉଥିବା କୃଷି ସୂଚନା ପହଞ୍ଚାଇବା, ଯାହାଫଳରେ ସେମାନେ ସଚେତନ ନିଷ୍ପତ୍ତି ନେଇ ଫସଲ ଉତ୍ପାଦନ ଏବଂ ପରିବାରର ଆୟ ବଢ଼ାଇପାରିବେ ।",
       "variations": [
         "What is Mo Krushi mission",
         "Why was Mo Krushi created",
@@ -145,7 +145,7 @@
       "category": "crop-advisory",
       "questionEn": "What Is Crop Advisory And How Does It Work?",
       "answerEn": "Open Plan Your Crop. Smart Picks Shows Calendar Matches. Analysis Checks One Selected Crop. Complete District, Season, Water Source And Acres To See Available Estimates.",
-      "questionOr": "ଫସଲ ପରାମର୍ଶ କଣ ଏବଂ ଏହା କିପରି କାମ କରେ?",
+      "questionOr": "ଫସଲ ପରାମର୍ଶ କ’ଣ ଏବଂ ଏହା କିପରି କାମ କରେ?",
       "answerOr": "ଫସଲ ଯୋଜନାରେ ଜିଲ୍ଲା, ଋତୁ, ଜଳ ଉତ୍ସ ଓ ଏକର ଦିଅନ୍ତୁ । ସ୍ମାର୍ଟ ପିକ୍ସରେ ପଞ୍ଜିକା ସହ ମେଳ ଖାଉଥିବା ଫସଲ ଓ ବିଶ୍ଳେଷଣରେ ଗୋଟିଏ ଫସଲର ଆକଳନ ଦେଖନ୍ତୁ ।",
       "variations": [
         "How does Crop Advisory work",
@@ -218,7 +218,7 @@
       "category": "crop-advisory",
       "questionEn": "What Is Crop Analysis And How Do I Calculate Crop Profit?",
       "answerEn": "Choose Analysis And Select Crop Along With Your Farm Details. Review Historical Yield, Estimated Cost And Profit. Missing Records Can Leave Estimates Blank.",
-      "questionOr": "ଫସଲ ବିଶ୍ଳେଷଣ କଣ ଏବଂ ଫସଲ ଲାଭ କିପରି ହିସାବ କରାଯାଏ?",
+      "questionOr": "ଫସଲ ବିଶ୍ଳେଷଣ କ’ଣ ଏବଂ ଫସଲ ଲାଭ କିପରି ହିସାବ କରାଯାଏ?",
       "answerOr": "ବିଶ୍ଳେଷଣରେ ଜମିର ବିବରଣୀ ସହ ଫସଲ ବାଛନ୍ତୁ । ପୂର୍ବ ତଥ୍ୟ ଆଧାରରେ ଅମଳ, ଖର୍ଚ୍ଚ ଓ ଲାଭ ଦେଖନ୍ତୁ । ତଥ୍ୟ ନଥିଲେ ଆକଳନ ମିଳିବ ନାହିଁ ।",
       "variations": [
         "How do I calculate crop profit",
@@ -300,7 +300,7 @@
       "questionEn": "Which Agricultural Seasons Are Covered?",
       "answerEn": "Mo Krushi covers Odisha's three main agricultural seasons: Kharif (monsoon), Rabi (winter), and Zaid / Summer (ଗ୍ରୀଷ୍ମ).",
       "questionOr": "କେଉଁ କେଉଁ ଚାଷ ଋତୁ ଏଥିରେ ଅନ୍ତର୍ଭୁକ୍ତ?",
-      "answerOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ତିନୋଟି ମୁଖ୍ୟ ଚାଷ ଋତୁ ଅନ୍ତର୍ଭୁକ୍ତ: ଖରିଫ (ବର୍ଷା), ରବି (ଶୀତ) ଏବଂ ଗ୍ରୀଷ୍ମ / ଜାୟଦ ।",
+      "answerOr": "ମୋ କୃଷିରେ ଓଡ଼ିଶାର ତିନୋଟି ମୁଖ୍ୟ ଚାଷ ଋତୁ ଅନ୍ତର୍ଭୁକ୍ତ: ଖରିଫ (ବର୍ଷା), ରବି (ଶୀତ) ଏବଂ ଗ୍ରୀଷ୍ମ / ଜାଏଦ ।",
       "variations": [
         "What farming seasons are supported",
         "Agricultural seasons in Odisha",
@@ -336,7 +336,7 @@
       "category": "weather",
       "questionEn": "What Information Does Weather Updates Provide?",
       "answerEn": "Choose A District In Weather Updates For Headquarters Estimates And A Five-Day Forecast When The Feed Is Available. This Chat Has No Live Readings.",
-      "questionOr": "ପାଣିପାଗ ସୂଚନା ପୃଷ୍ଠାରେ କଣ ମିଳେ?",
+      "questionOr": "ପାଣିପାଗ ସୂଚନା ପୃଷ୍ଠାରେ କ’ଣ ମିଳେ?",
       "answerOr": "ପାଣିପାଗ ପୃଷ୍ଠାରେ ଜିଲ୍ଲା ବାଛନ୍ତୁ । ତଥ୍ୟ ମିଳିଲେ ଜିଲ୍ଲା ମୁଖ୍ୟାଳୟର ପାଣିପାଗ ଓ ପାଞ୍ଚ ଦିନର ପୂର୍ବାନୁମାନ ଦେଖିବେ । ଚାଟ୍‌ରେ ସଦ୍ୟ ତଥ୍ୟ ନାହିଁ ।",
       "variations": [
         "How do I check weather updates",
@@ -536,7 +536,7 @@
       "category": "farming-data",
       "questionEn": "What Is Inside Farming Data?",
       "answerEn": "Use The Seasonal Crop Calendar Or Select A District And Year For Historical Rainfall, Irrigation And Cultivated Area.",
-      "questionOr": "ଚାଷ ତଥ୍ୟ (Farming Data) ପୃଷ୍ଠାରେ କଣ କଣ ଅଛି?",
+      "questionOr": "ଚାଷ ତଥ୍ୟ (Farming Data) ପୃଷ୍ଠାରେ କ’ଣ କ’ଣ ଅଛି?",
       "answerOr": "ଫସଲ ପଞ୍ଜିକା ଦେଖନ୍ତୁ ବା ଜିଲ୍ଲା ଓ ବର୍ଷ ବାଛି ପୂର୍ବ ବର୍ଷା, ଜଳସେଚନ ଓ ଚାଷ ଜମି ତଥ୍ୟ ଦେଖନ୍ତୁ ।",
       "variations": [
         "What is on the Farming Data page",
@@ -613,7 +613,7 @@
       "category": "news",
       "questionEn": "What Is AgroToday On The News Page?",
       "answerEn": "Open News For AgroToday. Read The Available Article On Paddy And Mandia Cultivation.",
-      "questionOr": "ସମ୍ବାଦ ପୃଷ୍ଠାରେ ଥିବା AgroToday କଣ?",
+      "questionOr": "ସମ୍ବାଦ ପୃଷ୍ଠାରେ ଥିବା AgroToday କ’ଣ?",
       "answerOr": "AgroToday ପାଇଁ ସମ୍ବାଦ ଖୋଲନ୍ତୁ । ଧାନ ଓ ମାଣ୍ଡିଆ ଚାଷ ବିଷୟରେ ଲେଖା ପଢ଼ନ୍ତୁ ।",
       "variations": [
         "What is AgroToday",
@@ -717,8 +717,8 @@
       "category": "upcoming-services",
       "questionEn": "Are Market & Mandi Prices Available?",
       "answerEn": "Market & Mandi Prices is not currently offered as a standalone feature on Mo Krushi. However, Crop Advisory uses verified 2023–24 district Farm Harvest Prices and MSP as reference values for cost-and-return calculations.",
-      "questionOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର (Market & Mandi Prices) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
-      "answerOr": "ମାଣ୍ଡି ଓ ବଜାର ଦର ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ । ତଥାପି, ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ ପାଇଁ ୨୦୨୩–୨୪ ବର୍ଷର ପ୍ରାମାଣିକ Farm Harvest Price ଓ MSP ସନ୍ଦର୍ଭ ତଥ୍ୟ ବ୍ୟବହୃତ ହୁଏ ।",
+      "questionOr": "ମଣ୍ଡି ଓ ବଜାର ଦର (Market & Mandi Prices) ସେବା ଉପଲବ୍ଧ ଅଛି କି?",
+      "answerOr": "ମଣ୍ଡି ଓ ବଜାର ଦର ବର୍ତ୍ତମାନ ମୋ କୃଷିରେ ଏକ ସ୍ୱତନ୍ତ୍ର ସେବା ଭାବେ ଉପଲବ୍ଧ ନୁହେଁ । ତଥାପି, ଫସଲ ପରାମର୍ଶ ଉପକରଣରେ ଖର୍ଚ୍ଚ ଓ ଆୟ ହିସାବ ପାଇଁ ୨୦୨୩–୨୪ ବର୍ଷର ପ୍ରାମାଣିକ Farm Harvest Price ଓ MSP ସନ୍ଦର୍ଭ ତଥ୍ୟ ବ୍ୟବହୃତ ହୁଏ ।",
       "variations": [
         "Is Market Prices available",
         "Market and Mandi Prices",
@@ -787,9 +787,9 @@
       "id": "ks-office-address",
       "category": "contact",
       "questionEn": "Where Is Your Office Located?",
-      "answerEn": "Our office is located at: Plot no 505/1597, Room No. 14, Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003. Office hours are Monday to Saturday, 09:00 AM – 06:00 PM IST.",
+      "answerEn": "Our office is located at: Plot no 505/1597, Room No. 14, Software Technology Park of India (STPI), Jayapur, Koraput, Odisha, 764003. Office hours are Monday to Saturday, 10:00 AM – 04:00 PM IST.",
       "questionOr": "ଆପଣଙ୍କ କାର୍ଯ୍ୟାଳୟ କେଉଁଠାରେ ଅବସ୍ଥିତ?",
-      "answerOr": "ଆମର କାର୍ଯ୍ୟାଳୟ ଠିକଣା: ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪, ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩ । କାର୍ଯ୍ୟାଳୟ ସମୟ: ସୋମବାର – ଶନିବାର, ସକାଳ ୦୯:୦୦ – ସନ୍ଧ୍ୟା ୦୬:୦୦ ।",
+      "answerOr": "ଆମର କାର୍ଯ୍ୟାଳୟ ଠିକଣା: ପ୍ଲଟ୍ ନଂ ୫୦୫/୧୫୯୭, ରୁମ୍ ନଂ ୧୪, ସଫ୍ଟୱେର୍ ଟେକ୍ନୋଲୋଜି ପାର୍କ ଅଫ୍ ଇଣ୍ଡିଆ (STPI), ଜୟପୁର, କୋରାପୁଟ, ଓଡ଼ିଶା, ୭୬୪୦୦୩ । କାର୍ଯ୍ୟାଳୟ ସମୟ: ସୋମବାର – ଶନିବାର, ସକାଳ ୧୦:୦୦ – ଅପରାହ୍ନ ୦୪:୦୦ ।",
       "variations": [
         "Where is your office",
         "Office address",
@@ -1258,7 +1258,7 @@
       "questionEn": "How Do I Apply For A Scheme?",
       "questionOr": "ଯୋଜନା ଆବେଦନ କିପରି କରିବି?",
       "answerEn": "Search By Name Or Category. Open Details For Eligibility And The Official Portal. Show All Schemes Clears Filters. Mo Krushi Does Not Accept Applications.",
-      "answerOr": "ନାମ ବା ବର୍ଗ ଅନୁସାରେ ଖୋଜନ୍ତୁ । ବିବରଣୀରେ ଯୋଗ୍ୟତା ଓ ସରକାରୀ ପୋର୍ଟାଲ ଦେଖନ୍ତୁ । ସବୁ ଯୋଜନା ବାଛିଲେ ଫିଲ୍ଟର ସଫା ହୁଏ । ମୋ କୃଷି ଆବେଦନ ନିଏ ନାହିଁ ।",
+      "answerOr": "ନାମ ବା ବର୍ଗ ଅନୁସାରେ ଖୋଜନ୍ତୁ । ବିବରଣୀରେ ଯୋଗ୍ୟତା ଓ ସରକାରୀ ପୋର୍ଟାଲ୍ ଦେଖନ୍ତୁ । ସବୁ ଯୋଜନା ବାଛିଲେ ଫିଲ୍ଟର ସଫା ହୁଏ । ମୋ କୃଷି ଆବେଦନ ନିଏ ନାହିଁ ।",
       "keywords": [
         "apply for scheme",
         "scheme search",
@@ -1327,7 +1327,7 @@
       "id": "ks-coverage",
       "category": "farming-data",
       "questionEn": "What Does Irrigation Coverage Mean?",
-      "questionOr": "ଜଳସେଚନ ହାର କଣ?",
+      "questionOr": "ଜଳସେଚନ ହାର କ’ଣ?",
       "answerEn": "Net Irrigated Area Divided By Net Sown Area × 100. This Does Not Measure Reliability.",
       "answerOr": "ନିଟ ଜଳସେଚିତ ଜମିକୁ ନିଟ ବୁଣା ଜମିରେ ଭାଗ କରି ୧୦୦ ରେ ଗୁଣନ କରାଯାଏ । ଏହା ନିୟମିତ ଜଳ ଯୋଗାଣ ସୂଚାଏ ନାହିଁ ।",
       "keywords": [
@@ -1349,7 +1349,7 @@
       "id": "ks-intensity",
       "category": "farming-data",
       "questionEn": "What Is Cropping Intensity?",
-      "questionOr": "ଫସଲ ସଘନତା କଣ?",
+      "questionOr": "ଫସଲ ସଘନତା କ’ଣ?",
       "answerEn": "Gross Cropped Area Counts Multiple Seasons. Compare It With Net Sown Area To Understand Overall Land Use Across Seasons.",
       "answerOr": "ମୋଟ ଫସଲ ଜମିରେ ଏକାଧିକ ଋତୁ ଗଣାଯାଏ । ନିଟ ବୁଣା ଜମି ସହ ତୁଳନା କଲେ ଜମି ବ୍ୟବହାର ବୁଝିହେବ ।",
       "keywords": [
@@ -1372,8 +1372,8 @@
       "category": "contact",
       "questionEn": "What Are Your Office Hours?",
       "questionOr": "କାର୍ଯ୍ୟାଳୟ ସମୟ କେତେ?",
-      "answerEn": "Monday To Saturday, 09:00 AM To 06:00 PM IST At Jayapur.",
-      "answerOr": "ଜୟପୁରରେ ସୋମବାରରୁ ଶନିବାର ସକାଳ ୯ରୁ ସନ୍ଧ୍ୟା ୬ଟା IST ।",
+      "answerEn": "Monday To Saturday, 10:00 AM To 04:00 PM IST At Jayapur.",
+      "answerOr": "ଜୟପୁରରେ ସୋମବାରରୁ ଶନିବାର ସକାଳ ୧୦ଟାରୁ ଅପରାହ୍ନ ୪ଟା ପର୍ଯ୍ୟନ୍ତ IST ।",
       "keywords": [
         "working hours",
         "office hours"
@@ -1463,9 +1463,9 @@
       "id": "ks-vision",
       "category": "company",
       "questionEn": "What Is Your Vision?",
-      "questionOr": "ଆପଣଙ୍କ ଦୃଷ୍ଟିକୋଣ କଣ?",
+      "questionOr": "ଆପଣଙ୍କ ଦୃଷ୍ଟିକୋଣ କ’ଣ?",
       "answerEn": "Every Farmer In Odisha Should Have Timely Access To Agricultural Knowledge Across Languages, Distances And Technology Barriers.",
-      "answerOr": "ଭାଷା, ଦୂରତା ବା ପ୍ରଯୁକ୍ତି ବାଧା ନହୋଇ ଓଡ଼ିଶାର ସମସ୍ତ ଚାଷୀ ଠିକ୍ ସମୟରେ କୃଷି ଜ୍ଞାନ ପାଇବା ଆମର ଦୃଷ୍ଟିକୋଣ ।",
+      "answerOr": "ଭାଷା, ଦୂରତା ବା ପ୍ରଯୁକ୍ତି ବିଦ୍ୟା ବାଧା ନହୋଇ ଓଡ଼ିଶାର ସମସ୍ତ ଚାଷୀ ଠିକ୍ ସମୟରେ କୃଷି ଜ୍ଞାନ ପାଇବା ଆମର ଦୃଷ୍ଟିକୋଣ ।",
       "keywords": [
         "our vision",
         "vision",
@@ -1538,7 +1538,7 @@
       "id": "ks-soil-organic",
       "category": "soil-health",
       "questionEn": "What If I Do Not Know My Organic Matter Level?",
-      "questionOr": "ଜୈବ ପଦାର୍ଥ ସ୍ତର ଜଣା ନାହିଁ କଣ କରିବି?",
+      "questionOr": "ଜୈବ ପଦାର୍ଥ ସ୍ତର ଜଣା ନଥିଲେ କ’ଣ କରିବି?",
       "answerEn": "Choose Low, Medium Or High If Known. Otherwise Choose Not Sure. Soil Testing Can Help Verify The Level.",
       "answerOr": "ଜଣାଥିଲେ କମ୍, ମଧ୍ୟମ ବା ଅଧିକ ବାଛନ୍ତୁ । ନଚେତ ଜଣା ନାହିଁ ବାଛନ୍ତୁ । ମାଟି ପରୀକ୍ଷା କରି ଜାଣିପାରିବେ ।",
       "keywords": [
@@ -1654,7 +1654,7 @@
       "id": "ks-prices",
       "category": "crop-advisory",
       "questionEn": "What Does MSP Mean?",
-      "questionOr": "MSP କଣ?",
+      "questionOr": "MSP କ’ଣ?",
       "answerEn": "MSP Means Minimum Support Price. The Planner Uses A District Farm Harvest Price When Available And May Use An MSP Reference Otherwise. Neither Guarantees A Buyer.",
       "answerOr": "MSP ଅର୍ଥ ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ । ଯୋଜନାରେ ଜିଲ୍ଲାର ଅମଳ ଦର ଥିଲେ ତାହା ବା ନଥିଲେ MSP ଆଧାର ହୋଇପାରେ । କ୍ରେତା ନିଶ୍ଚିତ ନୁହେଁ ।",
       "keywords": [
@@ -1701,7 +1701,7 @@
         "ଆମ ଉତ୍ପାଦ"
       ],
       "answerEn": "Explore Mo Krushi's Agricultural Technology. Which Product Would You Like To Know About?",
-      "answerOr": "ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଷୟରେ ଜାଣନ୍ତୁ । କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?",
+      "answerOr": "ମୋ କୃଷିର କୃଷି ପ୍ରଯୁକ୍ତି ବିଦ୍ୟା ବିଷୟରେ ଜାଣନ୍ତୁ । କେଉଁ ଉତ୍ପାଦ ବିଷୟରେ ଜାଣିବାକୁ ଚାହୁଁଛନ୍ତି?",
       "related": [
         "drone",
         "device",
@@ -1723,7 +1723,7 @@
       "labelEn": "Compare Our Products",
       "labelOr": "ଉତ୍ପାଦ ଦୁଇଟିର ତୁଳନା",
       "questionEn": "How do your products differ?",
-      "questionOr": "ଦୁଇଟି ଉତ୍ପାଦ ମଧ୍ୟରେ ତଫାତ କଣ?",
+      "questionOr": "ଦୁଇଟି ଉତ୍ପାଦ ମଧ୍ୟରେ ତଫାତ କ’ଣ?",
       "variations": [
         "Drone vs soil device",
         "ଡ୍ରୋନ୍ ଓ ମାଟି ଯନ୍ତ୍ରର ପାର୍ଥକ୍ୟ"
@@ -1857,7 +1857,7 @@
         "ଉତ୍ପାଦର ଉପଲବ୍ଧତା"
       ],
       "answerEn": "Mo Krushi has not published prices, purchase availability, delivery, warranty or training terms. The demonstrations do not verify specifications, certification or performance. Contact our team for confirmation.",
-      "answerOr": "ମୋ କୃଷି ଏଯାଏଁ ଦାମ, ବିକ୍ରୟ ଉପଲବ୍ଧତା, ବିତରଣ, ୱାରେଣ୍ଟି ବା ପ୍ରଶିକ୍ଷଣର ସର୍ତ୍ତ ପ୍ରକାଶ କରିନାହିଁ । ପ୍ରଦର୍ଶନରୁ ଯାନ୍ତ୍ରିକ ବିବରଣୀ, ପ୍ରମାଣପତ୍ର ବା କାର୍ଯ୍ୟଦକ୍ଷତା ନିଶ୍ଚିତ ହୁଏନାହିଁ । ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ ।",
+      "answerOr": "ମୋ କୃଷି ଏଯାଏଁ ଦାମ, ବିକ୍ରୟ ଉପଲବ୍ଧତା, ବିତରଣ, ୱାରେଣ୍ଟି ବା ପ୍ରଶିକ୍ଷଣର ସର୍ତ୍ତ ପ୍ରକାଶ କରି ନାହିଁ । ପ୍ରଦର୍ଶନରୁ ଯାନ୍ତ୍ରିକ ବିବରଣୀ, ପ୍ରମାଣପତ୍ର ବା କାର୍ଯ୍ୟଦକ୍ଷତା ନିଶ୍ଚିତ ହୁଏ ନାହିଁ । ନିଶ୍ଚିତ ତଥ୍ୟ ପାଇଁ ଆମ ଦଳକୁ ପଚାରନ୍ତୁ ।",
       "related": [
         "drone",
         "device",
@@ -1879,7 +1879,7 @@
       "labelEn": "Mo Krushi Drone",
       "labelOr": "ମୋ କୃଷି ଡ୍ରୋନ୍",
       "questionEn": "What is the agricultural drone?",
-      "questionOr": "କୃଷି ଡ୍ରୋନ୍ କଣ?",
+      "questionOr": "କୃଷି ଡ୍ରୋନ୍ କ’ଣ?",
       "variations": [
         "Tell me about the drone",
         "ଡ୍ରୋନ୍ ବିଷୟରେ କୁହନ୍ତୁ"
@@ -2025,7 +2025,7 @@
       "labelEn": "IoT Based Mo Krushi Soil Testing Device",
       "labelOr": "IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର",
       "questionEn": "What is the soil testing machine?",
-      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କଣ?",
+      "questionOr": "ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର କ’ଣ?",
       "variations": [
         "Soil checking device",
         "Smart Soil Testing",
@@ -2040,8 +2040,8 @@
         "IoT Based Soil Testing Device",
         "IoT ଆଧାରିତ ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ର"
       ],
-      "answerEn": "The IoT Based Mo Krushi Soil Testing Device demonstration shows how a field device can present soil pH, moisture and temperature. The readings are examples. For guidance use Soil Health Tips. Book A Soil Test opens a separate request preview.",
-      "answerOr": "IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରର ପ୍ରଦର୍ଶନରେ ମାଟିର pH, ଆର୍ଦ୍ରତା ଓ ତାପମାତ୍ରାର ନମୁନା ମାନ ଦେଖାଯାଏ । ପରାମର୍ଶ ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଦେଖନ୍ତୁ । ପରୀକ୍ଷା ବୁକିଂ ଅନୁରୋଧର ପୂର୍ବାବଲୋକନ ଅଲଗା ।",
+      "answerEn": "The IoT Based Mo Krushi Soil Testing Device demonstration shows how a field device can present soil pH, moisture and light. The readings are examples. For guidance use Soil Health Tips. Book A Soil Test opens a separate request preview.",
+      "answerOr": "IoT ଆଧାରିତ ମୋ କୃଷି ମାଟି ପରୀକ୍ଷା ଯନ୍ତ୍ରର ପ୍ରଦର୍ଶନରେ ମାଟିର pH, ଆର୍ଦ୍ରତା ଓ ଆଲୋକର ନମୁନା ମାନ ଦେଖାଯାଏ । ପରାମର୍ଶ ପାଇଁ ମାଟି ସ୍ୱାସ୍ଥ୍ୟ ଟିପ୍ସ ଦେଖନ୍ତୁ । ପରୀକ୍ଷା ବୁକିଂ ଅନୁରୋଧର ପୂର୍ବାବଲୋକନ ଅଲଗା ।",
       "related": [
         "device-demo",
         "device-readings",
@@ -2081,8 +2081,8 @@
         "How Does It Work?",
         "ଏହା କିପରି କାମ କରେ?"
       ],
-      "answerEn": "Scroll down through six stages or up to reverse. The screen starts off, then shows Ready with a cyan light before any readings appear. Only the three probes enter the soil. The cutaway shows analysis with example readings. The device lifts out with readings still visible. Finally, drag the 3D view and select a point. This is a website demonstration, not a live test.",
-      "answerOr": "ଛଅଟି ପର୍ଯ୍ୟାୟ ଦେଖିବାକୁ ତଳକୁ ଓ ଫେରିବାକୁ ଉପରକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ । ଯନ୍ତ୍ର ଚାଲୁ ହେଲେ ମାପ ଦେଖାଇବା ପୂର୍ବରୁ ନୀଳ ଆଲୋକ ସହ ପ୍ରସ୍ତୁତ ସଙ୍କେତ ଦିଏ । କେବଳ ତିନୋଟି ପ୍ରୋବ୍ ମାଟିରେ ପଶେ । ବିଶ୍ଳେଷଣର ନମୁନା ମାନ ଦେଖାଯାଏ । ଯନ୍ତ୍ର ଉଠିଲେ ମଧ୍ୟ ମାନ ଦେଖାଯାଏ । ଶେଷରେ 3D ଛବି ଘୁରାଇ ବିନ୍ଦୁ ବାଛନ୍ତୁ । ଏହା ପ୍ରଦର୍ଶନ ମାତ୍ର ।",
+      "answerEn": "Scroll down through six stages or up to reverse. The device starts off, then a cyan light comes on before any readings appear. Only the two probes enter the soil. The cutaway shows analysis with example readings. The device then lifts out. Finally, drag the 3D view and select a point. This is a website demonstration, not a live test.",
+      "answerOr": "ଛଅଟି ପର୍ଯ୍ୟାୟ ଦେଖିବାକୁ ତଳକୁ ଓ ଫେରିବାକୁ ଉପରକୁ ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ । ଯନ୍ତ୍ର ଚାଲୁ ହେଲେ ମାପ ଦେଖାଇବା ପୂର୍ବରୁ ନୀଳ ଆଲୋକ ସହ ପ୍ରସ୍ତୁତ ସଙ୍କେତ ଦିଏ । କେବଳ ଦୁଇଟି ପ୍ରୋବ୍ ମାଟିରେ ପଶେ । ବିଶ୍ଳେଷଣର ନମୁନା ମାନ ଦେଖାଯାଏ । ତାପରେ ଯନ୍ତ୍ରଟି ଉପରକୁ ଉଠେ । ଶେଷରେ 3D ଛବି ଘୁରାଇ ବିନ୍ଦୁ ବାଛନ୍ତୁ । ଏହା ପ୍ରଦର୍ଶନ ମାତ୍ର ।",
       "related": [
         "device-readings",
         "device-parts",
@@ -2104,7 +2104,7 @@
       "labelEn": "Explore Device Components",
       "labelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
       "questionEn": "What are the soil device parts?",
-      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଅଂଶ କଣ?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଅଂଶ କ’ଣ?",
       "variations": [
         "Rotate the soil device",
         "ମାଟି ଯନ୍ତ୍ର କିପରି ଘୁରାଇବି",
@@ -2118,12 +2118,10 @@
         "Explore Device Components",
         "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ"
       ],
-      "answerEn": "At stage six, drag with a mouse or finger to rotate the 3D illustration. Select a point or a component name to follow its label to the enclosure, display, antenna or probes.",
-      "answerOr": "ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ମାଉସ୍ ବା ଆଙ୍ଗୁଠିରେ ଟାଣି 3D ଛବି ଘୁରାନ୍ତୁ । ଆବରଣ, ପରଦା, ଆଣ୍ଟେନା ବା ପ୍ରୋବ୍ ଚିହ୍ନିବାକୁ ବିନ୍ଦୁ ବା ଅଂଶର ନାମ ବାଛନ୍ତୁ ।",
+      "answerEn": "At stage six, drag with a mouse or finger to rotate the 3D illustration. Select a point or a component name to follow its label to the enclosure or probes.",
+      "answerOr": "ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ମାଉସ୍ ବା ଆଙ୍ଗୁଠିରେ ଟାଣି 3D ଛବି ଘୁରାନ୍ତୁ । ଆବରଣ ବା ପ୍ରୋବ୍ ଚିହ୍ନିବାକୁ ବିନ୍ଦୁ ବା ଅଂଶର ନାମ ବାଛନ୍ତୁ ।",
       "related": [
         "device-case",
-        "device-display",
-        "device-antenna",
         "device-probes"
       ],
       "pageLink": "soil-product.html#soil-explore-title",
@@ -2154,12 +2152,12 @@
         "Understand Soil Readings",
         "ମାଟିର ମାନ ବୁଝନ୍ତୁ"
       ],
-      "answerEn": "The display uses illustrative values only. pH indicates acidity or alkalinity, moisture indicates water content for irrigation planning, and temperature describes how warm the soil is. These examples cannot diagnose your field.",
-      "answerOr": "ପରଦାର ମାନ କେବଳ ଉଦାହରଣ । pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ । ଆର୍ଦ୍ରତାରୁ ଜଳସେଚନ ଯୋଜନା ପାଇଁ ଜଳର ପରିମାଣ ଓ ତାପମାତ୍ରାରୁ ମାଟିର ଉଷ୍ଣତା ବୁଝିହୁଏ । ଏଗୁଡ଼ିକ ଆପଣଙ୍କ କ୍ଷେତର ମାପ ନୁହେଁ ।",
+      "answerEn": "The readings shown are illustrative values only. pH indicates acidity or alkalinity, moisture indicates water content for irrigation planning, and light shows how bright the spot is. These examples cannot diagnose your field.",
+      "answerOr": "ଦେଖାଯାଇଥିବା ମାନ କେବଳ ଉଦାହରଣ । pH ମାଟିର ଅମ୍ଳତା ବା କ୍ଷାରତା ବୁଝାଏ । ଆର୍ଦ୍ରତାରୁ ଜଳସେଚନ ଯୋଜନା ପାଇଁ ଜଳର ପରିମାଣ ଓ ଆଲୋକ ମାପରୁ ସ୍ଥାନଟି କେତେ ଉଜ୍ଜ୍ୱଳ ତାହା ବୁଝିହୁଏ । ଏଗୁଡ଼ିକ ଆପଣଙ୍କ କ୍ଷେତର ମାପ ନୁହେଁ ।",
       "related": [
         "device-ph",
         "device-moisture",
-        "device-temperature"
+        "device-light"
       ],
       "pageLink": "soil-product.html",
       "pageLabelEn": "Explore Soil Testing Device",
@@ -2177,10 +2175,10 @@
       "labelEn": "Soil pH",
       "labelOr": "ମାଟିର pH",
       "questionEn": "What does device pH mean?",
-      "questionOr": "ଯନ୍ତ୍ରରେ pH ଅର୍ଥ କଣ?",
+      "questionOr": "ଯନ୍ତ୍ରରେ pH ଅର୍ଥ କ’ଣ?",
       "variations": [
         "Explain the pH reading",
-        "ପରଦାରେ pH"
+        "ରିଡିଂରେ pH"
       ],
       "romanOdia": [
         "device ph kana"
@@ -2194,7 +2192,7 @@
       "related": [
         "device-readings",
         "device-moisture",
-        "device-temperature"
+        "device-light"
       ],
       "pageLink": "soil-product.html",
       "pageLabelEn": "Explore Soil Testing Device",
@@ -2212,7 +2210,7 @@
       "labelEn": "Soil Moisture",
       "labelOr": "ମାଟିର ଆର୍ଦ୍ରତା",
       "questionEn": "What does the moisture reading mean?",
-      "questionOr": "ଯନ୍ତ୍ରରେ ଆର୍ଦ୍ରତା କଣ ବୁଝାଏ?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ଆର୍ଦ୍ରତା କ’ଣ ବୁଝାଏ?",
       "variations": [
         "Device water content",
         "ଆର୍ଦ୍ରତାର ନମୁନା ମାପ"
@@ -2229,7 +2227,7 @@
       "related": [
         "device-readings",
         "device-ph",
-        "device-temperature"
+        "device-light"
       ],
       "pageLink": "soil-product.html",
       "pageLabelEn": "Explore Soil Testing Device",
@@ -2239,28 +2237,28 @@
       "availability": "information"
     },
     {
-      "id": "ks-device-temperature",
+      "id": "ks-device-light",
       "category": "products",
-      "intent": "device-temperature",
+      "intent": "device-light",
       "product": "device",
       "component": false,
-      "labelEn": "Soil Temperature",
-      "labelOr": "ମାଟିର ତାପମାତ୍ରା",
-      "questionEn": "What does the device temperature mean?",
-      "questionOr": "ଯନ୍ତ୍ରରେ ତାପମାତ୍ରା କଣ ବୁଝାଏ?",
+      "labelEn": "Light",
+      "labelOr": "ଆଲୋକ",
+      "questionEn": "What does the light reading mean?",
+      "questionOr": "ଯନ୍ତ୍ରରେ ଆଲୋକ ମାପ କ’ଣ ବୁଝାଏ?",
       "variations": [
-        "Explain the temperature reading",
-        "ପରଦାର ତାପମାତ୍ରା"
+        "Explain the light reading",
+        "ରିଡିଂର ଆଲୋକ"
       ],
       "romanOdia": [
-        "machine temperature kana"
+        "machine light kana"
       ],
       "keywords": [
-        "Soil Temperature",
-        "ମାଟିର ତାପମାତ୍ରା"
+        "Light",
+        "ଆଲୋକ ମାପ"
       ],
-      "answerEn": "Soil temperature describes the warmth around the probes. The demonstration illustrates growing conditions and does not report live air or soil temperatures.",
-      "answerOr": "ମାଟିର ତାପମାତ୍ରା ପ୍ରୋବ୍ ଚାରିପାଖର ଉଷ୍ଣତା ବୁଝାଏ । ଏହା ଫସଲ ବଢ଼ିବା ପରିସ୍ଥିତିର ଉଦାହରଣ । ବର୍ତ୍ତମାନର ମାଟି ବା ବାୟୁର ମାପ ନୁହେଁ ।",
+      "answerEn": "The light reading shows how bright the spot is, which helps you judge whether a crop gets enough light there. The demonstration value is only an example.",
+      "answerOr": "ଆଲୋକ ମାପରୁ ସେହି ସ୍ଥାନ କେତେ ଉଜ୍ଜ୍ୱଳ ତାହା ଜଣାପଡ଼େ । ଏହା ଫସଲ ପାଇଁ ଯଥେଷ୍ଟ ଆଲୋକ ପଡ଼ୁଛି କି ନାହିଁ ବୁଝିବାରେ ସାହାଯ୍ୟ କରେ । ପ୍ରଦର୍ଶନର ମାନ ଏକ ଉଦାହରଣ ।",
       "related": [
         "device-readings",
         "device-ph",
@@ -2282,7 +2280,7 @@
       "labelEn": "Propeller System",
       "labelOr": "ପ୍ରପେଲର୍ ବ୍ୟବସ୍ଥା",
       "questionEn": "What is the use of drone propellers?",
-      "questionOr": "ପ୍ରପେଲର୍ କଣ କରେ?",
+      "questionOr": "ପ୍ରପେଲର୍ କ’ଣ କରେ?",
       "variations": [
         "How does a drone lift off?",
         "ଡ୍ରୋନ୍ କିପରି ଉଡ଼େ"
@@ -2317,7 +2315,7 @@
       "labelEn": "Motor Assembly",
       "labelOr": "ମୋଟର୍ ଅଂଶ",
       "questionEn": "What does the drone motor do?",
-      "questionOr": "ଡ୍ରୋନ୍ ମୋଟର୍ କଣ କରେ?",
+      "questionOr": "ଡ୍ରୋନ୍ ମୋଟର୍ କ’ଣ କରେ?",
       "variations": [
         "Where are the drone motors?",
         "ମୋଟର୍ କେଉଁଠି ଅଛି"
@@ -2352,7 +2350,7 @@
       "labelEn": "Main Body And Frame",
       "labelOr": "ମୁଖ୍ୟ ଅଂଶ ଓ ଢାଞ୍ଚା",
       "questionEn": "What supports the drone arms?",
-      "questionOr": "ଡ୍ରୋନ୍‌ର ଢାଞ୍ଚା କଣ କରେ?",
+      "questionOr": "ଡ୍ରୋନ୍‌ର ଢାଞ୍ଚା କ’ଣ କରେ?",
       "variations": [
         "Where is the drone frame?",
         "ଡ୍ରୋନ୍‌ର ମୁଖ୍ୟ ଅଂଶ"
@@ -2385,9 +2383,9 @@
       "product": "drone",
       "component": true,
       "labelEn": "Agricultural Liquid Tank",
-      "labelOr": "କୃଷି ତରଳ ଟାଙ୍କି",
+      "labelOr": "କୃଷି ଦ୍ରବଣ ଟାଙ୍କି",
       "questionEn": "What is the drone tank for?",
-      "questionOr": "ଡ୍ରୋନ୍ ଟାଙ୍କିର କାମ କଣ?",
+      "questionOr": "ଡ୍ରୋନ୍ ଟାଙ୍କିର କାମ କ’ଣ?",
       "variations": [
         "Where is liquid stored?",
         "ତରଳ କେଉଁଠି ରହେ"
@@ -2400,7 +2398,7 @@
         "କୃଷି ତରଳ ଟାଙ୍କି"
       ],
       "answerEn": "The white tank beneath the central frame holds agricultural liquids for compatible spraying operations. Select its highlighted point after landing.",
-      "answerOr": "ମୁଖ୍ୟ ଢାଞ୍ଚା ତଳେ ଥିବା ଧଳା ଟାଙ୍କି ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ କୃଷି ତରଳ ରଖେ । ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
+      "answerOr": "ମୁଖ୍ୟ ଢାଞ୍ଚା ତଳେ ଥିବା ଧଳା ଟାଙ୍କି ଉପଯୁକ୍ତ ସିଞ୍ଚନ କାମ ପାଇଁ କୃଷି ଦ୍ରବଣ ରଖେ । ଅବତରଣ ପରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
       "related": [
         "drone-parts",
         "drone-demo",
@@ -2422,7 +2420,7 @@
       "labelEn": "Spraying Assembly",
       "labelOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା",
       "questionEn": "What is the spraying assembly?",
-      "questionOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କଣ?",
+      "questionOr": "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା କ’ଣ?",
       "variations": [
         "Where are the spray nozzles?",
         "ନୋଜଲ୍ କେଉଁଠି ଅଛି",
@@ -2439,7 +2437,7 @@
         "ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା"
       ],
       "answerEn": "The lines beneath the arms feed the spray nozzles. In the field animation, fine droplets fan down to the crop tops and fade on contact. After landing, select Spraying Assembly to locate the parts. The animation does not establish a real spray rate.",
-      "answerOr": "ବାହୁ ତଳର ନଳୀ ଦେଇ ନୋଜଲ୍‌କୁ ତରଳ ଯାଏ । କ୍ଷେତର ଦୃଶ୍ୟରେ ସୂକ୍ଷ୍ମ ବୁନ୍ଦା ତଳକୁ ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ । ଅବତରଣ ପରେ ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା ବାଛି ଅଂଶ ଦେଖନ୍ତୁ । ଏହାରୁ ପ୍ରକୃତ ସିଞ୍ଚନ ହାର ଜଣାପଡ଼େ ନାହିଁ ।",
+      "answerOr": "ବାହୁ ତଳର ନଳୀ ଦେଇ ନୋଜଲ୍‌କୁ ଦ୍ରବଣ ଯାଏ । କ୍ଷେତର ଦୃଶ୍ୟରେ ସୂକ୍ଷ୍ମ ବୁନ୍ଦା ତଳକୁ ବିଛୁରିତ ହୋଇ ଫସଲ ଛୁଇଁଲେ ମିଳାଇଯାଏ । ଅବତରଣ ପରେ ସିଞ୍ଚନ ବ୍ୟବସ୍ଥା ବାଛି ଅଂଶ ଦେଖନ୍ତୁ । ଏହାରୁ ପ୍ରକୃତ ସିଞ୍ଚନ ହାର ଜଣାପଡ଼େ ନାହିଁ ।",
       "related": [
         "spray-demo",
         "drone-parts",
@@ -2496,7 +2494,7 @@
       "labelEn": "Protective Enclosure",
       "labelOr": "ସୁରକ୍ଷା ଆବରଣ",
       "questionEn": "What protects the soil device?",
-      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଆବରଣ କଣ?",
+      "questionOr": "ମାଟି ଯନ୍ତ୍ରର ଆବରଣ କ’ଣ?",
       "variations": [
         "What is the device housing?",
         "ଯନ୍ତ୍ରର ପାର୍ଶ୍ୱ ବଟନ୍"
@@ -2508,80 +2506,8 @@
         "Protective Enclosure",
         "ସୁରକ୍ଷା ଆବରଣ"
       ],
-      "answerEn": "The silver casing surrounds the display and supports the device parts. Look for dark corner pads and the side button. Select its point in stage six.",
-      "answerOr": "ରୁପେଲି ଆବରଣ ପରଦାକୁ ଘେରି ଯନ୍ତ୍ରାଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ । କୋଣରେ କଳା ପ୍ୟାଡ୍ ଓ ପାର୍ଶ୍ୱରେ ବଟନ୍ ଦେଖନ୍ତୁ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
-      "related": [
-        "device-parts",
-        "device-demo",
-        "enquiry"
-      ],
-      "pageLink": "soil-product.html#soil-explore-title",
-      "pageLabelEn": "Explore Device Components",
-      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
-      "sourceFile": "soil-product.html",
-      "verificationStatus": "website-only",
-      "availability": "information"
-    },
-    {
-      "id": "ks-device-display",
-      "category": "products",
-      "intent": "device-display",
-      "product": "device",
-      "component": true,
-      "labelEn": "Digital Display",
-      "labelOr": "ଡିଜିଟାଲ୍ ପରଦା",
-      "questionEn": "What does the device display show?",
-      "questionOr": "ଯନ୍ତ୍ରର ପରଦାରେ କଣ ଦେଖାଯାଏ?",
-      "variations": [
-        "What is the cyan light?",
-        "ନୀଳ ଆଲୋକ କାହିଁକି",
-        "Device screen",
-        "Digital display"
-      ],
-      "romanOdia": [
-        "display re kana dekhae"
-      ],
-      "keywords": [
-        "Digital Display",
-        "ଡିଜିଟାଲ୍ ପରଦା"
-      ],
-      "answerEn": "The front screen shows the Mo Krushi logo and Ready status with a cyan light, then colour-coded example readings during analysis. These are illustrative only. Select its point in stage six.",
-      "answerOr": "ସାମ୍ନା ପରଦାରେ ମୋ କୃଷି ଲୋଗୋ ଓ ପ୍ରସ୍ତୁତି ସଙ୍କେତ ସହ ନୀଳ ଆଲୋକ ଦେଖାଯାଏ । ବିଶ୍ଳେଷଣ ସମୟର ରଙ୍ଗିନ ମାନ କେବଳ ଉଦାହରଣ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
-      "related": [
-        "device-parts",
-        "device-demo",
-        "enquiry"
-      ],
-      "pageLink": "soil-product.html#soil-explore-title",
-      "pageLabelEn": "Explore Device Components",
-      "pageLabelOr": "ଯନ୍ତ୍ରାଂଶ ଦେଖନ୍ତୁ",
-      "sourceFile": "soil-product.html",
-      "verificationStatus": "website-only",
-      "availability": "information"
-    },
-    {
-      "id": "ks-device-antenna",
-      "category": "products",
-      "intent": "device-antenna",
-      "product": "device",
-      "component": true,
-      "labelEn": "Wireless Antenna",
-      "labelOr": "ବେତାର ଆଣ୍ଟେନା",
-      "questionEn": "Where is the device antenna?",
-      "questionOr": "ଆଣ୍ଟେନା କେଉଁଠି ଅଛି?",
-      "variations": [
-        "What is the antenna for?",
-        "ଆଣ୍ଟେନାର କାମ"
-      ],
-      "romanOdia": [
-        "antenna kana kare"
-      ],
-      "keywords": [
-        "Wireless Antenna",
-        "ବେତାର ଆଣ୍ଟେନା"
-      ],
-      "answerEn": "The black projection at the upper right represents a wireless antenna. The page does not specify a network, protocol or range. Select its point in stage six.",
-      "answerOr": "ଉପର ଡାହାଣ କୋଣର କଳା ଅଂଶଟି ବେତାର ଆଣ୍ଟେନା । ନେଟୱର୍କ, ଯୋଗାଯୋଗ ପଦ୍ଧତି ବା ଦୂରତା ବିଷୟରେ ତଥ୍ୟ ଦିଆଯାଇନାହିଁ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
+      "answerEn": "The silver casing surrounds and supports the device parts. Look for dark corner pads and the side button. Select its point in stage six.",
+      "answerOr": "ରୁପେଲି ଆବରଣ ଯନ୍ତ୍ରାଂଶଗୁଡ଼ିକୁ ଧରି ରଖେ । କୋଣରେ କଳା ପ୍ୟାଡ୍ ଓ ପାର୍ଶ୍ୱରେ ବଟନ୍ ଦେଖନ୍ତୁ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
       "related": [
         "device-parts",
         "device-demo",
@@ -2615,8 +2541,8 @@
         "Metallic Soil Sensor Probes",
         "ଧାତବ ସେନ୍ସର୍ ପ୍ରୋବ୍"
       ],
-      "answerEn": "Three pointed metal probes extend below the enclosure. They form the sensing area shown inside the soil while the screen and antenna stay above it. Select its point in stage six.",
-      "answerOr": "ଆବରଣ ତଳେ ତିନୋଟି ମୁନିଆ ଧାତବ ପ୍ରୋବ୍ ଅଛି । ପ୍ରଦର୍ଶନରେ ଏହି ସେନ୍ସର୍ ଅଂଶ ମାଟିରେ ପଶେ । ପରଦା ଓ ଆଣ୍ଟେନା ଉପରେ ରହେ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
+      "answerEn": "Two pointed metal probes extend below the enclosure. They form the sensing area shown inside the soil while the enclosure stays above it. Select its point in stage six.",
+      "answerOr": "ଆବରଣ ତଳେ ଦୁଇଟି ମୁନିଆ ଧାତବ ପ୍ରୋବ୍ ଅଛି । ପ୍ରଦର୍ଶନରେ ଏହି ସେନ୍ସର୍ ଅଂଶ ମାଟିରେ ପଶେ । ଆବରଣ ଉପରେ ରହେ । ଷଷ୍ଠ ପର୍ଯ୍ୟାୟରେ ଏହାର ବିନ୍ଦୁ ବାଛନ୍ତୁ ।",
       "related": [
         "device-parts",
         "device-demo",

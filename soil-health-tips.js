@@ -156,7 +156,7 @@
             return {
                 crops: [],
                 messageEn: 'Soil Type Unknown — Soil Testing Is Recommended Before Selecting Suitable Crops.',
-                messageOr: 'ମାଟି ପ୍ରକାର ଅଜଣା — ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପୂର୍ବରୁ ମାଟି ପରୀକ୍ଷା କରାଇବାକୁ ପରାମର୍ଶ ଦିଆଯାଉଛି ।'
+                messageOr: 'ମାଟି ପ୍ରକାର ଅଜଣା, ଉପଯୁକ୍ତ ଫସଲ ବାଛିବା ପୂର୍ବରୁ ମାଟି ପରୀକ୍ଷା କରାଇବାକୁ ପରାମର୍ଶ ଦିଆଯାଉଛି ।'
             };
         }
         const bySoil = soilInfo.supportedCrops || [];
@@ -278,12 +278,12 @@
         if (inputs.soilType === 'black') {
             return {
                 en: 'Maintain Field Drainage During Heavy Rainfall And Avoid Tilling Waterlogged Clay Soil To Protect Root Aeration And Crop Stand.',
-                or: 'ପ୍ରବଳ ବର୍ଷା ସମୟରେ ଜଳ ନିଷ୍କାସନ ସୁନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ଅତ୍ୟଧିକ ଓଦା ଚିକିଟା ମାଟିରେ ହଳ ନକରି ଚେର ବାୟୁଚଳାଚଳ ରକ୍ଷା କରନ୍ତୁ ।'
+                or: 'ପ୍ରବଳ ବର୍ଷା ସମୟରେ ଜଳ ନିଷ୍କାସନ ସୁନିଶ୍ଚିତ କରନ୍ତୁ ଏବଂ ଅତ୍ୟଧିକ ଓଦା ଚିକିଟା ମାଟିରେ ହଳ ନ କରି ଚେରରେ ବାୟୁ ଚଳାଚଳ ରକ୍ଷା କରନ୍ତୁ ।'
             };
         }
         return {
             en: 'Align Sowing Timing With Seasonal Recommendations, Rotate Cereals With Pulses, And Schedule Irrigation Efficiently At Sensitive Crop Stages.',
-            or: 'ଋତୁକାଳୀନ ସମୟ ଅନୁସାରେ ବୁଣାବୁଣି କରନ୍ତୁ, ଧାନ-ଡାଲି ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ ଏବଂ ଜରୁରୀ ଅବସ୍ଥାରେ ସଠିକ୍ ଜଳସେଚନ ଦିଅନ୍ତୁ ।'
+            or: 'ଋତୁକାଳୀନ ସମୟ ଅନୁସାରେ ବୁଣାବୁଣି କରନ୍ତୁ, ଧାନ-ଡାଲି ଫସଲ ପର୍ଯ୍ୟାୟ କରନ୍ତୁ ଏବଂ ଗୁରୁତ୍ୱପୂର୍ଣ୍ଣ ପର୍ଯ୍ୟାୟରେ ସଠିକ୍ ଜଳସେଚନ ଦିଅନ୍ତୁ ।'
         };
     }
 
@@ -349,7 +349,7 @@
                             </div>
                         ` : ''}
                         <div class="sh-meta-item">
-                            <span>${tr('Farmer-Reported Organic Matter', 'ଚାଷୀଙ୍କ ଦ୍ୱାରା ଜୈବିକ ପଦାର୍ଥ')}</span>
+                            <span>${tr('Farmer-Reported Organic Matter', 'ଚାଷୀ ଜଣାଇଥିବା ଜୈବିକ ପଦାର୍ଥ')}</span>
                             <strong>${tr(orgMeta.en, orgMeta.or)}</strong>
                         </div>
                         <div class="sh-meta-item">
@@ -395,7 +395,7 @@
                 <div class="sh-sources-content">
                     <p>${tr(
                         'Advisory Guidance Only — Does Not Measure Nitrogen, Phosphorus, Potassium, Moisture Percentage, Organic Carbon Percentage, Or Guaranteed Yield.',
-                        'କେବଳ ପରାମର୍ଶ ସୂଚନା — ଏହା ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍, ପଟାସ୍, ଆର୍ଦ୍ରତା ଶତକଡ଼ା ବା ନିଶ୍ଚିତ ଅମଳ ମାପ କରେ ନାହିଁ ।'
+                        'କେବଳ ପରାମର୍ଶ ସୂଚନା, ଏହା ନାଇଟ୍ରୋଜେନ୍, ଫସଫରସ୍, ପଟାସ୍, ଆର୍ଦ୍ରତା ଶତକଡ଼ା ବା ନିଶ୍ଚିତ ଅମଳ ମାପ କରେ ନାହିଁ ।'
                     )}</p>
                     <ul>
                         ${data.sources.map(src => `

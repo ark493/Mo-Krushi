@@ -147,7 +147,7 @@
                 ${r.priceType==='msp'?'<br>'+tr('Published GoI MSP / FRP (Statewide Reference, Not Live Price)',
                     'ଭାରତ ସରକାରଙ୍କ ପ୍ରକାଶିତ ସର୍ବନିମ୍ନ ସହାୟକ ମୂଲ୍ୟ (ରାଜ୍ୟସ୍ତରୀୟ ସନ୍ଦର୍ଭ, ସିଧାସଳଖ ବଜାର ଦର ନୁହେଁ)')+' · '+period:''}</p>
                 <p>${r.costType==='sof' ? tr('Reference Cost Estimate: OAS '+period+' Scale of Finance (₹/acre) — agricultural financing norm, not actual farm expenses.',
-                    'ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ ଆକଳନ: ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ '+period+' ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ (₹/ଏକର) — କୃଷି ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ ।') : ''}</p>
+                    'ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ ଆକଳନ: ଓଡ଼ିଶା କୃଷି ପରିସଂଖ୍ୟାନ '+period+' ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ (₹/ଏକର), କୃଷି ଋଣ ମାନଦଣ୍ଡ, ପ୍ରକୃତ ଖର୍ଚ୍ଚ ନୁହେଁ ।') : ''}</p>
                 <p>${tr('Profit = Expected Yield × Historical Reference Price − Cultivation Cost. Estimates are not guaranteed.',
                     'ଲାଭ = ସମ୍ଭାବ୍ୟ ଅମଳ × ପୂର୍ବ ସନ୍ଦର୍ଭ ଦର − ଚାଷ ଖର୍ଚ୍ଚ । ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ ।')}</p>
                 <p>${tr('Season Calendar · Odisha Crop Contingency Plan','ଋତୁ ପଞ୍ଜିକା · ଓଡ଼ିଶା ଫସଲ ଆପଦକାଳୀନ ଯୋଜନା')} ${calendar.edition}
@@ -181,7 +181,7 @@
             `<p class="ca-caption">${tr('Historical 2023–24 Data, Not Live Prices · Scale Of Finance Cost Reference','୨୦୨୩–୨୪ ପୂର୍ବ ତଥ୍ୟ, ସିଧାସଳଖ ବଜାର ଦର ନୁହେଁ · ସ୍କେଲ୍ ଅଫ୍ ଫାଇନାନ୍ସ ସନ୍ଦର୍ଭ ଖର୍ଚ୍ଚ')}<br>
             ${tr('1 q = 100 kg · Estimates Are Not Guaranteed','୧ କ୍ୱିଣ୍ଟାଲ = ୧୦୦ କିଗ୍ରା · ଆକଳନ ନିଶ୍ଚିତ ନୁହେଁ ।')}</p>
             <div class="ca-cards">${cards}</div>` :
-            '<p>'+tr('No Local Calendar Match Among These Seven Crops.','ଏହି ସାତଟି ଫସଲ ମଧ୍ୟରୁ କୌଣସିଟି ସ୍ଥାନୀୟ ପଞ୍ଜିକାରେ ମେଳ ଖାଉନାହିଁ ।')+'</p>');
+            '<p>'+tr('No Local Calendar Match Among These Seven Crops.','ଏହି ସାତଟି ଫସଲ ମଧ୍ୟରୁ କୌଣସିଟି ସ୍ଥାନୀୟ ପଞ୍ଜିକାରେ ମେଳ ଖାଉ ନାହିଁ ।')+'</p>');
     }
     function countUp() {
         const nodes = [...output.querySelectorAll('[data-number]')];

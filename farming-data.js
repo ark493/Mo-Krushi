@@ -24,7 +24,7 @@
         kharif:tr('Kharif','ଖରିଫ'), rabi:tr('Rabi','ରବି'), zaid:tr('Zaid','ଜାଏଦ'),
         summer:tr('Summer','ଗ୍ରୀଷ୍ମ'), all:tr('All Seasons','ସବୁ ଋତୁ')
     })[id];
-    const months = () => tr('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','ଜାନୁ ଫେବ୍ରୁ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେ ଅକ୍ଟୋ ନଭେ ଡିସେ').split(' ');
+    const months = () => tr('Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec','ଜାନୁ ଫେବ୍ରୁ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ୍ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେ ଅକ୍ଟୋ ନଭେ ଡିସେ').split(' ');
     const method = key => ({
         direct:tr('Direct Sown','ସିଧା ବୁଣା'), trans:tr('Transplanted','ରୁଆ'),
         paira:tr('Paira','ପଇରା'), millets:tr('Millet Group','ମିଲେଟ୍ ଗୋଷ୍ଠୀ')
@@ -97,7 +97,7 @@
             if (/^\d/.test(token)) return ['','ପ୍ରଥମ','ଦ୍ୱିତୀୟ','ତୃତୀୟ','ଚତୁର୍ଥ'][parseInt(token)] || num(parseInt(token));
             const key = token.toLowerCase();
             const idx = 'jan feb mar apr may jun jul aug sep oct nov dec'.split(' ').indexOf(key.slice(0,3));
-            return idx < 0 ? terms[key] ?? token : 'ଜାନୁଆରୀ ଫେବ୍ରୁଆରୀ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର'.split(' ')[idx];
+            return idx < 0 ? terms[key] ?? token : 'ଜାନୁଆରୀ ଫେବ୍ରୁଆରୀ ମାର୍ଚ୍ଚ ଏପ୍ରିଲ ମେ ଜୁନ୍ ଜୁଲାଇ ଅଗଷ୍ଟ ସେପ୍ଟେମ୍ବର ଅକ୍ଟୋବର ନଭେମ୍ବର ଡିସେମ୍ବର'.split(' ')[idx];
         });
     }
 

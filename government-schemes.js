@@ -107,7 +107,7 @@
                 <div class="gs-card-foot">
                     <span class="gs-verified">${tr('Verified', 'ଯାଞ୍ଚ ତାରିଖ')}: ${tr(s.verificationDateEn, s.verificationDateOr)}</span>
                     <button type="button" class="gs-btn gs-btn--primary gs-btn--full" data-scheme-id="${s.id}">
-                        ${tr('View Details', 'ବିସ୍ତୃତ ଦେଖନ୍ତୁ')}
+                        ${tr('View Details', 'ବିବରଣୀ ଦେଖନ୍ତୁ')}
                     </button>
                 </div>
             </article>

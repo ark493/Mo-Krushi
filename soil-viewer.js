@@ -1,22 +1,7 @@
 // Custom Vanilla WebGL GLB 2.0 renderer for the Mo Krushi IoT Soil Testing Device.
-// Supports scroll-driven startup, ready, analysis and readings textures,
-// dynamic cyan Status LED power state, 3D soil cutaway, and exact 3D-to-2D anchor projection.
+// Supports Status LED power state, 3D soil cutaway, and exact 3D-to-2D anchor projection.
 (() => {
     'use strict';
-
-    async function loadImageFromBlob(bytes, mime) {
-        const blob = new Blob([bytes], { type: mime || 'image/png' });
-        const url = URL.createObjectURL(blob);
-        try {
-            const img = new Image();
-            img.decoding = 'async';
-            img.src = url;
-            await img.decode();
-            return img;
-        } finally {
-            URL.revokeObjectURL(url);
-        }
-    }
 
     async function loadImageFromUrl(url) {
         const img = new Image();
@@ -64,17 +49,7 @@
             };
         });
 
-        let embeddedDisplay = null;
-        if (gltf.images && gltf.images.length > 0) {
-            const imgDef = gltf.images[0];
-            const bv = gltf.bufferViews[imgDef.bufferView];
-            embeddedDisplay = {
-                bytes: new Uint8Array(buffer, binOffset + (bv.byteOffset || 0), bv.byteLength),
-                mime: imgDef.mimeType || 'image/png'
-            };
-        }
-
-        return { meshes, embeddedDisplay };
+        return { meshes };
     }
 
     function makeQuad(positions, normals, uvs, indices, p0, p1, p2, p3, u0, v0, u1, v1) {
@@ -382,6 +357,11 @@
             const res = await fetch('assets/models/soil-product.glb');
             if (!res.ok) throw new Error('soil-product.glb not found');
             const model = readGlb(await res.arrayBuffer());
+            // The device has two probes and no antenna; the GLB was modelled with three probes and one.
+            model.meshes = model.meshes.filter(m => !['Sensor_Probe_02', 'Antenna', 'Antenna_Base'].includes(m.name));
+            // The front carries an analog needle dial; its frame takes the body's silver material.
+            const body = model.meshes.find(m => m.name === 'Main_Enclosure').material;
+            for (const m of model.meshes) if (m.name === 'Front_Bezel') m.material = body;
 
             const prog = buildProgram(gl);
             gl.useProgram(prog);
@@ -413,68 +393,63 @@
                 uTex: gl.getUniformLocation(prog, 'uTex')
             };
 
-            let displayTexReadings = null;
-            try {
-                const imgRead = model.embeddedDisplay
-                    ? await loadImageFromBlob(model.embeddedDisplay.bytes, model.embeddedDisplay.mime)
-                    : await loadImageFromUrl('assets/images/soil-display-texture.png');
-                displayTexReadings = createTexture(gl, imgRead);
-            } catch { /* ignore */ }
-            // Reuse one square texture on the existing Digital_Display UVs.
-            const logo = await loadImageFromUrl('assets/images/logo.png').catch(() => null);
-            const screen = document.createElement('canvas');
-            screen.width = screen.height = 512;
-            const ink = screen.getContext('2d');
-            let panelTexture = null;
-            let panelKey = '';
-            function displayTexture() {
-                const { displayMode: mode, language, loadingDot } = state;
-                if (mode === 'off') return null;
-                if (mode === 'readings') return displayTexReadings;
-                if (!ink) return null;
-                const key = [mode, language, loadingDot < 0, document.fonts.status].join(':');
-                if (key === panelKey) return panelTexture;
-                const en = language === 'en';
-                ink.fillStyle = '#000';
-                ink.fillRect(0, 0, 512, 512);
+            // Needle dial: rests at DRY out of the soil, swings to MOIST while testing.
+            const NEEDLE = { analysis: 0.35, readings: 0.5 };
+            const dial = document.createElement('canvas');
+            dial.width = dial.height = 512;
+            const ink = dial.getContext('2d');
+            const dialTex = createTexture(gl, dial);
+            let dialKey = '';
+            function dialTexture() {
+                const value = NEEDLE[state.displayMode] ?? 0.08;
+                const en = state.language === 'en';
+                const key = [value, en, document.fonts.status].join(':');
+                if (key === dialKey) return dialTex;
+                const angle = t => Math.PI * (1.15 + 0.7 * t);
+                const at = (t, r) => [256 + r * Math.cos(angle(t)), 330 + r * Math.sin(angle(t))];
+                const label = (text, x, y, size, color) => {
+                    ink.font = '700 ' + size + 'px "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif';
+                    ink.fillStyle = color;
+                    ink.fillText(text, x, y);
+                };
                 ink.textAlign = 'center';
                 ink.textBaseline = 'middle';
-                function line(text, y, size, color = '#ffffff') {
-                    const font = px => '700 ' + px + 'px "Noto Sans Oriya", "Plus Jakarta Sans", sans-serif';
-                    ink.font = font(size);
-                    const width = ink.measureText(text).width;
-                    if (width > 440) ink.font = font(Math.floor(size * 440 / width));
-                    ink.fillStyle = color;
-                    ink.fillText(text, 256, y);
+                ink.fillStyle = '#f4f3ee';
+                ink.fillRect(0, 0, 512, 512);
+                const zones = [['DRY', 'ଶୁଖିଲା', '#c0392b'], ['MOIST', 'ଆର୍ଦ୍ର', '#2e8b3e'], ['WET', 'ଓଦା', '#1f6fb2']];
+                zones.forEach(([enText, orText, color], i) => {
+                    ink.beginPath();
+                    ink.arc(256, 330, 165, angle(i / 3), angle((i + 1) / 3));
+                    ink.lineWidth = 46;
+                    ink.strokeStyle = color;
+                    ink.stroke();
+                    label(en ? enText : orText, ...at((i + 0.5) / 3, 222), 38, color);
+                });
+                ink.strokeStyle = '#222';
+                for (let i = 0; i <= 12; i++) {
+                    ink.beginPath();
+                    ink.lineWidth = i % 4 ? 3 : 6;
+                    ink.moveTo(...at(i / 12, 118));
+                    ink.lineTo(...at(i / 12, 136));
+                    ink.stroke();
                 }
-                if (logo) ink.drawImage(logo, 168, 38, 176, 176);
-                if (mode === 'welcome') {
-                    line(en ? 'Welcome To' : 'ସ୍ୱାଗତମ୍', 260, 46);
-                    line(en ? 'Mo Krushi' : 'ମୋ କୃଷି', 340, 72, '#a3eb83');
-                } else if (mode === 'ready') {
-                    line(en ? 'Ready To Test' : 'ପରୀକ୍ଷା ପାଇଁ ପ୍ରସ୍ତୁତ', 255, 60, '#72f3ec');
-                    line(en ? 'Insert Probes' : 'ପ୍ରୋବ୍‌ଗୁଡ଼ିକୁ', 344, 48);
-                    line(en ? 'Into Soil' : 'ମାଟିରେ ପୂରାନ୍ତୁ', 407, 48);
-                } else {
-                    line(en ? 'Analyzing' : 'ମାଟିର ବିଶ୍ଳେଷଣ', 260, 60);
-                    line(en ? 'Soil' : 'ଚାଲିଛି', 340, 60);
-                }
-                if (mode !== 'ready') {
-                    for (let i = 0; i < 3; i++) {
-                        ink.fillStyle = loadingDot < 0 ? '#72f3ec' : '#326769';
-                        ink.beginPath();
-                        ink.arc(210 + 46 * i, 427, 12, 0, Math.PI * 2);
-                        ink.fill();
-                    }
-                }
-                if (!panelTexture) panelTexture = createTexture(gl, screen);
-                else {
-                    gl.bindTexture(gl.TEXTURE_2D, panelTexture);
-                    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, screen);
-                    gl.generateMipmap(gl.TEXTURE_2D);
-                }
-                panelKey = key;
-                return panelTexture;
+                ink.beginPath();
+                ink.lineWidth = 10;
+                ink.lineCap = 'round';
+                ink.moveTo(256, 330);
+                ink.lineTo(...at(value, 160));
+                ink.stroke();
+                ink.lineCap = 'butt';
+                ink.beginPath();
+                ink.arc(256, 330, 20, 0, Math.PI * 2);
+                ink.fillStyle = '#222';
+                ink.fill();
+                label(en ? 'SOIL METER' : 'ମାଟି ମିଟର', 256, 414, 44, '#1a2418');
+                gl.bindTexture(gl.TEXTURE_2D, dialTex);
+                gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, dial);
+                gl.generateMipmap(gl.TEXTURE_2D);
+                dialKey = key;
+                return dialTex;
             }
 
             let soilTopTex = null, soilCutTex = null;
@@ -519,7 +494,7 @@
             const compact = matchMedia('(max-width: 1024px)');
             const bounds = model.meshes.flatMap(mesh => meshBounds(mesh.positions).corners);
             const soilBounds = meshBounds(soilData.back.positions).corners;
-            const probe = model.meshes.find(mesh => mesh.name === 'Sensor_Probe_02');
+            const probe = model.meshes.find(mesh => mesh.name === 'Sensor_Probe_03');
             const probeCenter = meshBounds(probe.positions).center;
             let frame, rot;
             let lastAspect = 1.25;
@@ -548,7 +523,7 @@
             }
 
             function projectPoint(point) {
-                const anchor = point === 'Sensor_Probe_02' ? probeCenter : point;
+                const anchor = point === 'Sensor_Probe_03' ? probeCenter : point;
                 const [x, y] = projectLocal(rot, anchor, state.deviceY);
                 const clipX = (x + state.offsetX) * (frame.scale / lastAspect);
                 const clipY = (y + frame.offset) * frame.scale;
@@ -616,20 +591,17 @@
                 gl.uniform3f(loc.uTranslate, 0.0, state.deviceY, 0.0);
                 gl.uniform1f(loc.uAlpha, 1.0);
                 const hlSet = state.highlight ? new Set(Array.isArray(state.highlight) ? state.highlight : [state.highlight]) : null;
-                const activeDisplayTex = displayTexture();
-                const loading = state.displayMode === 'welcome' || state.displayMode === 'analysis';
-                gl.uniform1f(loc.uLoadingDot, loading ? state.loadingDot : -1);
-
                 for (const m of gpuMeshes) {
                     const pbr = m.material.pbrMetallicRoughness || {};
                     const bc = pbr.baseColorFactor || [0.7, 0.7, 0.7, 1];
-                    const isDisp = m.name === 'Digital_Display';
                     const isProbe = m.name.startsWith('Sensor_Probe_');
                     const isLed = m.name === 'Status_LED';
-                    gl.bindTexture(gl.TEXTURE_2D, (isDisp && activeDisplayTex) ? activeDisplayTex : whiteTex);
-                    gl.uniform1f(loc.uHasTex, (isDisp && activeDisplayTex) ? 1.0 : 0.0);
-                    gl.uniform1f(loc.uIsDisplay, isDisp ? 1.0 : 0.0);
-                    gl.uniform1f(loc.uDisplayOn, isDisp && activeDisplayTex ? state.brightness : 0.0);
+                    const isDial = m.name === 'Digital_Display';
+                    gl.bindTexture(gl.TEXTURE_2D, isDial ? dialTexture() : whiteTex);
+                    gl.uniform1f(loc.uHasTex, isDial ? 1.0 : 0.0);
+                    gl.uniform1f(loc.uIsDisplay, isDial ? 1.0 : 0.0);
+                    gl.uniform1f(loc.uDisplayOn, isDial ? 1.0 : 0.0);
+                    gl.uniform1f(loc.uLoadingDot, -1.0);
                     gl.uniform1f(loc.uIsProbe, isProbe ? 1.0 : 0.0);
                     gl.uniform1f(loc.uIsLed, isLed ? 1.0 : 0.0);
                     gl.uniform1f(loc.uLedOn, state.ledOn ? 1.0 : 0.0);
